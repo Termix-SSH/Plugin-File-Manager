@@ -476,10 +476,13 @@ export function registerRemoteRoutes<S>(
     }
   });
 
-  app.post(at("/downloadFileStream"), async (req, res) => {
-    const found = owned(req, res);
+  const streamDownload = async (req: Request, res: Response) => {
+    // GET is the link the browser downloads from directly.
+    const source = req.method === "GET" ? "query" : "body";
+    const found = owned(req, res, source);
     if (!found) return;
-    const path = req.body?.path;
+    const raw = source === "query" ? req.query.path : req.body?.path;
+    const path = typeof raw === "string" ? raw : "";
     if (!path)
       return res.status(400).json({ error: "Missing download parameters" });
     const rangeStart = /^bytes=(\d+)-/.exec(String(req.headers.range ?? ""));
@@ -523,7 +526,9 @@ export function registerRemoteRoutes<S>(
         close(found.sessionId);
       }
     }
-  });
+  };
+  app.post(at("/downloadFileStream"), streamDownload);
+  app.get(at("/downloadFileStream"), streamDownload);
 
   app.post(at("/uploadFileStream"), (req, res) => {
     const userId = ctx.currentActor();

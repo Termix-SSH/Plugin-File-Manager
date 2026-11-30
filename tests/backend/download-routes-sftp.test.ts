@@ -85,6 +85,7 @@ it("keeps the session channel responsive while a cancelled download's close is u
     registerFileDownloadRoutes(
       {
         post: (path, handler) => routes.set(path, handler),
+        get: (path, handler) => routes.set(`GET ${path}`, handler),
       } as unknown as Express,
       {
         ctx: {

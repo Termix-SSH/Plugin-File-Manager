@@ -1773,7 +1773,7 @@ function FileManagerContent({
         },
       );
 
-      await downloadSSHFileStream(
+      const how = await downloadSSHFileStream(
         sshSessionId,
         file.path,
         ({ loaded, total }) => {
@@ -1804,7 +1804,12 @@ function FileManagerContent({
       );
 
       toast.success(
-        t("fileManager.fileDownloadedSuccessfully", { name: file.name }),
+        t(
+          how === "browser"
+            ? "fileManager.downloadStarted"
+            : "fileManager.fileDownloadedSuccessfully",
+          { name: file.name },
+        ),
         { id: toastId, duration: undefined },
       );
     } catch (error: unknown) {

@@ -177,6 +177,7 @@
     "uploadedFolderFiles_other": "Uploaded {{count}} files successfully",
     "uploadedFolderPartial": "Uploaded {{uploaded}} file(s), {{failed}} failed",
     "fileDownloadedSuccessfully": "File \"{{name}}\" downloaded successfully",
+    "downloadStarted": "Downloading \"{{name}}\" in your browser",
     "failedToDownloadFile": "Failed to download file",
     "fileCreatedSuccessfully": "File \"{{name}}\" created successfully",
     "folderCreatedSuccessfully": "Folder \"{{name}}\" created successfully",

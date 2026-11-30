@@ -509,7 +509,7 @@ export function FileWindow({
       await ensureSSHConnection();
       controller.signal.throwIfAborted();
 
-      await downloadSSHFileStream(
+      const how = await downloadSSHFileStream(
         sshSessionId,
         file.path,
         ({ loaded, total }) => {
@@ -527,7 +527,12 @@ export function FileWindow({
         controller.signal,
       );
       toast.success(
-        t("fileManager.fileDownloadedSuccessfully", { name: file.name }),
+        t(
+          how === "browser"
+            ? "fileManager.downloadStarted"
+            : "fileManager.fileDownloadedSuccessfully",
+          { name: file.name },
+        ),
         { id: toastId, duration: undefined },
       );
     } catch (error: unknown) {

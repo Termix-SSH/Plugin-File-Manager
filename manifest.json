@@ -1,7 +1,7 @@
 {
   "id": "file-manager",
   "name": "File Manager",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "description": "Browse, edit and move files over SFTP, FTP, WebDAV and SMB, including straight from one server to another.",
   "author": {
     "name": "Termix"
