@@ -6,6 +6,10 @@
 
 - Downloads go straight from the server to your browser, so the save dialog shows at once and big files never have to fit in memory first. Needs Termix 26.12.0
 
+### Fixed
+
+- File Manager connections were missing from recent host activity
+
 ## 1.3.0
 
 ### Added
