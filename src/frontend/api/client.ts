@@ -105,7 +105,7 @@ type StreamingApp = TermixApp & {
 
 /**
  * Whether the browser can save a file straight from this server: Termix
- * 26.11.4 or later, and the session lives here, not on a server a desktop
+ * 26.12.0 or later, and the session lives here, not on a server a desktop
  * app is linked to.
  */
 export function canDownloadFromServer(sessionId: string): boolean {
