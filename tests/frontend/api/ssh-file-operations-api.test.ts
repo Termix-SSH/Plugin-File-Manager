@@ -12,6 +12,10 @@ const fileManagerApiMock = vi.hoisted(() => ({
   delete: vi.fn(async () => ({ data: {} })),
 }));
 
+const streaming = vi.hoisted(() => ({
+  downloadFromServer: vi.fn(async () => {}),
+}));
+
 vi.mock("../../../src/frontend/api/client", () => ({
   fileManagerApi: () => ({ defaults: {} }),
   getFileManagerApiForSession: () => fileManagerApiMock,
@@ -23,6 +27,9 @@ vi.mock("../../../src/frontend/api/client", () => ({
   setSessionFtp: vi.fn(),
   setSessionProtocol: vi.fn(),
   listHosts: async () => [],
+  canDownloadFromServer: (sessionId: string) => sessionId.startsWith("stream"),
+  downloadFromServer: streaming.downloadFromServer,
+  isFtpSession: (sessionId: string) => sessionId.includes("ftp"),
 }));
 vi.mock("@termix-ssh/plugin-sdk/ui", async (importOriginal) => ({
   ...(await importOriginal<object>()),
@@ -357,6 +364,44 @@ describe("download cancellation", () => {
       { sessionId: "s", path: "/a.txt" },
       expect.objectContaining({ signal: controller.signal }),
     );
+  });
+});
+
+describe("downloads the browser takes over", () => {
+  it("checks access, then lets the browser download it", async () => {
+    fileManagerApiMock.post.mockClear();
+    await expect(downloadSSHFileStream("stream-1", "/etc/hosts")).resolves.toBe(
+      "browser",
+    );
+    expect(fileManagerApiMock.post).toHaveBeenCalledTimes(1);
+    expect(fileManagerApiMock.post).toHaveBeenCalledWith("/downloadCheck", {
+      sessionId: "stream-1",
+      path: "/etc/hosts",
+    });
+    expect(streaming.downloadFromServer).toHaveBeenCalledWith(
+      "stream-1",
+      "/etc/hosts",
+      "hosts",
+    );
+  });
+
+  it("stops before the download when the file needs sudo", async () => {
+    streaming.downloadFromServer.mockClear();
+    fileManagerApiMock.post.mockRejectedValueOnce(
+      Object.assign(new Error("403"), {
+        response: { status: 403, data: { needsSudo: true } },
+      }),
+    );
+    await expect(
+      downloadSSHFileStream("stream-2", "/root/x"),
+    ).rejects.toThrow();
+    expect(streaming.downloadFromServer).not.toHaveBeenCalled();
+  });
+
+  it("skips the sudo check over FTP", async () => {
+    fileManagerApiMock.post.mockClear();
+    await downloadSSHFileStream("stream-ftp", "/pub/a.iso");
+    expect(fileManagerApiMock.post).not.toHaveBeenCalled();
   });
 });
 

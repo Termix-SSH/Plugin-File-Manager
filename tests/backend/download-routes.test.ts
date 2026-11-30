@@ -50,6 +50,7 @@ function setup(
   registerFileDownloadRoutes(
     {
       post: (path, handler) => routes.set(path, handler),
+      get: (path, handler) => routes.set(`GET ${path}`, handler),
     } as unknown as Express,
     {
       ctx: {
@@ -86,8 +87,21 @@ function setup(
       } as unknown as Request,
       target as unknown as Response,
     );
-  return { res, makeRes, start, headers, shared, bulk, dedicated, client, log };
+  return {
+    res,
+    makeRes,
+    start,
+    headers,
+    shared,
+    bulk,
+    dedicated,
+    client,
+    log,
+    routes,
+  };
 }
+
+const setupWithRoutes = () => setup();
 
 function source(size = 5) {
   return Object.assign(new EventEmitter(), {
@@ -416,5 +430,51 @@ describe("stream download route", () => {
     expect(bulk.stat).not.toHaveBeenCalled();
     expect(client.sftp).not.toHaveBeenCalled();
     res.destroy();
+  });
+});
+
+describe("download links", () => {
+  it("serves the same file over GET with the session and path in the query", async () => {
+    const { routes, res, headers } = setupWithRoutes();
+    const done = drain(res);
+    await routes.get("GET /downloadFileStream")!(
+      {
+        method: "GET",
+        query: { sessionId: "s", path: "/file" },
+        headers: {},
+      } as unknown as Request,
+      res as unknown as Response,
+    );
+    expect(await done).toBe(5);
+    expect(headers.get("Content-Disposition")).toContain("file");
+  });
+
+  it("says a file needs sudo before any download starts", async () => {
+    const { routes, shared } = setupWithRoutes();
+    shared.open.mockImplementation((_path, _flags, cb) =>
+      cb(Object.assign(new Error("Permission denied"), { code: 3 })),
+    );
+    const res = { status: vi.fn().mockReturnThis(), json: vi.fn() };
+    await routes.get("/downloadCheck")!(
+      { body: { sessionId: "s", path: "/root/secret" } } as Request,
+      res as unknown as Response,
+    );
+    expect(res.status).toHaveBeenCalledWith(403);
+    expect(res.json).toHaveBeenCalledWith(
+      expect.objectContaining({ needsSudo: true }),
+    );
+  });
+
+  it("lets a readable file through the check", async () => {
+    const { routes, shared } = setupWithRoutes();
+    shared.open.mockImplementation((_path, _flags, cb) =>
+      cb(undefined, Buffer.from("h")),
+    );
+    const res = { status: vi.fn().mockReturnThis(), json: vi.fn() };
+    await routes.get("/downloadCheck")!(
+      { body: { sessionId: "s", path: "/etc/hosts" } } as Request,
+      res as unknown as Response,
+    );
+    expect(res.json).toHaveBeenCalledWith({ ok: true });
   });
 });

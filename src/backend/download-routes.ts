@@ -1,4 +1,4 @@
-import type { Express } from "express";
+import type { Express, Request, Response } from "express";
 import type { PluginContext } from "@termix-ssh/plugin-sdk/backend";
 import { getMimeType } from "./utils.js";
 import { createDownloadStream } from "./download-stream.js";
@@ -323,9 +323,36 @@ export function registerFileDownloadRoutes(
    *         description: The Range start is past the end of the file.
    *       500:
    *         description: Download failed.
+   *   get:
+   *     summary: Stream-download a file from a link
+   *     description: The same download with sessionId and path in the query, so the browser can save it straight from the server.
+   *     tags:
+   *       - File Manager
+   *     parameters:
+   *       - in: query
+   *         name: sessionId
+   *         required: true
+   *         schema:
+   *           type: string
+   *       - in: query
+   *         name: path
+   *         required: true
+   *         schema:
+   *           type: string
+   *     responses:
+   *       200:
+   *         description: Binary file stream.
+   *       400:
+   *         description: Missing required parameters.
+   *       500:
+   *         description: Download failed.
    */
-  app.post("/downloadFileStream", async (req, res) => {
-    const { sessionId, path: filePath } = req.body;
+  const streamDownload = async (req: Request, res: Response) => {
+    // GET is the link the browser downloads from directly.
+    const params = (req.method === "GET" ? req.query : req.body) ?? {};
+    const sessionId =
+      typeof params.sessionId === "string" ? params.sessionId : undefined;
+    const filePath = typeof params.path === "string" ? params.path : undefined;
     const userId = ctx.currentActor()!;
 
     if (!sessionId || !filePath) {
@@ -512,5 +539,72 @@ export function registerFileDownloadRoutes(
           .json({ error: `Download failed: ${(err as Error).message}` });
       }
     }
+  };
+
+  app.post("/downloadFileStream", streamDownload);
+
+  /**
+   * @openapi
+   * /plugin-api/file-manager/downloadCheck:
+   *   post:
+   *     summary: Check a file can be downloaded
+   *     description: Opens the file for reading and closes it again, so the browser knows to ask for a sudo password before it starts a download link.
+   *     tags:
+   *       - File Manager
+   *     requestBody:
+   *       required: true
+   *       content:
+   *         application/json:
+   *           schema:
+   *             type: object
+   *             properties:
+   *               sessionId:
+   *                 type: string
+   *               path:
+   *                 type: string
+   *     responses:
+   *       200:
+   *         description: The file can be read.
+   *       400:
+   *         description: Missing parameters, no session or the file can't be opened.
+   *       403:
+   *         description: Permission denied; needsSudo is true.
+   */
+  app.post("/downloadCheck", async (req, res) => {
+    const { sessionId, path: filePath } = req.body ?? {};
+    if (typeof sessionId !== "string" || typeof filePath !== "string") {
+      return res.status(400).json({ error: "Missing download parameters" });
+    }
+    const sshConn = sshSessions[sessionId];
+    if (!sshConn?.isConnected) {
+      return res
+        .status(400)
+        .json({ error: "SSH session not found or not connected" });
+    }
+    if (!verifySessionOwnership(sshConn, ctx.currentActor()!)) {
+      return res.status(403).json({ error: "Session access denied" });
+    }
+    // Both read through a command that handles this itself.
+    if (sshConn.scpLegacy || sshConn.sudoPassword) {
+      return res.json({ ok: true });
+    }
+    try {
+      const sftp = await getSessionSftp(sshConn);
+      await new Promise<void>((resolve, reject) =>
+        sftp.open(filePath, "r", (err, handle) => {
+          if (err) return reject(err);
+          sftp.close(handle, () => resolve());
+        }),
+      );
+      res.json({ ok: true });
+    } catch (err) {
+      if (isPermissionDenied(err)) {
+        return res
+          .status(403)
+          .json({ error: "Permission denied", needsSudo: true });
+      }
+      res.status(400).json({ error: (err as Error).message });
+    }
   });
+  app.get("/downloadFileStream", streamDownload);
 }

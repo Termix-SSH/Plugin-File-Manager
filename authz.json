@@ -62,7 +62,15 @@
       "access": "user",
       "permission": "file-manager.use"
     },
+    "POST /plugin-api/file-manager/downloadCheck": {
+      "access": "user",
+      "permission": "file-manager.use"
+    },
     "POST /plugin-api/file-manager/downloadFileStream": {
+      "access": "user",
+      "permission": "file-manager.use"
+    },
+    "GET /plugin-api/file-manager/downloadFileStream": {
       "access": "user",
       "permission": "file-manager.use"
     },
@@ -122,6 +130,10 @@
       "permission": "file-manager.use"
     },
     "POST /plugin-api/file-manager/ftp/downloadFileStream": {
+      "access": "user",
+      "permission": "file-manager.use"
+    },
+    "GET /plugin-api/file-manager/ftp/downloadFileStream": {
       "access": "user",
       "permission": "file-manager.use"
     },
@@ -455,6 +467,10 @@
       "access": "user",
       "permission": "file-manager.use"
     },
+    "GET /plugin-api/file-manager/webdav/downloadFileStream": {
+      "access": "user",
+      "permission": "file-manager.use"
+    },
     "GET /plugin-api/file-manager/webdav/identifySymlink": {
       "access": "user",
       "permission": "file-manager.use",
@@ -534,6 +550,10 @@
       "permission": "file-manager.use"
     },
     "POST /plugin-api/file-manager/smb/downloadFileStream": {
+      "access": "user",
+      "permission": "file-manager.use"
+    },
+    "GET /plugin-api/file-manager/smb/downloadFileStream": {
       "access": "user",
       "permission": "file-manager.use"
     },
