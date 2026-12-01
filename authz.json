@@ -53,6 +53,10 @@
       "permission": "file-manager.use",
       "destructive": true
     },
+    "POST /plugin-api/file-manager/dirSizes": {
+      "access": "user",
+      "permission": "file-manager.use"
+    },
     "POST /plugin-api/file-manager/disconnect": {
       "access": "user",
       "permission": "file-manager.use",
@@ -294,6 +298,10 @@
       "permission": "file-manager.use"
     },
     "POST /plugin-api/file-manager/recent": {
+      "access": "user",
+      "permission": "file-manager.use"
+    },
+    "POST /plugin-api/file-manager/properties": {
       "access": "user",
       "permission": "file-manager.use"
     },
