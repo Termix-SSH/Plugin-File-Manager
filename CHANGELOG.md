@@ -9,6 +9,7 @@
 ### Fixed
 
 - File Manager connections were missing from recent host activity
+- Copy to host and other transfers show their progress and errors again, instead of failing without a word
 
 ## 1.3.0
 
