@@ -46,6 +46,7 @@ interface ContextMenuProps {
   isVisible: boolean;
   onClose: () => void;
   onDownload?: (files: FileItem[]) => void;
+  canDownloadFolders?: boolean;
   onRename?: (file: FileItem) => void;
   onCopy?: (files: FileItem[]) => void;
   onCut?: (files: FileItem[]) => void;
@@ -91,6 +92,7 @@ export function FileManagerContextMenu({
   isVisible,
   onClose,
   onDownload,
+  canDownloadFolders = false,
   onRename,
   onCopy,
   onCut,
@@ -263,12 +265,19 @@ export function FileManagerContextMenu({
         disabled: !isSingleFile || files[0].type !== "file",
       });
     }
-    if (hasFiles && onDownload) {
+    if (
+      onDownload &&
+      (hasFiles ||
+        (canDownloadFolders && files.some((file) => file.type === "directory")))
+    ) {
       menuItems.push({
         icon: <Download className="size-3.5" />,
-        label: isMultipleFiles
-          ? t("fileManager.downloadFiles", { count: files.length })
-          : t("fileManager.downloadFile"),
+        label:
+          canDownloadFolders && files.some((file) => file.type === "directory")
+            ? t("fileManager.downloadToLocalFolder")
+            : isMultipleFiles
+              ? t("fileManager.downloadFiles", { count: files.length })
+              : t("fileManager.downloadFile"),
         action: () => onDownload(files),
         shortcut: "Ctrl+D",
       });

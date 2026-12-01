@@ -1994,26 +1994,37 @@ export async function activate(ctx: PluginContext) {
       }
 
       let errorOutput = "";
-      stream.on("data", () => {});
+      let zipOutput = "";
+      stream.on("data", (data: Buffer) => {
+        if (compressionFormat === "zip") {
+          zipOutput = (zipOutput + data.toString()).slice(-4096);
+        }
+      });
       stream.stderr.on("data", (data: Buffer) => {
-        errorOutput += data.toString();
+        errorOutput = (errorOutput + data.toString()).slice(-4096);
       });
       stream.on("close", (code: number) => {
+        if (res.headersSent) return;
         if (code !== 0) {
+          const details = `${errorOutput}\n${zipOutput}`;
           fileLogger.error("Compress command failed", {
             operation: "compress_files",
             sessionId,
             paths,
             archivePath,
             exitCode: code,
-            error: errorOutput,
+            error: details.trim(),
           });
 
-          let friendlyError = errorOutput || "Failed to compress files";
-          if (
-            errorOutput.includes("command not found") ||
-            errorOutput.includes("not found")
-          ) {
+          if (/permission denied|read-only file system/i.test(details)) {
+            return res.status(403).json({
+              error:
+                "The SSH user does not have permission to create the archive or read all selected files",
+            });
+          }
+
+          let friendlyError = "Failed to compress files";
+          if (code === 127 || errorOutput.includes("command not found")) {
             const commandMap: Record<string, { cmd: string; install: string }> =
               {
                 zip: {

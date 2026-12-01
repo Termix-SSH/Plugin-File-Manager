@@ -1407,6 +1407,11 @@ export function registerFileContentRoutes(
             sshConn,
             `${uploadRoot ? buildLinkGuardCommand(uploadRoot, fullPath, "file") : ""}${overwrite ? "" : "set -C; "}cat > '${escaped}'`,
             (err, stream) => {
+              if (requestAborted || resolved) {
+                if (!err) stream.destroy();
+                fileStream.resume();
+                return;
+              }
               if (err) {
                 fileStream.resume();
                 if (!resolved && !requestAborted) {
@@ -1422,8 +1427,22 @@ export function registerFileContentRoutes(
                 if (stderr.length < 4096) stderr += chunk.toString("utf8");
               });
               destroyUpload = () => stream.destroy();
+              let sourceEnded = false;
+              fileStream.once("end", () => {
+                sourceEnded = true;
+              });
+              stream.on("error", (error) => {
+                fileStream.unpipe(stream);
+                fileStream.resume();
+                if (resolved || requestAborted) return;
+                resolved = true;
+                ctx.log.error("Legacy SSH upload failed", error);
+                res.status(500).json({ error: "Upload failed" });
+              });
               stream.on("close", (code: number | null) => {
-                if (code === 0 || code == null) return uploaded();
+                fileStream.unpipe(stream);
+                fileStream.resume();
+                if (code === 0 && sourceEnded) return uploaded();
                 if (resolved || requestAborted) return;
                 resolved = true;
                 const denied = /permission denied/i.test(stderr);
@@ -1487,7 +1506,13 @@ export function registerFileContentRoutes(
               }
               return;
             }
-            if (/subsystem/i.test(err.message) && !requestAborted) {
+            if (
+              !requestAborted &&
+              (/Unable to start subsystem: sftp/i.test(err.message) ||
+                /Received exit code 127 while establishing SFTP session/i.test(
+                  err.message,
+                ))
+            ) {
               ctx.log.warn(
                 `No SFTP server on the host, uploading with cat: ${sessionId}`,
               );

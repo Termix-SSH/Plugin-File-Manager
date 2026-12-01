@@ -384,6 +384,7 @@ function FileManagerContent({
     }
   });
   const [localPaneRefreshToken, setLocalPaneRefreshToken] = useState(0);
+  const localPanePath = useRef<string | null>(null);
   // Desktop directories sidebar visibility (mobile uses the overlay state).
   const [sidebarOpen, setSidebarOpen] = useState<boolean>(() => {
     if (compact) return false;
@@ -1899,6 +1900,33 @@ function FileManagerContent({
         });
       }
     }
+  }
+
+  async function handleDownloadSelection(items: FileItem[]) {
+    if (
+      items.some((item) => item.type === "directory") &&
+      localPaneAvailable &&
+      !isFtp
+    ) {
+      try {
+        const destination =
+          (localPaneOpen && localPanePath.current) ||
+          (await getLocalHome()).home;
+        const approved = await confirm({
+          title: t("fileManager.downloadToLocalFolder"),
+          description: destination,
+          confirmLabel: t("fileManager.downloadFile"),
+        });
+        if (approved)
+          await localTransfers.downloadRemoteItems(items, destination);
+      } catch (error) {
+        toast.error(t("fileManager.localDownloadFailed"), {
+          description: getErrorMessage(error, String(error)),
+        });
+      }
+      return;
+    }
+    items.filter((item) => item.type === "file").forEach(handleDownloadFile);
   }
 
   type BulkDeleteOutcome = {
@@ -4213,6 +4241,9 @@ function FileManagerContent({
                 }}
               >
                 <LocalFilePane
+                  onPathChange={(path) => {
+                    localPanePath.current = path;
+                  }}
                   refreshToken={localPaneRefreshToken}
                   onClose={toggleLocalPane}
                   onRemoteItemsDropped={handleRemoteItemsDroppedToLocal}
@@ -4269,11 +4300,7 @@ function FileManagerContent({
                     setSortOrder("asc");
                   }
                 }}
-                onDownload={(files) =>
-                  files
-                    .filter((f) => f.type === "file")
-                    .forEach(handleDownloadFile)
-                }
+                onDownload={handleDownloadSelection}
                 onContextMenu={handleContextMenu}
                 viewMode={viewMode}
                 density={density}
@@ -4308,11 +4335,8 @@ function FileManagerContent({
                 onClose={() =>
                   setContextMenu((prev) => ({ ...prev, isVisible: false }))
                 }
-                onDownload={(files) =>
-                  files
-                    .filter((f) => f.type === "file")
-                    .forEach(handleDownloadFile)
-                }
+                onDownload={handleDownloadSelection}
+                canDownloadFolders={localPaneAvailable && !isFtp}
                 onPreview={handleFileOpen}
                 onOpenExternally={
                   window.electronAPI?.isElectron

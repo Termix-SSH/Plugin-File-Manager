@@ -132,6 +132,7 @@
     "folder": "Folder",
     "uploadFile": "Upload File",
     "downloadFile": "Download",
+    "downloadToLocalFolder": "Download to local folder",
     "extractArchive": "Extract Archive",
     "extractingArchive": "Extracting {{name}}...",
     "archiveExtractedSuccessfully": "{{name}} extracted successfully",
