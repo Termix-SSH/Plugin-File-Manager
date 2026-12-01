@@ -132,6 +132,7 @@
     "folder": "Папка",
     "uploadFile": "Качване на файл",
     "downloadFile": "Изтегляне",
+    "downloadToLocalFolder": "Изтегляне в локална папка",
     "extractArchive": "Извличане на архив",
     "extractingArchive": "Извличане на {{name}}...",
     "archiveExtractedSuccessfully": "{{name}} е извлечен успешно",
@@ -177,6 +178,7 @@
     "uploadedFolderFiles_other": "Успешно качени {{count}} файла",
     "uploadedFolderPartial": "Качени {{uploaded}} файл(а), {{failed}} неуспешни",
     "fileDownloadedSuccessfully": "Файлът \"{{name}}\" е изтеглен успешно",
+    "downloadStarted": "Изтегляне на „{{name}}“ в браузъра ви",
     "failedToDownloadFile": "Неуспешно изтегляне на файл",
     "fileCreatedSuccessfully": "Файлът \"{{name}}\" е създаден успешно",
     "folderCreatedSuccessfully": "Папката \"{{name}}\" е създадена успешно",
@@ -323,7 +325,7 @@
     "confirmDeleteMultipleItemsWithFolders_one": "Изтриване на {{count}} елемент? Това включва папка и съдържанието ѝ.",
     "confirmDeleteMultipleItemsWithFolders_other": "Изтриване на {{count}} елемента? Това включва папки и съдържанието им.",
     "confirmDeleteFolder": "Изтриване на папката „{{name}}“ и цялото ѝ съдържание?",
-    "moveToTrashWarning": "Ще бъде преместено в кошчето на Termix и може да бъде възстановено, докато периодът за задържане не изтече.",
+    "moveToTrashWarning": "Ще бъде преместена в кошчето на Termix и може да бъде възстановена, докато периодът за задържане не изтече.",
     "itemsMovedToTrash_one": "Преместени {{count}} елемент в Кошчето",
     "itemsMovedToTrash_other": "Преместени {{count}} елемента в Кошчето",
     "deletingItems": "Изтриване: {{done}} / {{total}}. Изчакайте да приключи, преди да поставяте или качвате файлове.",
@@ -464,6 +466,18 @@
     "incorrectPassphrase": "Грешна парола. Моля, опитайте отново.",
     "verificationCodePrompt": "Код за верификация:",
     "changePermissions": "Промяна на разрешенията",
+    "location": "Местоположение",
+    "type": "Тип",
+    "type_file": "Файл",
+    "type_directory": "Папка",
+    "type_link": "Символична връзка",
+    "linkTarget": "Цел на връзката",
+    "created": "Създаден",
+    "accessed": "Достъп",
+    "calculating": "Изчисляване...",
+    "dragOutDownloading": "Запазване в папката Downloads...",
+    "sizeUnavailable": "Неразположимо",
+    "propertiesTitle": "Свойства - {{name}}",
     "currentPermissions": "Текущи разрешения",
     "owner": "Собственик",
     "group": "Група",
@@ -728,6 +742,15 @@
     },
     "info": {
       "title": "Информация за файла"
+    },
+    "read": {
+      "title": "Четене на текстов файл",
+      "description": "Връща текста на файл от хоста. Файловете над 256 KB се отхвърлят."
+    },
+    "write": {
+      "title": "Запис на текстов файл",
+      "description": "Записва текст във файл на хоста, замествайки предишното съдържание. Папката трябва да съществува.",
+      "content": "Съдържание"
     },
     "mkdir": {
       "title": "Създай папка"

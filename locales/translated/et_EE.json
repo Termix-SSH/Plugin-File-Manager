@@ -132,6 +132,7 @@
     "folder": "Kaust",
     "uploadFile": "Laadi fail üles",
     "downloadFile": "Laadi alla",
+    "downloadToLocalFolder": "Laadi alla kohalikku kausta",
     "extractArchive": "Paki arhiiv lahti",
     "extractingArchive": "Pakitakse arhiivi {{name}} lahti...",
     "archiveExtractedSuccessfully": "Arhiiv {{name}} pakiti edukalt lahti",
@@ -177,6 +178,7 @@
     "uploadedFolderFiles_other": "{{count}} faili edukalt üles laaditud",
     "uploadedFolderPartial": "Laaditi üles {{uploaded}} faili, {{failed}} ebaõnnestus",
     "fileDownloadedSuccessfully": "Fail \"{{name}}\" laaditi edukalt alla",
+    "downloadStarted": "Faili \"{{name}}\" allalaadimine brauseris",
     "failedToDownloadFile": "Faili allalaadimine ebaõnnestus",
     "fileCreatedSuccessfully": "Fail \"{{name}}\" loodi edukalt",
     "folderCreatedSuccessfully": "Kaust \"{{name}}\" loodi edukalt",
@@ -318,10 +320,10 @@
     "fileSavedSuccessfully": "Fail salvestati edukalt",
     "failedToSaveFile": "Faili salvestamine ebaõnnestus",
     "confirmDeleteSingleItem": "Kas kustutada \"{{name}}\"?",
-    "confirmDeleteMultipleItems_one": "Kas kustutada {{count}} element?",
-    "confirmDeleteMultipleItems_other": "Kas kustutada {{count}} elementi?",
-    "confirmDeleteMultipleItemsWithFolders_one": "Kas kustutada {{count}} element? See hõlmab kausta ja selle sisu.",
-    "confirmDeleteMultipleItemsWithFolders_other": "Kas kustutada {{count}} elementi? See hõlmab kaustu ja nende sisu.",
+    "confirmDeleteMultipleItems_one": "Kas kustutada {{count}} üksus?",
+    "confirmDeleteMultipleItems_other": "Kas kustutada {{count}} üksust?",
+    "confirmDeleteMultipleItemsWithFolders_one": "Kas kustutada {{count}} üksus? See hõlmab kausta ja selle sisu.",
+    "confirmDeleteMultipleItemsWithFolders_other": "Kas kustutada {{count}} üksust? See hõlmab kaustu ja nende sisu.",
     "confirmDeleteFolder": "Kas kustutada kaust \"{{name}}\" ja kogu selle sisu?",
     "moveToTrashWarning": "See liigub Termixi prügikasti ja seda saab taastada kuni säilitusaja lõpuni.",
     "itemsMovedToTrash_one": "{{count}} üksus Prügikasti liigutatud",
@@ -464,6 +466,18 @@
     "incorrectPassphrase": "Vale paroolfraas. Palun proovi uuesti.",
     "verificationCodePrompt": "Kinnituskood:",
     "changePermissions": "Õiguste muutmine",
+    "location": "Asukoht",
+    "type": "Tüüp",
+    "type_file": "Fail",
+    "type_directory": "Kaust",
+    "type_link": "Sümboliline link",
+    "linkTarget": "Lingi sihtmärk",
+    "created": "Loodud",
+    "accessed": "Viimati kasutatud",
+    "calculating": "Arvutamine...",
+    "dragOutDownloading": "Salvestamine alla laadimiste kausta...",
+    "sizeUnavailable": "Saadamatud",
+    "propertiesTitle": "Omadused - {{name}}",
     "currentPermissions": "Praegused õigused",
     "owner": "Omanik",
     "group": "Grupp",
@@ -728,6 +742,15 @@
     },
     "info": {
       "title": "Faili info"
+    },
+    "read": {
+      "title": "Tekstifaili lugemine",
+      "description": "Tagastab hostil asuva faili teksti. Failid, mis on suuremad kui 256 KB, lükatakse tagasi."
+    },
+    "write": {
+      "title": "Tekstifaili kirjutamine",
+      "description": "Salvestab teksti hostil asuvasse faili, asendades seal olemasoleva. Kaust peab juba olemas olema.",
+      "content": "Sisu"
     },
     "mkdir": {
       "title": "Loo kaust"

@@ -132,6 +132,7 @@
     "folder": "Carpeta",
     "uploadFile": "Subir archivo",
     "downloadFile": "Descargar",
+    "downloadToLocalFolder": "Descargar en la carpeta local",
     "extractArchive": "Extraer archivo comprimido",
     "extractingArchive": "Extrayendo {{name}}...",
     "archiveExtractedSuccessfully": "{{name}} extraído correctamente",
@@ -182,6 +183,7 @@
     "uploadedFolderFiles_other": "{{count}} archivos subidos correctamente",
     "uploadedFolderPartial": "Subidos {{uploaded}} archivo(s), {{failed}} fallidos",
     "fileDownloadedSuccessfully": "Archivo «{{name}}» descargado correctamente",
+    "downloadStarted": "Descargando «{{name}}» en tu navegador",
     "failedToDownloadFile": "Error al descargar el archivo",
     "fileCreatedSuccessfully": "Archivo «{{name}}» creado correctamente",
     "folderCreatedSuccessfully": "Carpeta «{{name}}» creada correctamente",
@@ -348,7 +350,7 @@
     "confirmDeleteMultipleItemsWithFolders_many": "¿Eliminar {{count}} elementos? Esto incluye carpetas y su contenido.",
     "confirmDeleteMultipleItemsWithFolders_other": "¿Eliminar {{count}} elementos? Esto incluye carpetas y su contenido.",
     "confirmDeleteFolder": "¿Eliminar la carpeta «{{name}}» y todo su contenido?",
-    "moveToTrashWarning": "Se moverá a la Papelera de Termix y podrá restaurarse hasta que finalice el período de retención.",
+    "moveToTrashWarning": "Se moverá a la Papelera de Termix y se podrá restaurar hasta que finalice el período de retención.",
     "itemsMovedToTrash_one": "{{count}} elemento movido a la Papelera",
     "itemsMovedToTrash_many": "{{count}} elementos movidos a la Papelera",
     "itemsMovedToTrash_other": "{{count}} elementos movidos a la Papelera",
@@ -496,6 +498,18 @@
     "incorrectPassphrase": "Frase de paso incorrecta. Inténtalo de nuevo.",
     "verificationCodePrompt": "Código de verificación:",
     "changePermissions": "Cambiar permisos",
+    "location": "Ubicación",
+    "type": "Tipo",
+    "type_file": "Archivo",
+    "type_directory": "Carpeta",
+    "type_link": "Enlace simbólico",
+    "linkTarget": "Destino del enlace",
+    "created": "Creado",
+    "accessed": "Accedido",
+    "calculating": "Calculando...",
+    "dragOutDownloading": "Guardando en tu carpeta de Descargas...",
+    "sizeUnavailable": "No disponible",
+    "propertiesTitle": "Propiedades - {{name}}",
     "currentPermissions": "Permisos actuales",
     "owner": "Propietario",
     "group": "Grupo",
@@ -771,6 +785,15 @@
     },
     "info": {
       "title": "Información del archivo"
+    },
+    "read": {
+      "title": "Leer un archivo de texto",
+      "description": "Devuelve el texto de un archivo en el host. Se rechazan archivos de más de 256 KB."
+    },
+    "write": {
+      "title": "Escribir un archivo de texto",
+      "description": "Guarda texto en un archivo del host, reemplazando lo que había. La carpeta debe existir.",
+      "content": "Contenido"
     },
     "mkdir": {
       "title": "Crear carpeta"

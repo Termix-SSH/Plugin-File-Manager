@@ -39,6 +39,7 @@ import { registerFileContentRoutes } from "./content-routes.js";
 import { registerFileOperationRoutes } from "./operation-routes.js";
 import { registerFileDownloadRoutes } from "./download-routes.js";
 import { registerFileActionRoutes } from "./action-routes.js";
+import { registerPropertiesRoutes } from "./properties-routes.js";
 import {
   buildExtractCommand,
   friendlyExtractError,
@@ -1310,14 +1311,16 @@ export async function activate(ctx: PluginContext) {
     port: number,
   ): Promise<void> {
     try {
-      const host = await ctx.hosts.get(hostId);
-      await ctx.asUser(userId, () =>
-        ctx.hosts.recordActivity(
+      // Runs after the connection is set up, outside the request, so every
+      // ctx.hosts call needs the user made explicit.
+      await ctx.asUser(userId, async () => {
+        const host = await ctx.hosts.get(hostId);
+        await ctx.hosts.recordActivity(
           hostId,
           "file_manager",
           host?.name || `${username}@${ip}:${port}`,
-        ),
-      );
+        );
+      });
     } catch (error) {
       fileLogger.warn("Failed to log file manager activity", {
         operation: "activity_log_error",
@@ -1753,6 +1756,7 @@ export async function activate(ctx: PluginContext) {
     scheduleSessionCleanup,
     verifySessionOwnership,
   });
+  registerPropertiesRoutes(app, { ctx, sshSessions, verifySessionOwnership });
   registerFileActionRoutes(app, {
     ctx,
     sshSessions,
@@ -1990,26 +1994,37 @@ export async function activate(ctx: PluginContext) {
       }
 
       let errorOutput = "";
-      stream.on("data", () => {});
+      let zipOutput = "";
+      stream.on("data", (data: Buffer) => {
+        if (compressionFormat === "zip") {
+          zipOutput = (zipOutput + data.toString()).slice(-4096);
+        }
+      });
       stream.stderr.on("data", (data: Buffer) => {
-        errorOutput += data.toString();
+        errorOutput = (errorOutput + data.toString()).slice(-4096);
       });
       stream.on("close", (code: number) => {
+        if (res.headersSent) return;
         if (code !== 0) {
+          const details = `${errorOutput}\n${zipOutput}`;
           fileLogger.error("Compress command failed", {
             operation: "compress_files",
             sessionId,
             paths,
             archivePath,
             exitCode: code,
-            error: errorOutput,
+            error: details.trim(),
           });
 
-          let friendlyError = errorOutput || "Failed to compress files";
-          if (
-            errorOutput.includes("command not found") ||
-            errorOutput.includes("not found")
-          ) {
+          if (/permission denied|read-only file system/i.test(details)) {
+            return res.status(403).json({
+              error:
+                "The SSH user does not have permission to create the archive or read all selected files",
+            });
+          }
+
+          let friendlyError = "Failed to compress files";
+          if (code === 127 || errorOutput.includes("command not found")) {
             const commandMap: Record<string, { cmd: string; install: string }> =
               {
                 zip: {

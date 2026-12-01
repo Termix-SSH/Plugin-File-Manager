@@ -132,6 +132,7 @@
     "folder": "Cartella",
     "uploadFile": "Carica file",
     "downloadFile": "Scarica",
+    "downloadToLocalFolder": "Scarica nella cartella locale",
     "extractArchive": "Estrai archivio",
     "extractingArchive": "Estrazione di {{name}}...",
     "archiveExtractedSuccessfully": "{{name}} estratto con successo",
@@ -182,6 +183,7 @@
     "uploadedFolderFiles_other": "{{count}} file caricati con successo",
     "uploadedFolderPartial": "{{uploaded}} file caricati, {{failed}} non riusciti",
     "fileDownloadedSuccessfully": "File \"{{name}}\" scaricato con successo",
+    "downloadStarted": "Download di \"{{name}}\" nel browser",
     "failedToDownloadFile": "Scaricamento file non riuscito",
     "fileCreatedSuccessfully": "File \"{{name}}\" creato con successo",
     "folderCreatedSuccessfully": "Cartella \"{{name}}\" creata con successo",
@@ -344,11 +346,11 @@
     "confirmDeleteMultipleItems_one": "Eliminare {{count}} elemento?",
     "confirmDeleteMultipleItems_many": "Eliminare {{count}} elementi?",
     "confirmDeleteMultipleItems_other": "Eliminare {{count}} elementi?",
-    "confirmDeleteMultipleItemsWithFolders_one": "Eliminare {{count}} elemento? Questo include una cartella e il suo contenuto.",
-    "confirmDeleteMultipleItemsWithFolders_many": "Eliminare {{count}} elementi? Questo include cartelle e il loro contenuto.",
-    "confirmDeleteMultipleItemsWithFolders_other": "Eliminare {{count}} elementi? Questo include cartelle e il loro contenuto.",
+    "confirmDeleteMultipleItemsWithFolders_one": "Eliminare {{count}} elemento? Include una cartella e il suo contenuto.",
+    "confirmDeleteMultipleItemsWithFolders_many": "Eliminare {{count}} elementi? Include cartelle e il loro contenuto.",
+    "confirmDeleteMultipleItemsWithFolders_other": "Eliminare {{count}} elementi? Include cartelle e il loro contenuto.",
     "confirmDeleteFolder": "Eliminare la cartella \"{{name}}\" e tutto il suo contenuto?",
-    "moveToTrashWarning": "Verrà spostato nel Cestino di Termix e potrà essere ripristinato fino alla fine del periodo di conservazione.",
+    "moveToTrashWarning": "Verrà spostato nel Cestino di Termix e potrà essere ripristinato fino alla scadenza del periodo di conservazione.",
     "itemsMovedToTrash_one": "{{count}} elemento spostato nel Cestino",
     "itemsMovedToTrash_many": "{{count}} elementi spostati nel Cestino",
     "itemsMovedToTrash_other": "{{count}} elementi spostati nel Cestino",
@@ -496,6 +498,18 @@
     "incorrectPassphrase": "Passphrase errata. Riprova.",
     "verificationCodePrompt": "Codice di verifica:",
     "changePermissions": "Modifica permessi",
+    "location": "Posizione",
+    "type": "Tipo",
+    "type_file": "File",
+    "type_directory": "Cartella",
+    "type_link": "Collegamento simbolico",
+    "linkTarget": "Destinazione del collegamento",
+    "created": "Creato",
+    "accessed": "Accesso",
+    "calculating": "Calcolo in corso...",
+    "dragOutDownloading": "Salvataggio nella cartella Download...",
+    "sizeUnavailable": "Non disponibile",
+    "propertiesTitle": "Proprietà - {{name}}",
     "currentPermissions": "Permessi attuali",
     "owner": "Proprietario",
     "group": "Gruppo",
@@ -771,6 +785,15 @@
     },
     "info": {
       "title": "Informazioni sul file"
+    },
+    "read": {
+      "title": "Leggi un file di testo",
+      "description": "Restituisce il testo di un file sull'host. I file superiori a 256 KB vengono rifiutati."
+    },
+    "write": {
+      "title": "Scrivi un file di testo",
+      "description": "Salva il testo in un file sull'host, sostituendo il contenuto esistente. La cartella deve esistere.",
+      "content": "Contenuto"
     },
     "mkdir": {
       "title": "Crea cartella"

@@ -9,6 +9,9 @@ import {
   clearSessionOrigin,
   setSessionProtocol,
   listHosts,
+  canDownloadFromServer,
+  downloadFromServer,
+  isFtpSession,
 } from "./client";
 import { fileProtocol } from "../host-settings";
 import { getPreferredProtocol } from "../lib/file-protocol";
@@ -576,12 +579,28 @@ export interface DownloadProgressEvent {
   total?: number;
 }
 
+/**
+ * Downloads a file. Returns "browser" when the browser took it over and shows
+ * its own progress, "done" when the whole file came through here.
+ */
 export async function downloadSSHFileStream(
   sessionId: string,
   filePath: string,
   onProgress?: (event: DownloadProgressEvent) => void,
   signal?: AbortSignal,
-): Promise<void> {
+): Promise<"browser" | "done"> {
+  const fileName = filePath.split("/").pop() || "download";
+  if (canDownloadFromServer(sessionId)) {
+    if (!isFtpSession(sessionId)) {
+      // Ask first, so a file only root can read still gets the sudo prompt.
+      await getFileManagerApiForSession(sessionId).post("/downloadCheck", {
+        sessionId,
+        path: filePath,
+      });
+    }
+    await downloadFromServer(sessionId, filePath, fileName);
+    return "browser";
+  }
   const response = await getFileManagerApiForSession(sessionId).post(
     "/downloadFileStream",
     { sessionId, path: filePath },
@@ -595,8 +614,8 @@ export async function downloadSSHFileStream(
     },
   );
   const blob = response.data as Blob;
-  const fileName = filePath.split("/").pop() || "download";
   triggerBlobDownload(blob, fileName);
+  return "done";
 }
 
 export async function createSSHFile(

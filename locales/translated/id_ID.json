@@ -132,6 +132,7 @@
     "folder": "Folder",
     "uploadFile": "Unggah File",
     "downloadFile": "Unduh",
+    "downloadToLocalFolder": "Unduh ke folder lokal",
     "extractArchive": "Ekstrak Arsip",
     "extractingArchive": "Mengekstrak {{name}}...",
     "archiveExtractedSuccessfully": "{{name}} berhasil diekstrak",
@@ -172,6 +173,7 @@
     "uploadedFolderFiles_other": "{{count}} file berhasil diunggah",
     "uploadedFolderPartial": "Berhasil mengunggah {{uploaded}} file, {{failed}} gagal",
     "fileDownloadedSuccessfully": "File \"{{name}}\" berhasil diunduh",
+    "downloadStarted": "Mengunduh \"{{name}}\" di browser Anda",
     "failedToDownloadFile": "Gagal mengunduh file",
     "fileCreatedSuccessfully": "File \"{{name}}\" berhasil dibuat",
     "folderCreatedSuccessfully": "Folder \"{{name}}\" berhasil dibuat",
@@ -432,6 +434,18 @@
     "incorrectPassphrase": "Passphrase salah. Silakan coba lagi.",
     "verificationCodePrompt": "Kode verifikasi:",
     "changePermissions": "Ubah Izin",
+    "location": "Lokasi",
+    "type": "Tipe",
+    "type_file": "File",
+    "type_directory": "Folder",
+    "type_link": "Tautan simbolik",
+    "linkTarget": "Target tautan",
+    "created": "Dibuat",
+    "accessed": "Diakses",
+    "calculating": "Menghitung...",
+    "dragOutDownloading": "Menyimpan ke folder Unduhan Anda...",
+    "sizeUnavailable": "Tidak tersedia",
+    "propertiesTitle": "Properti - {{name}}",
     "currentPermissions": "Izin Saat Ini",
     "owner": "Pemilik",
     "group": "Grup",
@@ -685,6 +699,15 @@
     },
     "info": {
       "title": "Info file"
+    },
+    "read": {
+      "title": "Baca file teks",
+      "description": "Mengembalikan teks dari file di host. File lebih dari 256 KB akan ditolak."
+    },
+    "write": {
+      "title": "Tulis file teks",
+      "description": "Menyimpan teks ke file di host, menggantikan konten sebelumnya. Folder harus sudah ada.",
+      "content": "Konten"
     },
     "mkdir": {
       "title": "Buat folder"

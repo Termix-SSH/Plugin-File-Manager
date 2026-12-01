@@ -132,6 +132,7 @@
     "folder": "Φάκελος",
     "uploadFile": "Ανέβασμα Αρχείου",
     "downloadFile": "Λήψη",
+    "downloadToLocalFolder": "Λήψη σε τοπικό φάκελο",
     "extractArchive": "Εξαγωγή Αρχείου Συμπίεσης",
     "extractingArchive": "Εξαγωγή του {{name}}...",
     "archiveExtractedSuccessfully": "Το {{name}} εξήχθη με επιτυχία",
@@ -177,6 +178,7 @@
     "uploadedFolderFiles_other": "Μεταφορτώθηκαν {{count}} αρχεία με επιτυχία",
     "uploadedFolderPartial": "Ανεβάστηκαν {{uploaded}} αρχείο(α), {{failed}} απέτυχαν",
     "fileDownloadedSuccessfully": "Το αρχείο \"{{name}}\" κατεβήκε με επιτυχία",
+    "downloadStarted": "Λήψη του «{{name}}» στον περιηγητή σας",
     "failedToDownloadFile": "Αποτυχία λήψης αρχείου",
     "fileCreatedSuccessfully": "Το αρχείο \"{{name}}\" δημιουργήθηκε με επιτυχία",
     "folderCreatedSuccessfully": "Ο φάκελος \"{{name}}\" δημιουργήθηκε με επιτυχία",
@@ -323,7 +325,7 @@
     "confirmDeleteMultipleItemsWithFolders_one": "Διαγραφή {{count}} στοιχείου; Αυτό περιλαμβάνει έναν φάκελο και το περιεχόμενό του.",
     "confirmDeleteMultipleItemsWithFolders_other": "Διαγραφή {{count}} στοιχείων; Αυτό περιλαμβάνει φακέλους και το περιεχόμενό τους.",
     "confirmDeleteFolder": "Διαγραφή του φακέλου «{{name}}» και όλου του περιεχομένου του;",
-    "moveToTrashWarning": "Πηγαίνει στον Καλάθι Απορριμμάτων του Termix και μπορεί να αποκατασταθεί μέχρι να λήξει η περίοδος διατήρησης.",
+    "moveToTrashWarning": "Μεταφέρεται στον Καλάθι Απορριμμάτων του Termix και μπορεί να αποκατασταθεί μέχρι να λήξει η περίοδος διατήρησης.",
     "itemsMovedToTrash_one": "{{count}} στοιχείο μετακινήθηκε στον Καλάθι Απορριμμάτων",
     "itemsMovedToTrash_other": "{{count}} στοιχεία μετακινήθηκαν στον Καλάθι Απορριμμάτων",
     "deletingItems": "Διαγραφή: {{done}} / {{total}}. Περιμένετε να ολοκληρωθεί πριν επικολλήσετε ή ανεβάσετε αρχεία.",
@@ -464,6 +466,18 @@
     "incorrectPassphrase": "Λανθασμένη φράση κλειδιού. Παρακαλώ προσπαθήστε ξανά.",
     "verificationCodePrompt": "Κωδικός επαλήθευσης:",
     "changePermissions": "Αλλαγή δικαιωμάτων",
+    "location": "Τοποθεσία",
+    "type": "Τύπος",
+    "type_file": "Αρχείο",
+    "type_directory": "Φάκελος",
+    "type_link": "Συμβολικός σύνδεσμος",
+    "linkTarget": "Στόχος συνδέσμου",
+    "created": "Δημιουργήθηκε",
+    "accessed": "Πρόσβαση",
+    "calculating": "Υπολογισμός...",
+    "dragOutDownloading": "Αποθήκευση στον φάκελο Λήψεις...",
+    "sizeUnavailable": "Μη διαθέσιμο",
+    "propertiesTitle": "Ιδιότητες - {{name}}",
     "currentPermissions": "Τρέχοντα δικαιώματα",
     "owner": "Ιδιοκτήτης",
     "group": "Ομάδα",
@@ -728,6 +742,15 @@
     },
     "info": {
       "title": "Πληροφορίες αρχείου"
+    },
+    "read": {
+      "title": "Ανάγνωση αρχείου κειμένου",
+      "description": "Επιστρέφει το κείμενο ενός αρχείου στον υπολογιστή-ξενό. Τα αρχεία μεγαλύτερα από 256 KB απορρίπτονται."
+    },
+    "write": {
+      "title": "Εγγραφή αρχείου κειμένου",
+      "description": "Αποθηκεύει κείμενο σε αρχείο στον υπολογιστή-ξενό, αντικαθιστώντας ό,τι υπήρχε. Ο φάκελος πρέπει να υπάρχει.",
+      "content": "Περιεχόμενο"
     },
     "mkdir": {
       "title": "Δημιουργία φακέλου"

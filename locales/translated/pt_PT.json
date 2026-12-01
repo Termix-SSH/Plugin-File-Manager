@@ -132,6 +132,7 @@
     "folder": "Pasta",
     "uploadFile": "Carregar Ficheiro",
     "downloadFile": "Descarregar",
+    "downloadToLocalFolder": "Transferir para pasta local",
     "extractArchive": "Extrair Arquivo",
     "extractingArchive": "A extrair {{name}}...",
     "archiveExtractedSuccessfully": "{{name}} extraído com sucesso",
@@ -182,6 +183,7 @@
     "uploadedFolderFiles_other": "{{count}} ficheiros carregados com sucesso",
     "uploadedFolderPartial": "{{uploaded}} ficheiro(s) carregado(s), {{failed}} falharam",
     "fileDownloadedSuccessfully": "Ficheiro \"{{name}}\" descarregado com sucesso",
+    "downloadStarted": "A transferir \"{{name}}\" no seu navegador",
     "failedToDownloadFile": "Falha ao descarregar ficheiro",
     "fileCreatedSuccessfully": "Ficheiro \"{{name}}\" criado com sucesso",
     "folderCreatedSuccessfully": "Pasta \"{{name}}\" criada com sucesso",
@@ -348,7 +350,7 @@
     "confirmDeleteMultipleItemsWithFolders_many": "Eliminar {{count}} itens? Isto inclui pastas e o respetivo conteúdo.",
     "confirmDeleteMultipleItemsWithFolders_other": "Eliminar {{count}} itens? Isto inclui pastas e o respetivo conteúdo.",
     "confirmDeleteFolder": "Eliminar a pasta \"{{name}}\" e todo o seu conteúdo?",
-    "moveToTrashWarning": "Vai para o Lixo do Termix e pode ser restaurado até ao fim do período de retenção.",
+    "moveToTrashWarning": "Fica na Lixeira do Termix e pode ser restaurado até ao fim do período de retenção.",
     "itemsMovedToTrash_one": "{{count}} item movido para o Lixo",
     "itemsMovedToTrash_many": "{{count}} itens movidos para o Lixo",
     "itemsMovedToTrash_other": "{{count}} itens movidos para o Lixo",
@@ -496,6 +498,18 @@
     "incorrectPassphrase": "Frase-passe incorreta. Tente novamente.",
     "verificationCodePrompt": "Código de verificação:",
     "changePermissions": "Alterar Permissões",
+    "location": "Localização",
+    "type": "Tipo",
+    "type_file": "Ficheiro",
+    "type_directory": "Pasta",
+    "type_link": "Ligação simbólica",
+    "linkTarget": "Destino da ligação",
+    "created": "Criado",
+    "accessed": "Acedido",
+    "calculating": "A calcular...",
+    "dragOutDownloading": "A guardar na pasta de Transferências...",
+    "sizeUnavailable": "Indisponível",
+    "propertiesTitle": "Propriedades - {{name}}",
     "currentPermissions": "Permissões Atuais",
     "owner": "Proprietário",
     "group": "Grupo",
@@ -771,6 +785,15 @@
     },
     "info": {
       "title": "Informações do ficheiro"
+    },
+    "read": {
+      "title": "Ler um ficheiro de texto",
+      "description": "Retorna o texto de um ficheiro no host. Ficheiros superiores a 256 KB são recusados."
+    },
+    "write": {
+      "title": "Escrever num ficheiro de texto",
+      "description": "Guarda texto num ficheiro no host, substituindo o conteúdo existente. A pasta deve existir.",
+      "content": "Conteúdo"
     },
     "mkdir": {
       "title": "Criar pasta"

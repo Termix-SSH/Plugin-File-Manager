@@ -132,6 +132,7 @@
     "folder": "文件夹",
     "uploadFile": "上传文件",
     "downloadFile": "下载",
+    "downloadToLocalFolder": "下载到本地文件夹",
     "extractArchive": "解压归档",
     "extractingArchive": "正在解压 {{name}}...",
     "archiveExtractedSuccessfully": "{{name}} 解压成功",
@@ -172,6 +173,7 @@
     "uploadedFolderFiles_other": "已成功上传 {{count}} 个文件",
     "uploadedFolderPartial": "已上传 {{uploaded}} 个文件，{{failed}} 个失败",
     "fileDownloadedSuccessfully": "文件“{{name}}”下载成功",
+    "downloadStarted": "正在通过浏览器下载“{{name}}”",
     "failedToDownloadFile": "文件下载失败",
     "fileCreatedSuccessfully": "文件“{{name}}”创建成功",
     "folderCreatedSuccessfully": "文件夹“{{name}}”创建成功",
@@ -296,7 +298,7 @@
     "failedToSaveFile": "无法保存文件",
     "confirmDeleteSingleItem": "删除“{{name}}”？",
     "confirmDeleteMultipleItems_other": "删除 {{count}} 个项目？",
-    "confirmDeleteMultipleItemsWithFolders_other": "删除 {{count}} 个项目？这将包括文件夹及其内容。",
+    "confirmDeleteMultipleItemsWithFolders_other": "删除 {{count}} 个项目？其中包括文件夹及其内容。",
     "confirmDeleteFolder": "删除文件夹“{{name}}”及其所有内容？",
     "moveToTrashWarning": "文件将移至 Termix 回收站，在保留期结束前可以恢复。",
     "itemsMovedToTrash_other": "已将 {{count}} 个项目移至废纸篓",
@@ -432,6 +434,18 @@
     "incorrectPassphrase": "密码短语不正确。请重试。",
     "verificationCodePrompt": "验证码：",
     "changePermissions": "更改权限",
+    "location": "位置",
+    "type": "类型",
+    "type_file": "文件",
+    "type_directory": "文件夹",
+    "type_link": "符号链接",
+    "linkTarget": "链接目标",
+    "created": "创建时间",
+    "accessed": "访问时间",
+    "calculating": "计算中...",
+    "dragOutDownloading": "正在保存到下载文件夹...",
+    "sizeUnavailable": "不可用",
+    "propertiesTitle": "属性 - {{name}}",
     "currentPermissions": "当前权限",
     "owner": "所有者",
     "group": "用户组",
@@ -685,6 +699,15 @@
     },
     "info": {
       "title": "文件信息"
+    },
+    "read": {
+      "title": "读取文本文件",
+      "description": "返回主机上文件的内容。超过 256 KB 的文件将被拒绝。"
+    },
+    "write": {
+      "title": "写入文本文件",
+      "description": "将文本保存到主机上的文件，替换原有内容。目标文件夹必须存在。",
+      "content": "内容"
     },
     "mkdir": {
       "title": "创建文件夹"

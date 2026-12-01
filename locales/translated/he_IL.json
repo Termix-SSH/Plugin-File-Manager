@@ -132,6 +132,7 @@
     "folder": "תיקייה",
     "uploadFile": "העלה קובץ",
     "downloadFile": "הורד",
+    "downloadToLocalFolder": "הורד לתיקייה מקומית",
     "extractArchive": "חלץ ארכיון",
     "extractingArchive": "מחלץ את {{name}}...",
     "archiveExtractedSuccessfully": "{{name}} חולץ בהצלחה",
@@ -182,6 +183,7 @@
     "uploadedFolderFiles_other": "{{count}} קבצים הועלו בהצלחה",
     "uploadedFolderPartial": "{{uploaded}} קובץ/ים הועלו, {{failed}} נכשלו",
     "fileDownloadedSuccessfully": "הקובץ \"{{name}}\" הורד בהצלחה",
+    "downloadStarted": "מוריד את \"{{name}}\" בדפדפן שלך",
     "failedToDownloadFile": "הורדת הקובץ נכשלה",
     "fileCreatedSuccessfully": "הקובץ \"{{name}}\" נוצר בהצלחה",
     "folderCreatedSuccessfully": "התיקייה \"{{name}}\" נוצרה בהצלחה",
@@ -342,11 +344,11 @@
     "failedToSaveFile": "שמירת הקובץ נכשלה",
     "confirmDeleteSingleItem": "למחוק את \"{{name}}\"?",
     "confirmDeleteMultipleItems_one": "למחוק פריט אחד?",
-    "confirmDeleteMultipleItems_two": "למחוק {{count}} פריטים?",
+    "confirmDeleteMultipleItems_two": "למחוק שני פריטים?",
     "confirmDeleteMultipleItems_other": "למחוק {{count}} פריטים?",
-    "confirmDeleteMultipleItemsWithFolders_one": "למחוק פריט אחד? זה כולל תיקייה ותוכניה.",
-    "confirmDeleteMultipleItemsWithFolders_two": "למחוק {{count}} פריטים? זה כולל תיקיות ותוכנן.",
-    "confirmDeleteMultipleItemsWithFolders_other": "למחוק {{count}} פריטים? זה כולל תיקיות ותוכנן.",
+    "confirmDeleteMultipleItemsWithFolders_one": "למחוק פריט אחד? הפעולה כוללת תיקייה ותוכניה.",
+    "confirmDeleteMultipleItemsWithFolders_two": "למחוק שני פריטים? הפעולה כוללת תיקיות ותוכניהן.",
+    "confirmDeleteMultipleItemsWithFolders_other": "למחוק {{count}} פריטים? הפעולה כוללת תיקיות ותוכניהן.",
     "confirmDeleteFolder": "למחוק את התיקייה \"{{name}}\" ואת כל תוכניה?",
     "moveToTrashWarning": "הקובץ יועבר לפח של Termix וניתן לשחזר אותו עד לסיום תקופת השמירה.",
     "itemsMovedToTrash_one": "פריט אחד הועבר לפח",
@@ -496,6 +498,18 @@
     "incorrectPassphrase": "מילת הסיסמה שגויה. אנא נסה שוב.",
     "verificationCodePrompt": "קוד אימות:",
     "changePermissions": "שינוי הרשאות",
+    "location": "מיקום",
+    "type": "סוג",
+    "type_file": "קובץ",
+    "type_directory": "תיקייה",
+    "type_link": "קישור סמלי",
+    "linkTarget": "יעד הקישור",
+    "created": "נוצר",
+    "accessed": "נגש",
+    "calculating": "מחשב...",
+    "dragOutDownloading": "שומר בתיקיית ההורדות שלך...",
+    "sizeUnavailable": "לא זמין",
+    "propertiesTitle": "מאפיינים - {{name}}",
     "currentPermissions": "הרשאות נוכחיות",
     "owner": "בעלים",
     "group": "קבוצה",
@@ -771,6 +785,15 @@
     },
     "info": {
       "title": "מידע על הקובץ"
+    },
+    "read": {
+      "title": "קריאת קובץ טקסט",
+      "description": "מחזיר את תוכן הטקסט של קובץ במארח. קבצים גדולים מ-256 ק\"ב נדחים."
+    },
+    "write": {
+      "title": "כתיבת קובץ טקסט",
+      "description": "שומר טקסט בקובץ במארח ומחליף את התוכן הקיים. התיקייה חייבת להתקיים.",
+      "content": "תוכן"
     },
     "mkdir": {
       "title": "צור תיקיה"

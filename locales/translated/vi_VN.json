@@ -132,6 +132,7 @@
     "folder": "Thư mục",
     "uploadFile": "Tải lên tệp",
     "downloadFile": "Tải xuống",
+    "downloadToLocalFolder": "Tải xuống thư mục cục bộ",
     "extractArchive": "Giải nén tập tin",
     "extractingArchive": "Đang giải nén {{name}}...",
     "archiveExtractedSuccessfully": "Giải nén {{name}} thành công",
@@ -172,6 +173,7 @@
     "uploadedFolderFiles_other": "Đã tải lên thành công {{count}} tệp",
     "uploadedFolderPartial": "Tải lên {{uploaded}} tệp, {{failed}} thất bại",
     "fileDownloadedSuccessfully": "Tải xuống tệp \"{{name}}\" thành công",
+    "downloadStarted": "Đang tải xuống \"{{name}}\" trong trình duyệt của bạn",
     "failedToDownloadFile": "Tải xuống tệp thất bại",
     "fileCreatedSuccessfully": "Tạo tệp \"{{name}}\" thành công",
     "folderCreatedSuccessfully": "Tạo thư mục \"{{name}}\" thành công",
@@ -296,7 +298,7 @@
     "failedToSaveFile": "Không thể lưu tệp",
     "confirmDeleteSingleItem": "Xóa \"{{name}}\"?",
     "confirmDeleteMultipleItems_other": "Xóa {{count}} mục?",
-    "confirmDeleteMultipleItemsWithFolders_other": "Xóa {{count}} mục? Điều này bao gồm thư mục và nội dung của chúng.",
+    "confirmDeleteMultipleItemsWithFolders_other": "Xóa {{count}} mục? Điều này bao gồm các thư mục và nội dung của chúng.",
     "confirmDeleteFolder": "Xóa thư mục \"{{name}}\" và tất cả nội dung của nó?",
     "moveToTrashWarning": "Nó sẽ được chuyển vào Thùng rác Termix và có thể khôi phục cho đến khi hết thời gian lưu trữ.",
     "itemsMovedToTrash_other": "Đã di chuyển {{count}} mục vào Thùng rác",
@@ -432,6 +434,18 @@
     "incorrectPassphrase": "Mật khẩu không đúng. Vui lòng thử lại.",
     "verificationCodePrompt": "Mã xác minh:",
     "changePermissions": "Thay đổi quyền",
+    "location": "Vị trí",
+    "type": "Loại",
+    "type_file": "Tệp",
+    "type_directory": "Thư mục",
+    "type_link": "Liên kết biểu tượng",
+    "linkTarget": "Mục tiêu liên kết",
+    "created": "Ngày tạo",
+    "accessed": "Ngày truy cập",
+    "calculating": "Đang tính toán...",
+    "dragOutDownloading": "Đang lưu vào thư mục Tải xuống của bạn...",
+    "sizeUnavailable": "Không khả dụng",
+    "propertiesTitle": "Thuộc tính - {{name}}",
     "currentPermissions": "Quyền hiện tại",
     "owner": "Chủ sở hữu",
     "group": "Nhóm",
@@ -685,6 +699,15 @@
     },
     "info": {
       "title": "Thông tin tệp"
+    },
+    "read": {
+      "title": "Đọc tệp văn bản",
+      "description": "Trả về nội dung văn bản của một tệp trên host. Các tệp lớn hơn 256 KB sẽ bị từ chối."
+    },
+    "write": {
+      "title": "Ghi tệp văn bản",
+      "description": "Lưu văn bản vào một tệp trên host, thay thế nội dung cũ. Thư mục phải tồn tại.",
+      "content": "Nội dung"
     },
     "mkdir": {
       "title": "Tạo thư mục"

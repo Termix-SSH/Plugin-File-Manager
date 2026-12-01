@@ -132,6 +132,7 @@
     "folder": "Mappe",
     "uploadFile": "Upload fil",
     "downloadFile": "Download",
+    "downloadToLocalFolder": "Download til lokal mappe",
     "extractArchive": "Udpak arkiv",
     "extractingArchive": "Udpakker {{name}}...",
     "archiveExtractedSuccessfully": "{{name}} er udpakket",
@@ -177,6 +178,7 @@
     "uploadedFolderFiles_other": "Uploadede {{count}} filer med succes",
     "uploadedFolderPartial": "Uploadede {{uploaded}} fil(er), {{failed}} mislykkedes",
     "fileDownloadedSuccessfully": "Fil \"{{name}}\" er downloadet",
+    "downloadStarted": "Downloader \"{{name}}\" i din browser",
     "failedToDownloadFile": "Kunne ikke downloade fil",
     "fileCreatedSuccessfully": "Fil \"{{name}}\" er oprettet",
     "folderCreatedSuccessfully": "Mappe \"{{name}}\" er oprettet",
@@ -323,7 +325,7 @@
     "confirmDeleteMultipleItemsWithFolders_one": "Slet {{count}} element? Dette inkluderer en mappe og dens indhold.",
     "confirmDeleteMultipleItemsWithFolders_other": "Slet {{count}} elementer? Dette inkluderer mapper og deres indhold.",
     "confirmDeleteFolder": "Slet mappen \"{{name}}\" og alt dens indhold?",
-    "moveToTrashWarning": "Den flyttes til Termix-papirkurven og kan gendannes, indtil opbevaringsperioden udløber.",
+    "moveToTrashWarning": "Den sendes til Termix-skraldespanden og kan gendannes, indtil opbevaringsperioden udløber.",
     "itemsMovedToTrash_one": "{{count}} element flyttet til Papirkurv",
     "itemsMovedToTrash_other": "{{count}} elementer flyttet til Papirkurv",
     "deletingItems": "Sletter: {{done}} / {{total}}. Vent til det er færdigt, før du indsætter eller uploader.",
@@ -464,6 +466,18 @@
     "incorrectPassphrase": "Forkert adgangskode. Prøv venligst igen.",
     "verificationCodePrompt": "Verifikationskode:",
     "changePermissions": "Ændre tilladelser",
+    "location": "Placering",
+    "type": "Type",
+    "type_file": "Fil",
+    "type_directory": "Mappe",
+    "type_link": "Symbolisk link",
+    "linkTarget": "Linkmål",
+    "created": "Oprettet",
+    "accessed": "Adgangstid",
+    "calculating": "Beregner...",
+    "dragOutDownloading": "Gemmer i din downloadsmappe...",
+    "sizeUnavailable": "Utilgængelig",
+    "propertiesTitle": "Egenskaber - {{name}}",
     "currentPermissions": "Nuværende tilladelser",
     "owner": "Ejer",
     "group": "Gruppe",
@@ -728,6 +742,15 @@
     },
     "info": {
       "title": "Filinfo"
+    },
+    "read": {
+      "title": "Læs en tekstfil",
+      "description": "Returnerer teksten fra en fil på værten. Filer over 256 KB afvises."
+    },
+    "write": {
+      "title": "Skriv en tekstfil",
+      "description": "Gemmer tekst i en fil på værten og erstatter det, der var der. Mappen skal eksistere.",
+      "content": "Indhold"
     },
     "mkdir": {
       "title": "Opret mappe"

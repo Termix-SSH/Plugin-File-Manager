@@ -132,6 +132,7 @@
     "folder": "Map",
     "uploadFile": "Bestand uploaden",
     "downloadFile": "Downloaden",
+    "downloadToLocalFolder": "Downloaden naar lokale map",
     "extractArchive": "Archief uitpakken",
     "extractingArchive": "{{name}} uitpakken...",
     "archiveExtractedSuccessfully": "{{name}} succesvol uitgepakt",
@@ -177,6 +178,7 @@
     "uploadedFolderFiles_other": "{{count}} bestanden succesvol geüpload",
     "uploadedFolderPartial": "{{uploaded}} bestand(en) geüpload, {{failed}} mislukt",
     "fileDownloadedSuccessfully": "Bestand \"{{name}}\" succesvol gedownload",
+    "downloadStarted": "Downloaden van \"{{name}}\" in uw browser",
     "failedToDownloadFile": "Bestand downloaden mislukt",
     "fileCreatedSuccessfully": "Bestand \"{{name}}\" succesvol aangemaakt",
     "folderCreatedSuccessfully": "Map \"{{name}}\" succesvol aangemaakt",
@@ -323,7 +325,7 @@
     "confirmDeleteMultipleItemsWithFolders_one": "{{count}} item verwijderen? Dit omvat een map en de inhoud ervan.",
     "confirmDeleteMultipleItemsWithFolders_other": "{{count}} items verwijderen? Dit omvat mappen en hun inhoud.",
     "confirmDeleteFolder": "De map \"{{name}}\" en al haar inhoud verwijderen?",
-    "moveToTrashWarning": "Het gaat naar de Termix-prullenbak en kan worden hersteld tot de bewaarperiode is verstreken.",
+    "moveToTrashWarning": "Het wordt verplaatst naar de Termix-prullenbak en kan worden hersteld tot de bewaarperiode is verstreken.",
     "itemsMovedToTrash_one": "{{count}} item naar Prullenbak verplaatst",
     "itemsMovedToTrash_other": "{{count}} items naar Prullenbak verplaatst",
     "deletingItems": "Verwijderen: {{done}} / {{total}}. Wacht tot het klaar is voordat je plakt of uploadt.",
@@ -464,6 +466,18 @@
     "incorrectPassphrase": "Onjuiste wachtzin. Probeer het opnieuw.",
     "verificationCodePrompt": "Verificatiecode:",
     "changePermissions": "Machtigingen wijzigen",
+    "location": "Locatie",
+    "type": "Type",
+    "type_file": "Bestand",
+    "type_directory": "Map",
+    "type_link": "Symbolische koppeling",
+    "linkTarget": "Doel van koppeling",
+    "created": "Aangemaakt",
+    "accessed": "Laatst geopend",
+    "calculating": "Berekenen...",
+    "dragOutDownloading": "Opslaan in uw Downloadmap...",
+    "sizeUnavailable": "Niet beschikbaar",
+    "propertiesTitle": "Eigenschappen - {{name}}",
     "currentPermissions": "Huidige machtigingen",
     "owner": "Eigenaar",
     "group": "Groep",
@@ -728,6 +742,15 @@
     },
     "info": {
       "title": "Bestandsinformatie"
+    },
+    "read": {
+      "title": "Een tekstbestand lezen",
+      "description": "Geeft de tekst van een bestand op de host terug. Bestanden groter dan 256 KB worden geweigerd."
+    },
+    "write": {
+      "title": "Een tekstbestand schrijven",
+      "description": "Slaat tekst op in een bestand op de host, waarbij de bestaande inhoud wordt vervangen. De map moet bestaan.",
+      "content": "Inhoud"
     },
     "mkdir": {
       "title": "Map maken"

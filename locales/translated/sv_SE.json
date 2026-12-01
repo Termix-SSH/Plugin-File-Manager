@@ -132,6 +132,7 @@
     "folder": "Mapp",
     "uploadFile": "Ladda upp fil",
     "downloadFile": "Ladda ner",
+    "downloadToLocalFolder": "Ladda ner till lokal mapp",
     "extractArchive": "Paketa ut arkiv",
     "extractingArchive": "Paketer ut {{name}}...",
     "archiveExtractedSuccessfully": "{{name}} har packats ut",
@@ -177,6 +178,7 @@
     "uploadedFolderFiles_other": "Laddade upp {{count}} filer",
     "uploadedFolderPartial": "Laddade upp {{uploaded}} fil(er), {{failed}} misslyckades",
     "fileDownloadedSuccessfully": "Filen \"{{name}}\" laddades ner",
+    "downloadStarted": "Laddar ner \"{{name}}\" i din webbläsare",
     "failedToDownloadFile": "Misslyckades med att ladda ner fil",
     "fileCreatedSuccessfully": "Filen \"{{name}}\" skapades",
     "folderCreatedSuccessfully": "Mappen \"{{name}}\" skapades",
@@ -464,6 +466,18 @@
     "incorrectPassphrase": "Fel lösenfras. Försök igen.",
     "verificationCodePrompt": "Verifieringskod:",
     "changePermissions": "Ändra behörigheter",
+    "location": "Plats",
+    "type": "Typ",
+    "type_file": "Fil",
+    "type_directory": "Mapp",
+    "type_link": "Symbolisk länk",
+    "linkTarget": "Länkmål",
+    "created": "Skapad",
+    "accessed": "Åtkomst",
+    "calculating": "Beräknar...",
+    "dragOutDownloading": "Sparar till din nedladdningsmapp...",
+    "sizeUnavailable": "Otillgänglig",
+    "propertiesTitle": "Egenskaper - {{name}}",
     "currentPermissions": "Nuvarande behörigheter",
     "owner": "Ägare",
     "group": "Grupp",
@@ -728,6 +742,15 @@
     },
     "info": {
       "title": "Filinformation"
+    },
+    "read": {
+      "title": "Läs en textfil",
+      "description": "Returnerar texten i en fil på värdmaskinen. Fil större än 256 KB avvisas."
+    },
+    "write": {
+      "title": "Skriv en textfil",
+      "description": "Sparar text till en fil på värdmaskinen och ersätter det som fanns där. Mappen måste finnas.",
+      "content": "Innehåll"
     },
     "mkdir": {
       "title": "Skapa mapp"

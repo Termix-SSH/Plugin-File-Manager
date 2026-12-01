@@ -1,7 +1,7 @@
 {
   "id": "file-manager",
   "name": "File Manager",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "description": "Browse, edit and move files over SFTP, FTP, WebDAV and SMB, including straight from one server to another.",
   "author": {
     "name": "Termix"
@@ -390,6 +390,59 @@
           "surfaces": {
             "assistant": true,
             "mcp": true
+          }
+        },
+        {
+          "id": "file-manager.read-file",
+          "titleKey": "operations.read.title",
+          "descriptionKey": "operations.read.description",
+          "icon": "FileText",
+          "scope": "host",
+          "risk": "read",
+          "permission": "use",
+          "hostAccess": "connect",
+          "inputs": [
+            {
+              "key": "path",
+              "type": "string",
+              "labelKey": "operations.path",
+              "required": true
+            }
+          ],
+          "surfaces": {
+            "assistant": true,
+            "mcp": true,
+            "palette": false
+          }
+        },
+        {
+          "id": "file-manager.write-file",
+          "titleKey": "operations.write.title",
+          "descriptionKey": "operations.write.description",
+          "icon": "FilePen",
+          "scope": "host",
+          "risk": "change",
+          "permission": "use",
+          "hostAccess": "edit",
+          "dryRun": "describe",
+          "inputs": [
+            {
+              "key": "path",
+              "type": "string",
+              "labelKey": "operations.path",
+              "required": true
+            },
+            {
+              "key": "content",
+              "type": "textarea",
+              "labelKey": "operations.write.content",
+              "required": true
+            }
+          ],
+          "surfaces": {
+            "assistant": true,
+            "mcp": true,
+            "palette": false
           }
         },
         {

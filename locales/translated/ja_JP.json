@@ -132,6 +132,7 @@
     "folder": "フォルダ",
     "uploadFile": "ファイルをアップロード",
     "downloadFile": "ダウンロード",
+    "downloadToLocalFolder": "ローカルフォルダにダウンロード",
     "extractArchive": "アーカイブを解凍",
     "extractingArchive": "{{name}} を解凍中...",
     "archiveExtractedSuccessfully": "{{name}} の解凍が完了しました",
@@ -172,6 +173,7 @@
     "uploadedFolderFiles_other": "{{count}} 個のファイルのアップロードに成功しました",
     "uploadedFolderPartial": "{{uploaded}} ファイルをアップロードしました（{{failed}} ファイル失敗）",
     "fileDownloadedSuccessfully": "ファイル \"{{name}}\" のダウンロードが完了しました",
+    "downloadStarted": "ブラウザで「{{name}}」をダウンロードしています",
     "failedToDownloadFile": "ファイルのダウンロードに失敗しました",
     "fileCreatedSuccessfully": "ファイル \"{{name}}\" の作成が完了しました",
     "folderCreatedSuccessfully": "フォルダ \"{{name}}\" の作成が完了しました",
@@ -296,9 +298,9 @@
     "failedToSaveFile": "ファイルの保存に失敗しました",
     "confirmDeleteSingleItem": "「{{name}}」を削除しますか？",
     "confirmDeleteMultipleItems_other": "{{count}} 個のアイテムを削除しますか？",
-    "confirmDeleteMultipleItemsWithFolders_other": "{{count}} 個のアイテムを削除しますか？これにはフォルダとその内容が含まれます。",
-    "confirmDeleteFolder": "フォルダ「{{name}}」とそのすべての内容を削除しますか？",
-    "moveToTrashWarning": "Termix のゴミ箱に移動し、保持期間が終了するまで復元できます。",
+    "confirmDeleteMultipleItemsWithFolders_other": "{{count}} 個のアイテムを削除しますか？フォルダとその中身が含まれます。",
+    "confirmDeleteFolder": "フォルダ「{{name}}」とその中身をすべて削除しますか？",
+    "moveToTrashWarning": "Termix のゴミ箱に移動され、保存期間が終了するまで復元できます。",
     "itemsMovedToTrash_other": "{{count}} 個のアイテムをゴミ箱に移動しました",
     "deletingItems": "削除中: {{done}} / {{total}}。貼り付けやアップロードする前に完了を待ってください。",
     "movingToTrash": "ゴミ箱へ移動中: {{done}} / {{total}}。貼り付けやアップロードする前に完了を待ってください。",
@@ -432,6 +434,18 @@
     "incorrectPassphrase": "パスフレーズが正しくありません。もう一度お試しください。",
     "verificationCodePrompt": "認証コード:",
     "changePermissions": "権限の変更",
+    "location": "場所",
+    "type": "種類",
+    "type_file": "ファイル",
+    "type_directory": "フォルダ",
+    "type_link": "シンボリックリンク",
+    "linkTarget": "リンク先",
+    "created": "作成日",
+    "accessed": "最終アクセス日",
+    "calculating": "計算中...",
+    "dragOutDownloading": "ダウンロードフォルダに保存しています...",
+    "sizeUnavailable": "利用不可",
+    "propertiesTitle": "プロパティ - {{name}}",
     "currentPermissions": "現在の権限",
     "owner": "所有者",
     "group": "グループ",
@@ -685,6 +699,15 @@
     },
     "info": {
       "title": "ファイル情報"
+    },
+    "read": {
+      "title": "テキストファイルを読み取る",
+      "description": "ホスト上のファイルのテキストを返します。256 KB を超えるファイルは拒否されます。"
+    },
+    "write": {
+      "title": "テキストファイルに書き込む",
+      "description": "ホスト上のファイルにテキストを保存し、既存の内容を上書きします。フォルダは存在している必要があります。",
+      "content": "内容"
     },
     "mkdir": {
       "title": "フォルダ作成"

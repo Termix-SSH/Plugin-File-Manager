@@ -132,6 +132,7 @@
     "folder": "Klasör",
     "uploadFile": "Dosya Yükle",
     "downloadFile": "İndir",
+    "downloadToLocalFolder": "Yerel klasöre indir",
     "extractArchive": "Arşivi Çıkar",
     "extractingArchive": "{{name}} çıkarılıyor...",
     "archiveExtractedSuccessfully": "{{name}} başarıyla çıkarıldı",
@@ -177,6 +178,7 @@
     "uploadedFolderFiles_other": "{{count}} dosya başarıyla yüklendi",
     "uploadedFolderPartial": "{{uploaded}} dosya yüklendi, {{failed}} başarısız oldu",
     "fileDownloadedSuccessfully": "\"{{name}}\" dosyası başarıyla indirildi",
+    "downloadStarted": "Tarayıcınızda \"{{name}}\" indiriliyor",
     "failedToDownloadFile": "Dosya indirilemedi",
     "fileCreatedSuccessfully": "\"{{name}}\" dosyası başarıyla oluşturuldu",
     "folderCreatedSuccessfully": "\"{{name}}\" klasörü başarıyla oluşturuldu",
@@ -323,7 +325,7 @@
     "confirmDeleteMultipleItemsWithFolders_one": "{{count}} öğe silinsin mi? Bu, bir klasörü ve içeriğini içerir.",
     "confirmDeleteMultipleItemsWithFolders_other": "{{count}} öğe silinsin mi? Bu, klasörleri ve içeriklerini içerir.",
     "confirmDeleteFolder": "\"{{name}}\" klasörü ve tüm içeriği silinsin mi?",
-    "moveToTrashWarning": "Termix Çöp Kutusu'na gider ve saklama süresi sona erene kadar geri yüklenebilir.",
+    "moveToTrashWarning": "Termix Çöp Kutusu'na taşınır ve saklama süresi sona erene kadar geri yüklenebilir.",
     "itemsMovedToTrash_one": "{{count}} öğe Çöp Kutusuna taşındı",
     "itemsMovedToTrash_other": "{{count}} öğe Çöp Kutusuna taşındı",
     "deletingItems": "Siliniyor: {{done}} / {{total}}. Yapıştırma veya yükleme işlemi yapmadan önce tamamlanmasını bekleyin.",
@@ -464,6 +466,18 @@
     "incorrectPassphrase": "Hatalı parola ifadesi. Lütfen tekrar deneyin.",
     "verificationCodePrompt": "Doğrulama kodu:",
     "changePermissions": "İzinleri Değiştir",
+    "location": "Konum",
+    "type": "Tür",
+    "type_file": "Dosya",
+    "type_directory": "Klasör",
+    "type_link": "Sembolik bağlantı",
+    "linkTarget": "Bağlantı hedefi",
+    "created": "Oluşturulma",
+    "accessed": "Erişim",
+    "calculating": "Hesaplanıyor...",
+    "dragOutDownloading": "İndirilenler klasörünüze kaydediliyor...",
+    "sizeUnavailable": "Mevcut değil",
+    "propertiesTitle": "Özellikler - {{name}}",
     "currentPermissions": "Mevcut İzinler",
     "owner": "Sahip",
     "group": "Grup",
@@ -728,6 +742,15 @@
     },
     "info": {
       "title": "Dosya bilgisi"
+    },
+    "read": {
+      "title": "Metin dosyası oku",
+      "description": "Host üzerindeki bir dosyanın metnini döndürür. 256 KB üzerindeki dosyalar reddedilir."
+    },
+    "write": {
+      "title": "Metin dosyası yaz",
+      "description": "Metni host üzerindeki bir dosyaya kaydeder, oradaki içeriği değiştirir. Klasör mevcut olmalıdır.",
+      "content": "İçerik"
     },
     "mkdir": {
       "title": "Klasör oluştur"

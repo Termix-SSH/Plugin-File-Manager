@@ -132,6 +132,7 @@
     "folder": "โฟลเดอร์",
     "uploadFile": "อัปโหลดไฟล์",
     "downloadFile": "ดาวน์โหลด",
+    "downloadToLocalFolder": "ดาวน์โหลดไปยังโฟลเดอร์ในเครื่อง",
     "extractArchive": "แตกไฟล์อาร์ไคฟ์",
     "extractingArchive": "กำลังแตก {{name}}...",
     "archiveExtractedSuccessfully": "แตก {{name}} สำเร็จ",
@@ -172,6 +173,7 @@
     "uploadedFolderFiles_other": "อัปโหลด {{count}} ไฟล์สำเร็จ",
     "uploadedFolderPartial": "อัปโหลดไฟล์ {{uploaded}} ไฟล์, ล้มเหลว {{failed}} ไฟล์",
     "fileDownloadedSuccessfully": "ดาวน์โหลดไฟล์ \"{{name}}\" สำเร็จ",
+    "downloadStarted": "กำลังดาวน์โหลด \"{{name}}\" ในเบราว์เซอร์ของคุณ",
     "failedToDownloadFile": "ดาวน์โหลดไฟล์ล้มเหลว",
     "fileCreatedSuccessfully": "สร้างไฟล์ \"{{name}}\" สำเร็จ",
     "folderCreatedSuccessfully": "สร้างโฟลเดอร์ \"{{name}}\" สำเร็จ",
@@ -294,11 +296,11 @@
     "serverError": "ข้อผิดพลาดของเซิร์ฟเวอร์",
     "fileSavedSuccessfully": "บันทึกไฟล์สำเร็จ",
     "failedToSaveFile": "ไม่สามารถบันทึกไฟล์ได้",
-    "confirmDeleteSingleItem": "ลบ \"{{name}}\" หรือไม่?",
-    "confirmDeleteMultipleItems_other": "ลบ {{count}} รายการหรือไม่?",
-    "confirmDeleteMultipleItemsWithFolders_other": "ลบ {{count}} รายการหรือไม่? รวมถึงโฟลเดอร์และเนื้อหาภายใน",
-    "confirmDeleteFolder": "ลบโฟลเดอร์ \"{{name}}\" และเนื้อหาทั้งหมดหรือไม่?",
-    "moveToTrashWarning": "ไฟล์จะถูกย้ายไปยังถังขยะของ Termix และสามารถกู้คืนได้จนกว่าจะหมดระยะเวลาการเก็บรักษา",
+    "confirmDeleteSingleItem": "ต้องการลบ \"{{name}}\" หรือไม่?",
+    "confirmDeleteMultipleItems_other": "ต้องการลบ {{count}} รายการหรือไม่?",
+    "confirmDeleteMultipleItemsWithFolders_other": "ต้องการลบ {{count}} รายการหรือไม่? รวมถึงโฟลเดอร์และเนื้อหาภายใน",
+    "confirmDeleteFolder": "ต้องการลบโฟลเดอร์ \"{{name}}\" และเนื้อหาทั้งหมดหรือไม่?",
+    "moveToTrashWarning": "ไฟล์จะถูกย้ายไปยังถังขยะของ Termix และสามารถกู้คืนได้จนกว่าจะหมดระยะเวลาเก็บรักษา",
     "itemsMovedToTrash_other": "ย้าย {{count}} รายการไปยังถังขยะแล้ว",
     "deletingItems": "กำลังลบ: {{done}} / {{total}} โปรดรอจนกว่าจะเสร็จสิ้นก่อนวางหรืออัปโหลดไฟล์",
     "movingToTrash": "กำลังย้ายไปยังถังขยะ: {{done}} / {{total}} โปรดรอจนกว่าจะเสร็จสิ้นก่อนวางหรืออัปโหลดไฟล์",
@@ -432,6 +434,18 @@
     "incorrectPassphrase": "วลีผ่านไม่ถูกต้อง โปรดลองอีกครั้ง",
     "verificationCodePrompt": "รหัสยืนยัน:",
     "changePermissions": "เปลี่ยนสิทธิ์",
+    "location": "ตำแหน่ง",
+    "type": "ประเภท",
+    "type_file": "ไฟล์",
+    "type_directory": "โฟลเดอร์",
+    "type_link": "ลิงก์สัญลักษณ์",
+    "linkTarget": "เป้าหมายของลิงก์",
+    "created": "วันที่สร้าง",
+    "accessed": "วันที่เข้าถึงล่าสุด",
+    "calculating": "กำลังคำนวณ...",
+    "dragOutDownloading": "กำลังบันทึกไปยังโฟลเดอร์ Downloads ของคุณ...",
+    "sizeUnavailable": "ไม่สามารถใช้งานได้",
+    "propertiesTitle": "คุณสมบัติ - {{name}}",
     "currentPermissions": "สิทธิ์ปัจจุบัน",
     "owner": "เจ้าของ",
     "group": "กลุ่ม",
@@ -685,6 +699,15 @@
     },
     "info": {
       "title": "ข้อมูลไฟล์"
+    },
+    "read": {
+      "title": "อ่านไฟล์ข้อความ",
+      "description": "คืนค่าข้อความจากไฟล์บนโฮสต์ ไฟล์ขนาดใหญ่กว่า 256 KB จะไม่ได้รับการยอมรับ"
+    },
+    "write": {
+      "title": "เขียนไฟล์ข้อความ",
+      "description": "บันทึกข้อความลงในไฟล์บนโฮสต์ โดยจะแทนที่เนื้อหาเดิม โฟลเดอร์ต้องมีการสร้างไว้ก่อน",
+      "content": "เนื้อหา"
     },
     "mkdir": {
       "title": "สร้างโฟลเดอร์"

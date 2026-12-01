@@ -132,6 +132,7 @@
     "folder": "Фолдер",
     "uploadFile": "Пошаљи датотеку",
     "downloadFile": "Преузми",
+    "downloadToLocalFolder": "Преузми у локални фолдер",
     "extractArchive": "Извучи архиву",
     "extractingArchive": "Извлачење {{name}}...",
     "archiveExtractedSuccessfully": "{{name}} је успешно извучен",
@@ -182,6 +183,7 @@
     "uploadedFolderFiles_other": "Успешно отпремљено {{count}} фајлова",
     "uploadedFolderPartial": "Послато {{uploaded}} датотека, {{failed}} неуспешно",
     "fileDownloadedSuccessfully": "Датотека „{{name}}“ је успешно преузета",
+    "downloadStarted": "Преузимање „{{name}}“ у прегледачу",
     "failedToDownloadFile": "Неуспешно преузимање датотеке",
     "fileCreatedSuccessfully": "Датотека „{{name}}“ је успешно креирана",
     "folderCreatedSuccessfully": "Фолдер „{{name}}“ је успешно креиран",
@@ -344,11 +346,11 @@
     "confirmDeleteMultipleItems_one": "Обриши {{count}} ставку?",
     "confirmDeleteMultipleItems_few": "Обриши {{count}} ставке?",
     "confirmDeleteMultipleItems_other": "Обриши {{count}} ставки?",
-    "confirmDeleteMultipleItemsWithFolders_one": "Обриши {{count}} ставку? Ово укључује фасциклу и њен садржај.",
-    "confirmDeleteMultipleItemsWithFolders_few": "Обриши {{count}} ставке? Ово укључује фасцикле и њихов садржај.",
-    "confirmDeleteMultipleItemsWithFolders_other": "Обриши {{count}} ставки? Ово укључује фасцикле и њихов садржај.",
-    "confirmDeleteFolder": "Обриши фасциклу „{{name}}“ и цео њен садржај?",
-    "moveToTrashWarning": "Фајл иде у Termix Канти и може се вратити док не истекне период задржавања.",
+    "confirmDeleteMultipleItemsWithFolders_one": "Обриши {{count}} ставку? Ово укључује фолдер и његов садржај.",
+    "confirmDeleteMultipleItemsWithFolders_few": "Обриши {{count}} ставке? Ово укључује фолдере и њихов садржај.",
+    "confirmDeleteMultipleItemsWithFolders_other": "Обриши {{count}} ставки? Ово укључује фолдере и њихов садржај.",
+    "confirmDeleteFolder": "Обриши фолдер „{{name}}“ и цео његов садржај?",
+    "moveToTrashWarning": "Иде у Termix Канти и може се вратити док не истекне период задржавања.",
     "itemsMovedToTrash_one": "{{count}} ставка је премештена у Кору",
     "itemsMovedToTrash_few": "{{count}} ставке су премештене у Кору",
     "itemsMovedToTrash_other": "{{count}} ставки је премештено у Кору",
@@ -496,6 +498,18 @@
     "incorrectPassphrase": "Нетачна лозинка. Покушајте поново.",
     "verificationCodePrompt": "Код за верификацију:",
     "changePermissions": "Промена дозвола",
+    "location": "Локација",
+    "type": "Тип",
+    "type_file": "Фајл",
+    "type_directory": "Фолдер",
+    "type_link": "Симболички линк",
+    "linkTarget": "Циљ линка",
+    "created": "Направљено",
+    "accessed": "Последњи приступ",
+    "calculating": "Прорачунавање...",
+    "dragOutDownloading": "Снимање у фолдер Downloads...",
+    "sizeUnavailable": "Није доступно",
+    "propertiesTitle": "Својства - {{name}}",
     "currentPermissions": "Тренутне дозволе",
     "owner": "Власник",
     "group": "Група",
@@ -771,6 +785,15 @@
     },
     "info": {
       "title": "Информације о датотеци"
+    },
+    "read": {
+      "title": "Прочитај текстуални фајл",
+      "description": "Враћа текст фајла на хосту. Фајлови већи од 256 KB су одбијени."
+    },
+    "write": {
+      "title": "Напиши текстуални фајл",
+      "description": "Снимља текст у фајл на хосту, замењујући оно што је тамо било. Фолдер мора постојати.",
+      "content": "Садржај"
     },
     "mkdir": {
       "title": "Направи фасциклу"

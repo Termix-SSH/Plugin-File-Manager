@@ -132,6 +132,7 @@
     "folder": "資料夾",
     "uploadFile": "上傳檔案",
     "downloadFile": "下載",
+    "downloadToLocalFolder": "下載至本機資料夾",
     "extractArchive": "解壓縮封存檔",
     "extractingArchive": "正在解壓縮 {{name}}...",
     "archiveExtractedSuccessfully": "{{name}} 已成功解壓縮",
@@ -172,6 +173,7 @@
     "uploadedFolderFiles_other": "已成功上傳 {{count}} 個檔案",
     "uploadedFolderPartial": "已上傳 {{uploaded}} 個檔案，{{failed}} 個失敗",
     "fileDownloadedSuccessfully": "檔案「{{name}}」已成功下載",
+    "downloadStarted": "正在瀏覽器中下載「{{name}}」",
     "failedToDownloadFile": "檔案下載失敗",
     "fileCreatedSuccessfully": "檔案「{{name}}」已成功建立",
     "folderCreatedSuccessfully": "資料夾「{{name}}」已成功建立",
@@ -296,9 +298,9 @@
     "failedToSaveFile": "無法儲存檔案",
     "confirmDeleteSingleItem": "刪除「{{name}}」？",
     "confirmDeleteMultipleItems_other": "刪除 {{count}} 個項目？",
-    "confirmDeleteMultipleItemsWithFolders_other": "刪除 {{count}} 個項目？這將包含資料夾及其內容。",
+    "confirmDeleteMultipleItemsWithFolders_other": "刪除 {{count}} 個項目？這包含資料夾及其內容。",
     "confirmDeleteFolder": "刪除資料夾「{{name}}」及其所有內容？",
-    "moveToTrashWarning": "檔案將移至 Termix 資源回收筒，在保留期限結束前可還原。",
+    "moveToTrashWarning": "項目將移至 Termix 垃圾桶，在保留期限結束前可還原。",
     "itemsMovedToTrash_other": "已將 {{count}} 個項目移至垃圾桶",
     "deletingItems": "正在刪除：{{done}} / {{total}}。請等待完成後再貼上或上傳檔案。",
     "movingToTrash": "正在移至垃圾桶：{{done}} / {{total}}。請等待完成後再貼上或上傳檔案。",
@@ -432,6 +434,18 @@
     "incorrectPassphrase": "密碼片語不正確。請再試一次。",
     "verificationCodePrompt": "驗證碼：",
     "changePermissions": "變更權限",
+    "location": "位置",
+    "type": "類型",
+    "type_file": "檔案",
+    "type_directory": "資料夾",
+    "type_link": "符號連結",
+    "linkTarget": "連結目標",
+    "created": "建立時間",
+    "accessed": "存取時間",
+    "calculating": "計算中...",
+    "dragOutDownloading": "正在儲存至您的下載資料夾...",
+    "sizeUnavailable": "無法取得",
+    "propertiesTitle": "內容屬性 - {{name}}",
     "currentPermissions": "目前權限",
     "owner": "擁有者",
     "group": "群組",
@@ -685,6 +699,15 @@
     },
     "info": {
       "title": "檔案資訊"
+    },
+    "read": {
+      "title": "讀取文字檔案",
+      "description": "傳回主機上檔案的文字內容。超過 256 KB 的檔案將被拒絕。"
+    },
+    "write": {
+      "title": "寫入文字檔案",
+      "description": "將文字儲存至主機上的檔案，並取代原有內容。該資料夾必須存在。",
+      "content": "內容"
     },
     "mkdir": {
       "title": "建立資料夾"

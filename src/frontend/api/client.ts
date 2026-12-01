@@ -96,6 +96,39 @@ export function setSessionFtp(sessionId: string, ftp: boolean): void {
   setSessionProtocol(sessionId, ftp ? "ftp" : null);
 }
 
+type StreamingApp = TermixApp & {
+  downloadFromApi?: (
+    path: string,
+    options?: { fileName?: string },
+  ) => Promise<void>;
+};
+
+/**
+ * Whether the browser can save a file straight from this server: Termix
+ * 26.12.0 or later, and the session lives here, not on a server a desktop
+ * app is linked to.
+ */
+export function canDownloadFromServer(sessionId: string): boolean {
+  return (
+    typeof (app() as StreamingApp).downloadFromApi === "function" &&
+    getSessionOrigin(sessionId) !== "remote"
+  );
+}
+
+/** Lets the browser save the file straight from this server. */
+export async function downloadFromServer(
+  sessionId: string,
+  path: string,
+  fileName: string,
+): Promise<void> {
+  const protocol = remoteSessions.get(sessionId);
+  const query = new URLSearchParams({ sessionId, path }).toString();
+  await (app() as StreamingApp).downloadFromApi!(
+    `${protocol ? `/${protocol}` : ""}/downloadFileStream?${query}`,
+    { fileName },
+  );
+}
+
 export function isFtpSession(sessionId: string): boolean {
   return remoteSessions.has(sessionId);
 }

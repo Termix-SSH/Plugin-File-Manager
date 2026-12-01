@@ -132,6 +132,7 @@
     "folder": "Тека",
     "uploadFile": "Завантажити файл",
     "downloadFile": "Завантажити",
+    "downloadToLocalFolder": "Завантажити в локальну папку",
     "extractArchive": "Розпакувати архів",
     "extractingArchive": "Розпакування {{name}}...",
     "archiveExtractedSuccessfully": "{{name}} успішно розпаковано",
@@ -187,6 +188,7 @@
     "uploadedFolderFiles_other": "Успішно завантажено {{count}} файлів",
     "uploadedFolderPartial": "Завантажено {{uploaded}} файлів, {{failed}} не вдалося",
     "fileDownloadedSuccessfully": "Файл \"{{name}}\" успішно завантажено",
+    "downloadStarted": "Завантаження «{{name}}» у вашому браузері",
     "failedToDownloadFile": "Не вдалося завантажити файл",
     "fileCreatedSuccessfully": "Файл \"{{name}}\" успішно створено",
     "folderCreatedSuccessfully": "Теку \"{{name}}\" успішно створено",
@@ -373,7 +375,7 @@
     "confirmDeleteMultipleItemsWithFolders_many": "Видалити {{count}} елементів? Це включає папки та їх вміст.",
     "confirmDeleteMultipleItemsWithFolders_other": "Видалити {{count}} елементів? Це включає папки та їх вміст.",
     "confirmDeleteFolder": "Видалити папку «{{name}}» та весь її вміст?",
-    "moveToTrashWarning": "Файл потрапить у кошик Termix і його можна буде відновити, доки не мине термін зберігання.",
+    "moveToTrashWarning": "Файл потрапить у кошик Termix і буде відновлюватися до закінчення терміну зберігання.",
     "itemsMovedToTrash_one": "{{count}} елемент переміщено у Кошик",
     "itemsMovedToTrash_few": "{{count}} елементи переміщено у Кошик",
     "itemsMovedToTrash_many": "{{count}} елементів переміщено у Кошик",
@@ -528,6 +530,18 @@
     "incorrectPassphrase": "Неправильна парольна фраза. Спробуйте ще раз.",
     "verificationCodePrompt": "Код підтвердження:",
     "changePermissions": "Змінити дозволи",
+    "location": "Розташування",
+    "type": "Тип",
+    "type_file": "Файл",
+    "type_directory": "Папка",
+    "type_link": "Символічне посилання",
+    "linkTarget": "Об'єкт посилання",
+    "created": "Створено",
+    "accessed": "Останній доступ",
+    "calculating": "Обчислення...",
+    "dragOutDownloading": "Збереження в папку «Завантаження»...",
+    "sizeUnavailable": "Недоступно",
+    "propertiesTitle": "Властивості — {{name}}",
     "currentPermissions": "Поточні дозволи",
     "owner": "Власник",
     "group": "Група",
@@ -814,6 +828,15 @@
     },
     "info": {
       "title": "Інформація про файл"
+    },
+    "read": {
+      "title": "Читання текстового файлу",
+      "description": "Повертає текст файлу на хості. Файли розміром понад 256 КБ відхиляються."
+    },
+    "write": {
+      "title": "Запис текстового файлу",
+      "description": "Зберігає текст у файлі на хості, замінюючи попередній вміст. Папка повинна існувати.",
+      "content": "Вміст"
     },
     "mkdir": {
       "title": "Створити теку"

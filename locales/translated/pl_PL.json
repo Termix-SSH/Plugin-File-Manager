@@ -132,6 +132,7 @@
     "folder": "Katalog",
     "uploadFile": "Prześlij plik",
     "downloadFile": "Pobierz",
+    "downloadToLocalFolder": "Pobierz do lokalnego folderu",
     "extractArchive": "Rozpakuj archiwum",
     "extractingArchive": "Rozpakowywanie {{name}}...",
     "archiveExtractedSuccessfully": "{{name}} zostało pomyślnie rozpakowane",
@@ -187,6 +188,7 @@
     "uploadedFolderFiles_other": "Pomyślnie przesłano {{count}} plików",
     "uploadedFolderPartial": "Przesłano {{uploaded}} plików, {{failed}} nie powiodło się",
     "fileDownloadedSuccessfully": "Plik \"{{name}}\" został pomyślnie pobrany",
+    "downloadStarted": "Pobieranie „{{name}}” w przeglądarce",
     "failedToDownloadFile": "Pobieranie pliku nie powiodło się",
     "fileCreatedSuccessfully": "Plik \"{{name}}\" został pomyślnie utworzony",
     "folderCreatedSuccessfully": "Katalog \"{{name}}\" został pomyślnie utworzony",
@@ -373,7 +375,7 @@
     "confirmDeleteMultipleItemsWithFolders_many": "Usunąć {{count}} elementów? Obejmuje to foldery i ich zawartość.",
     "confirmDeleteMultipleItemsWithFolders_other": "Usunąć {{count}} elementów? Obejmuje to foldery i ich zawartość.",
     "confirmDeleteFolder": "Usunąć folder „{{name}}” i całą jego zawartość?",
-    "moveToTrashWarning": "Trafia do Kosza Termix i może zostać przywrócony do końca okresu przechowywania.",
+    "moveToTrashWarning": "Element trafi do Kosza Termix i można go przywrócić do końca okresu przechowywania.",
     "itemsMovedToTrash_one": "{{count}} element przeniesiony do Kosza",
     "itemsMovedToTrash_few": "{{count}} elementy przeniesione do Kosza",
     "itemsMovedToTrash_many": "{{count}} elementów przeniesionych do Kosza",
@@ -528,6 +530,18 @@
     "incorrectPassphrase": "Nieprawidłowa fraza hasła. Spróbuj ponownie.",
     "verificationCodePrompt": "Kod weryfikacyjny:",
     "changePermissions": "Zmień uprawnienia",
+    "location": "Lokalizacja",
+    "type": "Typ",
+    "type_file": "Plik",
+    "type_directory": "Folder",
+    "type_link": "Łącze symboliczne",
+    "linkTarget": "Cel łącza",
+    "created": "Utworzono",
+    "accessed": "Ostatni dostęp",
+    "calculating": "Obliczanie...",
+    "dragOutDownloading": "Zapisywanie w folderze Pobrane...",
+    "sizeUnavailable": "Niedostępne",
+    "propertiesTitle": "Właściwości — {{name}}",
     "currentPermissions": "Obecne uprawnienia",
     "owner": "Właściciel",
     "group": "Grupa",
@@ -814,6 +828,15 @@
     },
     "info": {
       "title": "Informacje o pliku"
+    },
+    "read": {
+      "title": "Czytaj plik tekstowy",
+      "description": "Zwraca treść pliku na hoście. Pliki większe niż 256 KB są odrzucane."
+    },
+    "write": {
+      "title": "Zapisz plik tekstowy",
+      "description": "Zapisuje tekst do pliku na hoście, zastępując poprzednią zawartość. Folder musi istnieć.",
+      "content": "Zawartość"
     },
     "mkdir": {
       "title": "Utwórz folder"

@@ -132,6 +132,7 @@
     "folder": "Mapes",
     "uploadFile": "Augšupielādēt failu",
     "downloadFile": "Lejupielādēt",
+    "downloadToLocalFolder": "Lejupielādēt uz vietējo mapi",
     "extractArchive": "Izpakot arhīvu",
     "extractingArchive": "Izpako {{name}}...",
     "archiveExtractedSuccessfully": "{{name}} veiksmīgi izpakots",
@@ -182,6 +183,7 @@
     "uploadedFolderFiles_other": "Veiksmīgi augšupielādēti {{count}} faili",
     "uploadedFolderPartial": "Augšupielādēti {{uploaded}} faili, {{failed}} neizdevās",
     "fileDownloadedSuccessfully": "Fails \"{{name}}\" veiksmīgi lejupielādēts",
+    "downloadStarted": "Lejupielādē \"{{name}}\" pārlūkprogrammā",
     "failedToDownloadFile": "Neizdevās lejupielādēt failu",
     "fileCreatedSuccessfully": "Fails \"{{name}}\" veiksmīgi izveidots",
     "folderCreatedSuccessfully": "Mape \"{{name}}\" veiksmīgi izveidota",
@@ -348,7 +350,7 @@
     "confirmDeleteMultipleItemsWithFolders_one": "Dzēst {{count}} vienumu? Tas ietver mapi un tās saturu.",
     "confirmDeleteMultipleItemsWithFolders_other": "Dzēst {{count}} vienumus? Tas ietver mapes un to saturu.",
     "confirmDeleteFolder": "Dzēst mapi \"{{name}}\" un visu tās saturu?",
-    "moveToTrashWarning": "Tas nonāk Termix Lūkā un var tikt atjaunots, līdz beidzas glabāšanas periods.",
+    "moveToTrashWarning": "Tas nonāk Termix grozā un to var atjaunot, kamēr beidzas glabāšanas periods.",
     "itemsMovedToTrash_zero": "{{count}} elementi pārvietoti uz Lūkaku",
     "itemsMovedToTrash_one": "{{count}} elements pārvietots uz Lūkaku",
     "itemsMovedToTrash_other": "{{count}} elementi pārvietoti uz Lūkaku",
@@ -496,6 +498,18 @@
     "incorrectPassphrase": "Nepareiza parolfrāze. Lūdzu, mēģiniet vēlreiz.",
     "verificationCodePrompt": "Verifikācijas kods:",
     "changePermissions": "Mainīt atļaujas",
+    "location": "Atrašanās vieta",
+    "type": "Tips",
+    "type_file": "Fails",
+    "type_directory": "Mape",
+    "type_link": "Simboliskā saite",
+    "linkTarget": "Saites mērķis",
+    "created": "Izveidots",
+    "accessed": "Piekļūts",
+    "calculating": "Aprēķina...",
+    "dragOutDownloading": "Saglabā lejupielādes mapē...",
+    "sizeUnavailable": "Nav pieejams",
+    "propertiesTitle": "Īpašības - {{name}}",
     "currentPermissions": "Pašreizējās atļaujas",
     "owner": "Īpašnieks",
     "group": "Grupa",
@@ -771,6 +785,15 @@
     },
     "info": {
       "title": "Faila informācija"
+    },
+    "read": {
+      "title": "Lasīt teksta failu",
+      "description": "Atgriež faila tekstu uz hosta. Faili, kas lielāki par 256 KB, tiek noraidīti."
+    },
+    "write": {
+      "title": "Rakstīt teksta failu",
+      "description": "Saglabā tekstu failā uz hosta, aizstājot iepriekšējo saturu. Mapes ir jāeksistē.",
+      "content": "Saturs"
     },
     "mkdir": {
       "title": "Izveidot mapi"

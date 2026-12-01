@@ -132,6 +132,7 @@
     "folder": "Folder",
     "uploadFile": "Upload File",
     "downloadFile": "Download",
+    "downloadToLocalFolder": "Download to local folder",
     "extractArchive": "Extract Archive",
     "extractingArchive": "Extracting {{name}}...",
     "archiveExtractedSuccessfully": "{{name}} extracted successfully",
@@ -177,6 +178,7 @@
     "uploadedFolderFiles_other": "Uploaded {{count}} files successfully",
     "uploadedFolderPartial": "Uploaded {{uploaded}} file(s), {{failed}} failed",
     "fileDownloadedSuccessfully": "File \"{{name}}\" downloaded successfully",
+    "downloadStarted": "Downloading \"{{name}}\" in your browser",
     "failedToDownloadFile": "Failed to download file",
     "fileCreatedSuccessfully": "File \"{{name}}\" created successfully",
     "folderCreatedSuccessfully": "Folder \"{{name}}\" created successfully",
@@ -464,6 +466,18 @@
     "incorrectPassphrase": "Incorrect passphrase. Please try again.",
     "verificationCodePrompt": "Verification code:",
     "changePermissions": "Change Permissions",
+    "location": "Location",
+    "type": "Type",
+    "type_file": "File",
+    "type_directory": "Folder",
+    "type_link": "Symbolic link",
+    "linkTarget": "Link target",
+    "created": "Created",
+    "accessed": "Accessed",
+    "calculating": "Calculating...",
+    "dragOutDownloading": "Saving to your Downloads folder...",
+    "sizeUnavailable": "Unavailable",
+    "propertiesTitle": "Properties - {{name}}",
     "currentPermissions": "Current Permissions",
     "owner": "Owner",
     "group": "Group",
@@ -728,6 +742,15 @@
     },
     "info": {
       "title": "File info"
+    },
+    "read": {
+      "title": "Read a text file",
+      "description": "Returns the text of a file on the host. Files over 256 KB are refused."
+    },
+    "write": {
+      "title": "Write a text file",
+      "description": "Saves text to a file on the host, replacing what was there. The folder must exist.",
+      "content": "Content"
     },
     "mkdir": {
       "title": "Make folder"

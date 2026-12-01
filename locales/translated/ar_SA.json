@@ -132,6 +132,7 @@
     "folder": "مجلد",
     "uploadFile": "رفع ملف",
     "downloadFile": "تنزيل",
+    "downloadToLocalFolder": "تحميل إلى مجلد محلي",
     "extractArchive": "استخراج الأرشيف",
     "extractingArchive": "جارٍ استخراج {{name}}...",
     "archiveExtractedSuccessfully": "تم استخراج {{name}} بنجاح",
@@ -197,6 +198,7 @@
     "uploadedFolderFiles_other": "تم رفع {{count}} ملف بنجاح",
     "uploadedFolderPartial": "تم رفع {{uploaded}} ملف(ات)، فشل {{failed}}",
     "fileDownloadedSuccessfully": "تم تنزيل الملف \"{{name}}\" بنجاح",
+    "downloadStarted": "جارٍ تحميل \"{{name}}\" في متصفحك",
     "failedToDownloadFile": "فشل تنزيل الملف",
     "fileCreatedSuccessfully": "تم إنشاء الملف \"{{name}}\" بنجاح",
     "folderCreatedSuccessfully": "تم إنشاء المجلد \"{{name}}\" بنجاح",
@@ -592,6 +594,18 @@
     "incorrectPassphrase": "عبارة المرور غير صحيحة. يرجى المحاولة مرة أخرى.",
     "verificationCodePrompt": "رمز التحقق:",
     "changePermissions": "تغيير الأذونات",
+    "location": "الموقع",
+    "type": "النوع",
+    "type_file": "ملف",
+    "type_directory": "مجلد",
+    "type_link": "رابط رمزي",
+    "linkTarget": "هدف الرابط",
+    "created": "تاريخ الإنشاء",
+    "accessed": "تاريخ الوصول",
+    "calculating": "جارٍ الحساب...",
+    "dragOutDownloading": "جارٍ الحفظ في مجلد التنزيلات الخاص بك...",
+    "sizeUnavailable": "غير متاح",
+    "propertiesTitle": "الخصائص - {{name}}",
     "currentPermissions": "الأذونات الحالية",
     "owner": "المالك",
     "group": "المجموعة",
@@ -900,6 +914,15 @@
     },
     "info": {
       "title": "معلومات الملف"
+    },
+    "read": {
+      "title": "قراءة ملف نصي",
+      "description": "يعيد نص ملف موجود على المضيف. يتم رفض الملفات التي يزيد حجمها عن 256 كيلوبايت."
+    },
+    "write": {
+      "title": "كتابة ملف نصي",
+      "description": "يحفظ النص في ملف على المضيف، مستبدلاً ما كان موجودًا. يجب أن يكون المجلد موجودًا مسبقًا.",
+      "content": "المحتوى"
     },
     "mkdir": {
       "title": "إنشاء مجلد"

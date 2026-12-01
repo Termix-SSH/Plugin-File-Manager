@@ -32,36 +32,57 @@ import { startTransferMonitor } from "./TransferMonitor.tsx";
 import { setFileManagerApp } from "./api/client";
 import { FtpHostSection } from "./FtpHostSection.tsx";
 import { SmbHostSection, WebdavHostSection } from "./RemoteHostSections.tsx";
+import { FrameToaster } from "./components/FrameToaster.tsx";
 
 function FilesTab({ tab, host, sshHost, isVisible }: TabProps) {
   const data = tab.data as
     { initialFilePath?: string; initialPath?: string } | undefined;
   return (
-    <FileManager
-      initialHost={sshHost as never}
-      initialFilePath={data?.initialFilePath}
-      initialPath={data?.initialPath}
-      isVisible={isVisible}
-      onOpenTerminalTab={
-        host
-          ? (path) => void invokeAction("terminal.open", host, { path })
-          : undefined
-      }
-    />
+    <>
+      <FileManager
+        initialHost={sshHost as never}
+        initialFilePath={data?.initialFilePath}
+        initialPath={data?.initialPath}
+        isVisible={isVisible}
+        onOpenTerminalTab={
+          host
+            ? (path) => void invokeAction("terminal.open", host, { path })
+            : undefined
+        }
+      />
+      <FrameToaster />
+    </>
   );
 }
 
 function FilesStandalone({ hostId, params }: StandaloneViewProps) {
   return (
-    <FileManagerApp
-      hostId={hostId}
-      initialPath={params.get("path") ?? undefined}
-    />
+    <>
+      <FileManagerApp
+        hostId={hostId}
+        initialPath={params.get("path") ?? undefined}
+      />
+      <FrameToaster />
+    </>
   );
 }
 
 function SftpTab() {
-  return <SftpTransferTab />;
+  return (
+    <>
+      <SftpTransferTab />
+      <FrameToaster />
+    </>
+  );
+}
+
+function FilesCompanionView(props: Parameters<typeof FilesCompanion>[0]) {
+  return (
+    <>
+      <FilesCompanion {...props} />
+      <FrameToaster />
+    </>
+  );
 }
 
 function openHostAction(
@@ -99,7 +120,7 @@ export function activate(app: TermixApp): void {
     activityTypes: ["file_manager"],
   });
 
-  app.registerCompanion("files", FilesCompanion, {
+  app.registerCompanion("files", FilesCompanionView, {
     icon: FolderSearch,
     titleKey: "nav.files",
     order: 10,

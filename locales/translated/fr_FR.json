@@ -132,6 +132,7 @@
     "folder": "Dossier",
     "uploadFile": "Téléverser un fichier",
     "downloadFile": "Télécharger",
+    "downloadToLocalFolder": "Télécharger dans le dossier local",
     "extractArchive": "Extraire l'archive",
     "extractingArchive": "Extraction de {{name}}...",
     "archiveExtractedSuccessfully": "{{name}} extrait avec succès",
@@ -182,6 +183,7 @@
     "uploadedFolderFiles_other": "{{count}} fichiers téléversés avec succès",
     "uploadedFolderPartial": "{{uploaded}} fichier(s) téléversé(s), {{failed}} échoué(s)",
     "fileDownloadedSuccessfully": "Fichier \"{{name}}\" téléchargé avec succès",
+    "downloadStarted": "Téléchargement de « {{name}} » dans votre navigateur",
     "failedToDownloadFile": "Échec du téléchargement du fichier",
     "fileCreatedSuccessfully": "Fichier \"{{name}}\" créé avec succès",
     "folderCreatedSuccessfully": "Dossier \"{{name}}\" créé avec succès",
@@ -348,7 +350,7 @@
     "confirmDeleteMultipleItemsWithFolders_many": "Supprimer {{count}} éléments ? Cela inclut des dossiers et leur contenu.",
     "confirmDeleteMultipleItemsWithFolders_other": "Supprimer {{count}} éléments ? Cela inclut des dossiers et leur contenu.",
     "confirmDeleteFolder": "Supprimer le dossier « {{name}} » et tout son contenu ?",
-    "moveToTrashWarning": "Il sera déplacé vers la corbeille de Termix et pourra être restauré jusqu'à la fin de la période de rétention.",
+    "moveToTrashWarning": "Il est déplacé vers la corbeille de Termix et peut être restauré jusqu'à la fin de la période de rétention.",
     "itemsMovedToTrash_one": "{{count}} élément déplacé vers la Corbeille",
     "itemsMovedToTrash_many": "{{count}} éléments déplacés vers la Corbeille",
     "itemsMovedToTrash_other": "{{count}} éléments déplacés vers la Corbeille",
@@ -496,6 +498,18 @@
     "incorrectPassphrase": "Phrase de passe incorrecte. Veuillez réessayer.",
     "verificationCodePrompt": "Code de vérification :",
     "changePermissions": "Modifier les permissions",
+    "location": "Emplacement",
+    "type": "Type",
+    "type_file": "Fichier",
+    "type_directory": "Dossier",
+    "type_link": "Lien symbolique",
+    "linkTarget": "Cible du lien",
+    "created": "Créé",
+    "accessed": "Accédé",
+    "calculating": "Calcul en cours...",
+    "dragOutDownloading": "Enregistrement dans votre dossier Téléchargements...",
+    "sizeUnavailable": "Indisponible",
+    "propertiesTitle": "Propriétés - {{name}}",
     "currentPermissions": "Permissions actuelles",
     "owner": "Propriétaire",
     "group": "Groupe",
@@ -771,6 +785,15 @@
     },
     "info": {
       "title": "Informations sur le fichier"
+    },
+    "read": {
+      "title": "Lire un fichier texte",
+      "description": "Retourne le contenu texte d'un fichier sur l'hôte. Les fichiers de plus de 256 Ko sont refusés."
+    },
+    "write": {
+      "title": "Écrire un fichier texte",
+      "description": "Enregistre du texte dans un fichier sur l'hôte, en remplaçant le contenu existant. Le dossier doit exister.",
+      "content": "Contenu"
     },
     "mkdir": {
       "title": "Créer un dossier"

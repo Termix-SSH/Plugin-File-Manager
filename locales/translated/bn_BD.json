@@ -132,6 +132,7 @@
     "folder": "ফোল্ডার",
     "uploadFile": "ফাইল আপলোড করুন",
     "downloadFile": "ডাউনলোড",
+    "downloadToLocalFolder": "স্থানীয় ফোল্ডারে ডাউনলোড করুন",
     "extractArchive": "আর্কাইভ এক্সট্রাক্ট করুন",
     "extractingArchive": "{{name}} এক্সট্রাক্ট করা হচ্ছে...",
     "archiveExtractedSuccessfully": "{{name}} সফলভাবে এক্সট্রাক্ট করা হয়েছে",
@@ -177,6 +178,7 @@
     "uploadedFolderFiles_other": "{{count}} ফাইল সফলভাবে আপলোড হয়েছে",
     "uploadedFolderPartial": "{{uploaded}} ফাইল আপলোড করা হয়েছে, {{failed}} ব্যর্থ হয়েছে",
     "fileDownloadedSuccessfully": "ফাইল \"{{name}}\" সফলভাবে ডাউনলোড করা হয়েছে",
+    "downloadStarted": "আপনার ব্রাউজারে \"{{name}}\" ডাউনলোড হচ্ছে",
     "failedToDownloadFile": "ফাইল ডাউনলোড করতে ব্যর্থ হয়েছে",
     "fileCreatedSuccessfully": "ফাইল \"{{name}}\" সফলভাবে তৈরি করা হয়েছে",
     "folderCreatedSuccessfully": "ফোল্ডার \"{{name}}\" সফলভাবে তৈরি করা হয়েছে",
@@ -323,7 +325,7 @@
     "confirmDeleteMultipleItemsWithFolders_one": "{{count}}টি আইটেম মুছে ফেলবেন? এতে একটি ফোল্ডার এবং এর বিষয়বস্তু অন্তর্ভুক্ত।",
     "confirmDeleteMultipleItemsWithFolders_other": "{{count}}টি আইটেম মুছে ফেলবেন? এতে ফোল্ডার এবং তাদের বিষয়বস্তু অন্তর্ভুক্ত।",
     "confirmDeleteFolder": "ফোল্ডার \"{{name}}\" এবং এর সমস্ত বিষয়বস্তু মুছে ফেলবেন?",
-    "moveToTrashWarning": "এটি Termix ট্র্যাশে যাবে এবং রিটেনশন পিরিয়ড শেষ হওয়া পর্যন্ত পুনরুদ্ধার করা যাবে।",
+    "moveToTrashWarning": "এটি Termix ট্র্যাশে চলে যায় এবং রিটেনশন পিরিয়ড শেষ হওয়া পর্যন্ত পুনরুদ্ধার করা যেতে পারে।",
     "itemsMovedToTrash_one": "{{count}} আইটেম ট্র্যাশে সরানো হয়েছে",
     "itemsMovedToTrash_other": "{{count}} আইটেম ট্র্যাশে সরানো হয়েছে",
     "deletingItems": "মুছে ফেলা হচ্ছে: {{done}} / {{total}}। পেস্ট বা আপলোড করার আগে এটি শেষ হওয়া পর্যন্ত অপেক্ষা করুন।",
@@ -464,6 +466,18 @@
     "incorrectPassphrase": "ভুল পাসফ্রেজ। অনুগ্রহ করে আবার চেষ্টা করুন।",
     "verificationCodePrompt": "যাচাইকরণ কোড:",
     "changePermissions": "অনুমতি পরিবর্তন করুন",
+    "location": "অবস্থান",
+    "type": "ধরন",
+    "type_file": "ফাইল",
+    "type_directory": "ফোল্ডার",
+    "type_link": "সিম্বলিক লিংক",
+    "linkTarget": "লিংক টার্গেট",
+    "created": "তৈরি হয়েছে",
+    "accessed": "অ্যাক্সেস করা হয়েছে",
+    "calculating": "গণনা করা হচ্ছে...",
+    "dragOutDownloading": "আপনার ডাউনলোড ফোল্ডারে সংরক্ষণ করা হচ্ছে...",
+    "sizeUnavailable": "অনুপলব্ধ",
+    "propertiesTitle": "বৈশিষ্ট্য - {{name}}",
     "currentPermissions": "বর্তমান অনুমতি",
     "owner": "মালিক",
     "group": "গ্রুপ",
@@ -728,6 +742,15 @@
     },
     "info": {
       "title": "ফাইল তথ্য"
+    },
+    "read": {
+      "title": "একটি টেক্সট ফাইল পড়ুন",
+      "description": "হোস্টে থাকা ফাইলের টেক্সট ফেরত দেয়। ২৫৬ কেবি-এর বেশি ফাইল প্রত্যাখ্যান করা হয়।"
+    },
+    "write": {
+      "title": "একটি টেক্সট ফাইল লিখুন",
+      "description": "হোস্টে থাকা ফাইলে টেক্সট সংরক্ষণ করে, যা আগে ছিল তা প্রতিস্থাপন করে। ফোল্ডারটি অবশ্যই বিদ্যমান থাকতে হবে।",
+      "content": "বিষয়বস্তু"
     },
     "mkdir": {
       "title": "ফোল্ডার তৈরি করুন"

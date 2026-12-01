@@ -132,6 +132,7 @@
     "folder": "Folder",
     "uploadFile": "Muat Naik Fail",
     "downloadFile": "Muat Turun",
+    "downloadToLocalFolder": "Muat turun ke folder tempatan",
     "extractArchive": "Ekstrak Arkib",
     "extractingArchive": "Mengekstrak {{name}}...",
     "archiveExtractedSuccessfully": "{{name}} diekstrak dengan berjaya",
@@ -172,6 +173,7 @@
     "uploadedFolderFiles_other": "{{count}} fail berjaya dimuat naik",
     "uploadedFolderPartial": "Berjaya memuat naik {{uploaded}} fail, {{failed}} gagal",
     "fileDownloadedSuccessfully": "Fail \"{{name}}\" dimuat turun dengan berjaya",
+    "downloadStarted": "Memuat turun \"{{name}}\" dalam pelayar anda",
     "failedToDownloadFile": "Gagal memuat turun fail",
     "fileCreatedSuccessfully": "Fail \"{{name}}\" dicipta dengan berjaya",
     "folderCreatedSuccessfully": "Folder \"{{name}}\" dicipta dengan berjaya",
@@ -432,6 +434,18 @@
     "incorrectPassphrase": "Frasa laluan salah. Sila cuba lagi.",
     "verificationCodePrompt": "Kod pengesahan:",
     "changePermissions": "Tukar Kebenaran",
+    "location": "Lokasi",
+    "type": "Jenis",
+    "type_file": "Fail",
+    "type_directory": "Folder",
+    "type_link": "Pautan simbolik",
+    "linkTarget": "Sasaran pautan",
+    "created": "Dicipta",
+    "accessed": "Diakses",
+    "calculating": "Mengira...",
+    "dragOutDownloading": "Menyimpan ke folder Muat Turun anda...",
+    "sizeUnavailable": "Tidak tersedia",
+    "propertiesTitle": "Sifat - {{name}}",
     "currentPermissions": "Kebenaran Semasa",
     "owner": "Pemilik",
     "group": "Kumpulan",
@@ -685,6 +699,15 @@
     },
     "info": {
       "title": "Maklumat fail"
+    },
+    "read": {
+      "title": "Baca fail teks",
+      "description": "Mengembalikan teks fail pada hos. Fail melebihi 256 KB akan ditolak."
+    },
+    "write": {
+      "title": "Tulis fail teks",
+      "description": "Menyimpan teks ke fail pada hos, menggantikan apa yang ada. Folder mesti wujud.",
+      "content": "Kandungan"
     },
     "mkdir": {
       "title": "Buat folder"

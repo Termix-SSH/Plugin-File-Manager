@@ -132,6 +132,7 @@
     "folder": "Pasta",
     "uploadFile": "Fazer Upload de Arquivo",
     "downloadFile": "Baixar",
+    "downloadToLocalFolder": "Baixar para pasta local",
     "extractArchive": "Extrair Arquivo Compactado",
     "extractingArchive": "Extraindo {{name}}...",
     "archiveExtractedSuccessfully": "{{name}} extraído com sucesso",
@@ -182,6 +183,7 @@
     "uploadedFolderFiles_other": "{{count}} arquivos enviados com sucesso",
     "uploadedFolderPartial": "{{uploaded}} arquivo(s) enviado(s), {{failed}} falhou(m)",
     "fileDownloadedSuccessfully": "Arquivo \"{{name}}\" baixado com sucesso",
+    "downloadStarted": "Baixando \"{{name}}\" no seu navegador",
     "failedToDownloadFile": "Falha ao baixar arquivo",
     "fileCreatedSuccessfully": "Arquivo \"{{name}}\" criado com sucesso",
     "folderCreatedSuccessfully": "Pasta \"{{name}}\" criada com sucesso",
@@ -348,7 +350,7 @@
     "confirmDeleteMultipleItemsWithFolders_many": "Excluir {{count}} itens? Isso inclui pastas e seus conteúdos.",
     "confirmDeleteMultipleItemsWithFolders_other": "Excluir {{count}} itens? Isso inclui pastas e seus conteúdos.",
     "confirmDeleteFolder": "Excluir a pasta \"{{name}}\" e todo o seu conteúdo?",
-    "moveToTrashWarning": "Ele vai para a Lixeira do Termix e pode ser restaurado até o fim do período de retenção.",
+    "moveToTrashWarning": "O item vai para a Lixeira do Termix e pode ser restaurado até o fim do período de retenção.",
     "itemsMovedToTrash_one": "{{count}} item movido para a Lixeira",
     "itemsMovedToTrash_many": "{{count}} itens movidos para a Lixeira",
     "itemsMovedToTrash_other": "{{count}} itens movidos para a Lixeira",
@@ -496,6 +498,18 @@
     "incorrectPassphrase": "Senha incorreta. Tente novamente.",
     "verificationCodePrompt": "Código de verificação:",
     "changePermissions": "Alterar Permissões",
+    "location": "Localização",
+    "type": "Tipo",
+    "type_file": "Arquivo",
+    "type_directory": "Pasta",
+    "type_link": "Link simbólico",
+    "linkTarget": "Destino do link",
+    "created": "Criado",
+    "accessed": "Acessado",
+    "calculating": "Calculando...",
+    "dragOutDownloading": "Salvando na sua pasta de Downloads...",
+    "sizeUnavailable": "Indisponível",
+    "propertiesTitle": "Propriedades - {{name}}",
     "currentPermissions": "Permissões Atuais",
     "owner": "Proprietário",
     "group": "Grupo",
@@ -771,6 +785,15 @@
     },
     "info": {
       "title": "Informações do arquivo"
+    },
+    "read": {
+      "title": "Ler um arquivo de texto",
+      "description": "Retorna o texto de um arquivo no host. Arquivos maiores que 256 KB são recusados."
+    },
+    "write": {
+      "title": "Escrever um arquivo de texto",
+      "description": "Salva texto em um arquivo no host, substituindo o conteúdo anterior. A pasta deve existir.",
+      "content": "Conteúdo"
     },
     "mkdir": {
       "title": "Criar pasta"

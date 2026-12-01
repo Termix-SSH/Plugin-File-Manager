@@ -132,6 +132,7 @@
     "folder": "Mappe",
     "uploadFile": "Last opp fil",
     "downloadFile": "Last ned",
+    "downloadToLocalFolder": "Last ned til lokal mappe",
     "extractArchive": "Pakk ut arkiv",
     "extractingArchive": "Pakker ut {{name}}...",
     "archiveExtractedSuccessfully": "{{name}} ble pakket ut",
@@ -177,6 +178,7 @@
     "uploadedFolderFiles_other": "Laste opp {{count}} filer vellykket",
     "uploadedFolderPartial": "Lastet opp {{uploaded}} fil(er), {{failed}} mislyktes",
     "fileDownloadedSuccessfully": "Filen «{{name}}» ble lastet ned",
+    "downloadStarted": "Laster ned «{{name}}» i nettleseren din",
     "failedToDownloadFile": "Kunne ikke laste ned filen",
     "fileCreatedSuccessfully": "Filen «{{name}}» ble opprettet",
     "folderCreatedSuccessfully": "Mappen «{{name}}» ble opprettet",
@@ -323,7 +325,7 @@
     "confirmDeleteMultipleItemsWithFolders_one": "Slett {{count}} element? Dette inkluderer en mappe og innholdet i den.",
     "confirmDeleteMultipleItemsWithFolders_other": "Slett {{count}} elementer? Dette inkluderer mapper og innholdet i dem.",
     "confirmDeleteFolder": "Slett mappen «{{name}}» og alt innholdet i den?",
-    "moveToTrashWarning": "Den flyttes til Termix Papirkurv og kan gjenopprettes til beholdningsperioden utløper.",
+    "moveToTrashWarning": "Den flyttes til Termix Papirkurv og kan gjenopprettes til beholdningsperioden er over.",
     "itemsMovedToTrash_one": "{{count}} element flyttet til Papirkurv",
     "itemsMovedToTrash_other": "{{count}} elementer flyttet til Papirkurv",
     "deletingItems": "Sletter: {{done}} / {{total}}. Vent til det er ferdig før du limer inn eller laster opp.",
@@ -464,6 +466,18 @@
     "incorrectPassphrase": "Feil passfrase. Vennligst prøv igjen.",
     "verificationCodePrompt": "Verifiseringskode:",
     "changePermissions": "Endre tilganger",
+    "location": "Sted",
+    "type": "Type",
+    "type_file": "Fil",
+    "type_directory": "Mappe",
+    "type_link": "Symbolisk lenke",
+    "linkTarget": "Lenkemål",
+    "created": "Opprettet",
+    "accessed": "Sist tilgang",
+    "calculating": "Beregner...",
+    "dragOutDownloading": "Lagrer i nedlastingsmappen din...",
+    "sizeUnavailable": "Utilgjengelig",
+    "propertiesTitle": "Egenskaper – {{name}}",
     "currentPermissions": "Nåværende tilganger",
     "owner": "Eier",
     "group": "Gruppe",
@@ -728,6 +742,15 @@
     },
     "info": {
       "title": "Filinfo"
+    },
+    "read": {
+      "title": "Les en tekstfil",
+      "description": "Returnerer teksten i en fil på verten. Filer over 256 KB blir avvist."
+    },
+    "write": {
+      "title": "Skriv en tekstfil",
+      "description": "Lagrer tekst i en fil på verten og erstatter det som var der. Mappen må finnes.",
+      "content": "Innhold"
     },
     "mkdir": {
       "title": "Opprett mappe"

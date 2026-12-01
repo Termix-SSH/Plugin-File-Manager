@@ -147,7 +147,7 @@ export function DiffViewer({
     try {
       await ensureSSHConnection();
       controller.signal.throwIfAborted();
-      await downloadSSHFileStream(
+      const how = await downloadSSHFileStream(
         sshSessionId,
         file.path,
         ({ loaded, total }) => {
@@ -164,10 +164,18 @@ export function DiffViewer({
         },
         controller.signal,
       );
-      toast.success(t("fileManager.downloadFileSuccess", { name: file.name }), {
-        id: toastId,
-        duration: undefined,
-      });
+      toast.success(
+        t(
+          how === "browser"
+            ? "fileManager.downloadStarted"
+            : "fileManager.downloadFileSuccess",
+          { name: file.name },
+        ),
+        {
+          id: toastId,
+          duration: undefined,
+        },
+      );
     } catch (error: unknown) {
       if (controller.signal.aborted) {
         toast.info(t("fileManager.localTransferCancelled"), {

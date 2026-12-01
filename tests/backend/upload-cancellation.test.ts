@@ -272,13 +272,15 @@ describe("multipart upload disconnects", () => {
     req.emit("close");
   });
 
-  it("uploads with cat when the host has no SFTP server", async () => {
-    getSessionSftp.mockRejectedValue(
-      new Error("Unable to start subsystem: sftp"),
-    );
+  it.each([
+    "Unable to start subsystem: sftp",
+    "Received exit code 127 while establishing SFTP session",
+  ])("uploads with cat when SFTP fails with %s", async (message) => {
+    getSessionSftp.mockRejectedValue(new Error(message));
     const received: Buffer[] = [];
     const channel = Object.assign(
       new Writable({
+        autoDestroy: false,
         write(chunk, _enc, done) {
           received.push(chunk);
           done();

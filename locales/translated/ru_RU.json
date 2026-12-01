@@ -132,6 +132,7 @@
     "folder": "Папка",
     "uploadFile": "Загрузить файл",
     "downloadFile": "Скачать",
+    "downloadToLocalFolder": "Скачать в локальную папку",
     "extractArchive": "Извлечь архив",
     "extractingArchive": "Извлечение {{name}}...",
     "archiveExtractedSuccessfully": "{{name}} успешно извлечён",
@@ -187,6 +188,7 @@
     "uploadedFolderFiles_other": "Успешно загружены {{count}} файлов",
     "uploadedFolderPartial": "Загружено {{uploaded}} файлов, {{failed}} не удалось",
     "fileDownloadedSuccessfully": "Файл «{{name}}» успешно скачан",
+    "downloadStarted": "Загрузка «{{name}}» в вашем браузере",
     "failedToDownloadFile": "Не удалось скачать файл",
     "fileCreatedSuccessfully": "Файл «{{name}}» успешно создан",
     "folderCreatedSuccessfully": "Папка «{{name}}» успешно создана",
@@ -373,7 +375,7 @@
     "confirmDeleteMultipleItemsWithFolders_many": "Удалить {{count}} элементов? Это включает папки и их содержимое.",
     "confirmDeleteMultipleItemsWithFolders_other": "Удалить {{count}} элементов? Это включает папки и их содержимое.",
     "confirmDeleteFolder": "Удалить папку «{{name}}» и всё её содержимое?",
-    "moveToTrashWarning": "Файл попадет в корзину Termix и может быть восстановлен до истечения срока хранения.",
+    "moveToTrashWarning": "Файл попадет в корзину Termix и может быть восстановлен до окончания срока хранения.",
     "itemsMovedToTrash_one": "{{count}} элемент перемещен в Корзину",
     "itemsMovedToTrash_few": "{{count}} элемента перемещены в Корзину",
     "itemsMovedToTrash_many": "{{count}} элементов перемещены в Корзину",
@@ -528,6 +530,18 @@
     "incorrectPassphrase": "Неверная парольная фраза. Повторите попытку.",
     "verificationCodePrompt": "Код подтверждения:",
     "changePermissions": "Изменить права доступа",
+    "location": "Расположение",
+    "type": "Тип",
+    "type_file": "Файл",
+    "type_directory": "Папка",
+    "type_link": "Символическая ссылка",
+    "linkTarget": "Цель ссылки",
+    "created": "Создан",
+    "accessed": "Доступ",
+    "calculating": "Вычисление...",
+    "dragOutDownloading": "Сохранение в папку «Загрузки»...",
+    "sizeUnavailable": "Недоступно",
+    "propertiesTitle": "Свойства — {{name}}",
     "currentPermissions": "Текущие права доступа",
     "owner": "Владелец",
     "group": "Группа",
@@ -814,6 +828,15 @@
     },
     "info": {
       "title": "Сведения о файле"
+    },
+    "read": {
+      "title": "Чтение текстового файла",
+      "description": "Возвращает содержимое текстового файла на хосте. Файлы размером более 256 КБ отклоняются."
+    },
+    "write": {
+      "title": "Запись в текстовый файл",
+      "description": "Сохраняет текст в файл на хосте, заменяя предыдущее содержимое. Папка должна существовать.",
+      "content": "Содержимое"
     },
     "mkdir": {
       "title": "Создать папку"

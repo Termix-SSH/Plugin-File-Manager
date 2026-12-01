@@ -132,6 +132,7 @@
     "folder": "Kansio",
     "uploadFile": "Lataa tiedosto",
     "downloadFile": "Lataa",
+    "downloadToLocalFolder": "Lataa paikalliseen kansioon",
     "extractArchive": "Pura arkisto",
     "extractingArchive": "Puretaan {{name}}...",
     "archiveExtractedSuccessfully": "{{name}} purettu onnistuneesti",
@@ -177,6 +178,7 @@
     "uploadedFolderFiles_other": "{{count}} tiedostoa ladattu onnistuneesti",
     "uploadedFolderPartial": "Ladattiin {{uploaded}} tiedostoa, {{failed}} epäonnistui",
     "fileDownloadedSuccessfully": "Tiedosto \"{{name}}\" ladattu onnistuneesti",
+    "downloadStarted": "Ladataan tiedostoa \"{{name}}\" selaimessasi",
     "failedToDownloadFile": "Tiedoston lataaminen epäonnistui",
     "fileCreatedSuccessfully": "Tiedosto \"{{name}}\" luotu onnistuneesti",
     "folderCreatedSuccessfully": "Kansio \"{{name}}\" luotu onnistuneesti",
@@ -317,13 +319,13 @@
     "serverError": "Palvelinvirhe",
     "fileSavedSuccessfully": "Tiedosto tallennettu onnistuneesti",
     "failedToSaveFile": "Tiedoston tallennus epäonnistui",
-    "confirmDeleteSingleItem": "Haluatko poistaa \"{{name}}\"?",
+    "confirmDeleteSingleItem": "Haluatko poistaa tiedoston \"{{name}}\"?",
     "confirmDeleteMultipleItems_one": "Haluatko poistaa {{count}} kohteen?",
     "confirmDeleteMultipleItems_other": "Haluatko poistaa {{count}} kohdetta?",
     "confirmDeleteMultipleItemsWithFolders_one": "Haluatko poistaa {{count}} kohteen? Tämä sisältää kansion ja sen sisällön.",
     "confirmDeleteMultipleItemsWithFolders_other": "Haluatko poistaa {{count}} kohdetta? Tämä sisältää kansiot ja niiden sisällön.",
-    "confirmDeleteFolder": "Haluatko poistaa kansion \"{{name}}\" ja kaikki sen sisällön?",
-    "moveToTrashWarning": "Tiedosto siirretään Termixin roskakoriin, ja se voidaan palauttaa, kunnes säilytysaika päättyy.",
+    "confirmDeleteFolder": "Haluatko poistaa kansion \"{{name}}\" ja kaikki sen sisällöt?",
+    "moveToTrashWarning": "Tiedosto siirtyy Termixin roskakoriin, ja se voidaan palauttaa, kunnes säilytysaika päättyy.",
     "itemsMovedToTrash_one": "{{count}} kohde siirretty roskakoriin",
     "itemsMovedToTrash_other": "{{count}} kohdetta siirretty roskakoriin",
     "deletingItems": "Poistetaan: {{done}} / {{total}}. Odota, kunnes toimenpide on valmis, ennen kuin liität tai lataat tiedostoja.",
@@ -464,6 +466,18 @@
     "incorrectPassphrase": "Väärä salasanake. Yritä uudelleen.",
     "verificationCodePrompt": "Vahvistuskoodi:",
     "changePermissions": "Muuta oikeuksia",
+    "location": "Sijainti",
+    "type": "Tyyppi",
+    "type_file": "Tiedosto",
+    "type_directory": "Kansio",
+    "type_link": "Symbolinen linkki",
+    "linkTarget": "Linkin kohde",
+    "created": "Luotu",
+    "accessed": "Viimeksi käytetty",
+    "calculating": "Lasketaan...",
+    "dragOutDownloading": "Tallennetaan Lataukset-kansioon...",
+    "sizeUnavailable": "Ei saatavilla",
+    "propertiesTitle": "Ominaisuudet - {{name}}",
     "currentPermissions": "Nykyiset oikeudet",
     "owner": "Omistaja",
     "group": "Ryhmä",
@@ -728,6 +742,15 @@
     },
     "info": {
       "title": "Tiedoston tiedot"
+    },
+    "read": {
+      "title": "Lue tekstitystiedosto",
+      "description": "Palauttaa isäntälaitteella olevan tiedoston tekstin. Tiedostoja, jotka ovat suurempia kuin 256 kt, ei hyväksytä."
+    },
+    "write": {
+      "title": "Kirjoita tekstitystiedosto",
+      "description": "Tallentaa tekstin isäntälaitteella olevaan tiedostoon ja korvaa sen aiemman sisällön. Kansion on oltava olemassa.",
+      "content": "Sisältö"
     },
     "mkdir": {
       "title": "Luo kansio"

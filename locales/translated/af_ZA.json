@@ -132,6 +132,7 @@
     "folder": "Gids",
     "uploadFile": "Laai Lêer Op",
     "downloadFile": "Laai Af",
+    "downloadToLocalFolder": "Laai af na plaaslike gids",
     "extractArchive": "Pak Argief Uit",
     "extractingArchive": "Pak {{name}} uit...",
     "archiveExtractedSuccessfully": "{{name}} suksesvol uitgepak",
@@ -177,6 +178,7 @@
     "uploadedFolderFiles_other": "{{count}} lêers suksesvol opgelaai",
     "uploadedFolderPartial": "Het {{uploaded}} lêer(s) opgelaai, {{failed}} het misluk",
     "fileDownloadedSuccessfully": "Lêer \"{{name}}\" suksesvol afgelaai",
+    "downloadStarted": "Laai \"{{name}}\" af in jou blaaier",
     "failedToDownloadFile": "Kon nie lêer aflaai nie",
     "fileCreatedSuccessfully": "Lêer \"{{name}}\" suksesvol geskep",
     "folderCreatedSuccessfully": "Gids \"{{name}}\" suksesvol geskep",
@@ -320,10 +322,10 @@
     "confirmDeleteSingleItem": "Verwyder \"{{name}}\"?",
     "confirmDeleteMultipleItems_one": "Verwyder {{count}} item?",
     "confirmDeleteMultipleItems_other": "Verwyder {{count}} items?",
-    "confirmDeleteMultipleItemsWithFolders_one": "Verwyder {{count}} item? Dit sluit ’n gids en sy inhoud in.",
+    "confirmDeleteMultipleItemsWithFolders_one": "Verwyder {{count}} item? Dit sluit 'n gids en sy inhoud in.",
     "confirmDeleteMultipleItemsWithFolders_other": "Verwyder {{count}} items? Dit sluit gidse en hul inhoud in.",
     "confirmDeleteFolder": "Verwyder die gids \"{{name}}\" en al sy inhoud?",
-    "moveToTrashWarning": "Dit gaan na die Termix-pruim en kan herstel word tot die behoudstermyn verstryk.",
+    "moveToTrashWarning": "Dit gaan na die Termix-pruim en kan herstel word totdat die behoudstermyn verstryk.",
     "itemsMovedToTrash_one": "{{count}} item na Prulblik geskuif",
     "itemsMovedToTrash_other": "{{count}} items na Prulblik geskuif",
     "deletingItems": "Verwyder: {{done}} / {{total}}. Wag tot dit klaar is voordat jy plak of oplaai.",
@@ -464,6 +466,18 @@
     "incorrectPassphrase": "Onregte wagwoord. Probeer asseblief weer.",
     "verificationCodePrompt": "Verifikasiekode:",
     "changePermissions": "Verander Toegangsregte",
+    "location": "Ligging",
+    "type": "Tipe",
+    "type_file": "Lêer",
+    "type_directory": "Gids",
+    "type_link": "Simboliese skakel",
+    "linkTarget": "Skakel-teiken",
+    "created": "Geskep",
+    "accessed": "Toegegaan",
+    "calculating": "Bereken...",
+    "dragOutDownloading": "Stoor na jou Aflaai-gids...",
+    "sizeUnavailable": "Nie beskikbaar nie",
+    "propertiesTitle": "Eienskappe - {{name}}",
     "currentPermissions": "Huidige Toegangsregte",
     "owner": "Eienaar",
     "group": "Groep",
@@ -728,6 +742,15 @@
     },
     "info": {
       "title": "Lêer-inligting"
+    },
+    "read": {
+      "title": "Lees 'n tekslêer",
+      "description": "Gee die teks van 'n lêer op die gasheer terug. Lêers groter as 256 KB word geweier."
+    },
+    "write": {
+      "title": "Skrif 'n tekslêer",
+      "description": "Stoor teks na 'n lêer op die gasheer en vervang wat daar was. Die gids moet bestaan.",
+      "content": "Inhoud"
     },
     "mkdir": {
       "title": "Skep gids"

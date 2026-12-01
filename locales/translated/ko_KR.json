@@ -132,6 +132,7 @@
     "folder": "폴더",
     "uploadFile": "파일 업로드",
     "downloadFile": "다운로드",
+    "downloadToLocalFolder": "로컬 폴더로 다운로드",
     "extractArchive": "압축 파일 추출",
     "extractingArchive": "{{name}} 추출 중...",
     "archiveExtractedSuccessfully": "{{name}}이(가) 성공적으로 추출되었습니다",
@@ -172,6 +173,7 @@
     "uploadedFolderFiles_other": "파일 {{count}}개 업로드 완료",
     "uploadedFolderPartial": "{{uploaded}}개 파일 업로드, {{failed}}개 실패",
     "fileDownloadedSuccessfully": "파일 \"{{name}}\"이(가) 성공적으로 다운로드되었습니다",
+    "downloadStarted": "브라우저에서 \"{{name}}\" 다운로드 중",
     "failedToDownloadFile": "파일 다운로드 실패",
     "fileCreatedSuccessfully": "파일 \"{{name}}\"이(가) 성공적으로 생성되었습니다",
     "folderCreatedSuccessfully": "폴더 \"{{name}}\"이(가) 성공적으로 생성되었습니다",
@@ -297,7 +299,7 @@
     "confirmDeleteSingleItem": "\"{{name}}\"을(를) 삭제하시겠습니까?",
     "confirmDeleteMultipleItems_other": "{{count}}개 항목을 삭제하시겠습니까?",
     "confirmDeleteMultipleItemsWithFolders_other": "{{count}}개 항목을 삭제하시겠습니까? 폴더와 그 내용이 포함됩니다.",
-    "confirmDeleteFolder": "폴더 \"{{name}}\"과(와) 모든 내용을 삭제하시겠습니까?",
+    "confirmDeleteFolder": "폴더 \"{{name}}\"과 모든 내용을 삭제하시겠습니까?",
     "moveToTrashWarning": "Termix 휴지통으로 이동하며, 보존 기간이 끝날 때까지 복원할 수 있습니다.",
     "itemsMovedToTrash_other": "항목 {{count}}개를 휴지통으로 이동함",
     "deletingItems": "삭제 중: {{done}} / {{total}}. 붙여넣기 또는 업로드하기 전에 완료될 때까지 기다리세요.",
@@ -432,6 +434,18 @@
     "incorrectPassphrase": "잘못된 암호구입니다. 다시 시도해 주세요.",
     "verificationCodePrompt": "인증 코드:",
     "changePermissions": "권한 변경",
+    "location": "위치",
+    "type": "유형",
+    "type_file": "파일",
+    "type_directory": "폴더",
+    "type_link": "심볼릭 링크",
+    "linkTarget": "링크 대상",
+    "created": "생성일",
+    "accessed": "접근일",
+    "calculating": "계산 중...",
+    "dragOutDownloading": "다운로드 폴더에 저장 중...",
+    "sizeUnavailable": "사용 불가",
+    "propertiesTitle": "속성 - {{name}}",
     "currentPermissions": "현재 권한",
     "owner": "소유자",
     "group": "그룹",
@@ -685,6 +699,15 @@
     },
     "info": {
       "title": "파일 정보"
+    },
+    "read": {
+      "title": "텍스트 파일 읽기",
+      "description": "호스트의 파일 텍스트를 반환합니다. 256KB를 초과하는 파일은 거부됩니다."
+    },
+    "write": {
+      "title": "텍스트 파일 쓰기",
+      "description": "호스트의 파일에 텍스트를 저장하여 기존 내용을 덮어씁니다. 폴더가 존재해야 합니다.",
+      "content": "내용"
     },
     "mkdir": {
       "title": "폴더 만들기"

@@ -132,6 +132,7 @@
     "folder": "Mapa",
     "uploadFile": "Učitaj datoteku",
     "downloadFile": "Preuzmi",
+    "downloadToLocalFolder": "Preuzmi u lokalnu mapu",
     "extractArchive": "Raspakiraj arhivu",
     "extractingArchive": "Raspakiravanje {{name}}...",
     "archiveExtractedSuccessfully": "{{name}} uspješno raspakiran",
@@ -182,6 +183,7 @@
     "uploadedFolderFiles_other": "Uspješno prenesenih {{count}} datoteka",
     "uploadedFolderPartial": "Učitano {{uploaded}} datoteka, {{failed}} nije uspjelo",
     "fileDownloadedSuccessfully": "Datoteka \"{{name}}\" uspješno preuzeta",
+    "downloadStarted": "Preuzimanje \"{{name}}\" u pregledniku",
     "failedToDownloadFile": "Preuzimanje datoteke nije uspjelo",
     "fileCreatedSuccessfully": "Datoteka \"{{name}}\" uspješno stvorena",
     "folderCreatedSuccessfully": "Mapa \"{{name}}\" uspješno stvorena",
@@ -348,7 +350,7 @@
     "confirmDeleteMultipleItemsWithFolders_few": "Izbrisati {{count}} stavke? To uključuje mape i njihov sadržaj.",
     "confirmDeleteMultipleItemsWithFolders_other": "Izbrisati {{count}} stavki? To uključuje mape i njihov sadržaj.",
     "confirmDeleteFolder": "Izbrisati mapu \"{{name}}\" i sav njezin sadržaj?",
-    "moveToTrashWarning": "Idu u Termix smeće i mogu se vratiti dok ne istekne razdoblje zadržavanja.",
+    "moveToTrashWarning": "Idu u Termix smeće i mogu se vratiti dok traje razdoblje zadržavanja.",
     "itemsMovedToTrash_one": "{{count}} stavka premještena u smeće",
     "itemsMovedToTrash_few": "{{count}} stavke premještene u smeće",
     "itemsMovedToTrash_other": "{{count}} stavki premješteno u smeće",
@@ -496,6 +498,18 @@
     "incorrectPassphrase": "Netočan lozinski fraza. Pokušajte ponovno.",
     "verificationCodePrompt": "Kod za provjeru:",
     "changePermissions": "Promijeni dopuštenja",
+    "location": "Lokacija",
+    "type": "Vrsta",
+    "type_file": "Datoteka",
+    "type_directory": "Mapa",
+    "type_link": "Simbolička poveznica",
+    "linkTarget": "Odredište poveznice",
+    "created": "Izrađeno",
+    "accessed": "Pristupljeno",
+    "calculating": "Računanje...",
+    "dragOutDownloading": "Spremanje u mapu Preuzimanja...",
+    "sizeUnavailable": "Nedostupno",
+    "propertiesTitle": "Svojstva - {{name}}",
     "currentPermissions": "Trenutna dopuštenja",
     "owner": "Vlasnik",
     "group": "Grupa",
@@ -771,6 +785,15 @@
     },
     "info": {
       "title": "Informacije o datoteci"
+    },
+    "read": {
+      "title": "Čitanje tekstualne datoteke",
+      "description": "Vraća tekst datoteke na hostu. Datoteke veće od 256 KB odbijaju se."
+    },
+    "write": {
+      "title": "Pisanje tekstualne datoteke",
+      "description": "Sprema tekst u datoteku na hostu, zamjenjujući ono što je bilo tamo. Mapa mora postojati.",
+      "content": "Sadržaj"
     },
     "mkdir": {
       "title": "Napravi mapu"
