@@ -17,7 +17,7 @@ export interface FilesService {
   ) => Promise<
     Array<{ name: string; type: "file" | "directory" | "link"; size?: number }>
   >;
-  read: (hostId: number, path: string) => Promise<string>;
+  read: (hostId: number, path: string, maxBytes?: number) => Promise<string>;
   write: (hostId: number, path: string, content: string) => Promise<void>;
   stat: (
     hostId: number,
@@ -77,18 +77,26 @@ export function createFilesService(ctx: PluginContext): FilesService {
       });
     },
 
-    async read(hostId, path) {
+    async read(hostId, path, maxBytes) {
       return withServiceSftp(
         ctx,
         hostId,
         (sftp) =>
           new Promise<string>((resolve, reject) => {
             const chunks: Buffer[] = [];
-            const stream = sftp.createReadStream(path);
-            stream.on("data", (chunk: Buffer) => chunks.push(chunk));
-            stream.on("end", () =>
-              resolve(Buffer.concat(chunks).toString("utf8")),
+            const stream = sftp.createReadStream(
+              path,
+              maxBytes === undefined ? undefined : { end: maxBytes },
             );
+            stream.on("data", (chunk: Buffer) => chunks.push(chunk));
+            stream.on("end", () => {
+              const content = Buffer.concat(chunks);
+              if (maxBytes !== undefined && content.length > maxBytes) {
+                reject(new Error(`File exceeds ${maxBytes} bytes`));
+                return;
+              }
+              resolve(content.toString("utf8"));
+            });
             stream.on("error", reject);
           }),
       );

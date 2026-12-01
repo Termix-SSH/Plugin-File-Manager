@@ -81,7 +81,7 @@ export function registerOperations(
           `${path} is ${stats.size} bytes, over the ${MAX_READ_BYTES} this reads`,
         );
       }
-      const content = await files.read(hostId, path);
+      const content = await files.read(hostId, path, MAX_READ_BYTES);
       return { summary: `Read ${path}`, data: { content } };
     },
   });

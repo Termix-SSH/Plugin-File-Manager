@@ -30,10 +30,11 @@ function setup(stat: { isDirectory: boolean; size: number }) {
 
 describe("text file actions", () => {
   it("reads a small file", async () => {
-    const { run } = setup({ isDirectory: false, size: 5 });
+    const { files, run } = setup({ isDirectory: false, size: 5 });
     expect(
       await run("file-manager.read-file", { path: "/etc/hosts" }),
     ).toMatchObject({ data: { content: "hello" } });
+    expect(files.read).toHaveBeenCalledWith(1, "/etc/hosts", 256 * 1024);
   });
 
   it("refuses a folder and a file too big for a model", async () => {
