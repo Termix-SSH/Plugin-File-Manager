@@ -13,6 +13,9 @@
 - Links to folders show as folders in the list and the folder tree, open under their own path, and the tree keeps following when you go deeper. A link to a file shows the size of that file
 - Folders can be downloaded in the browser and the files panel too, as a zip (or tar.gz when the host has no zip) made on the fly, so nothing is written on the server. A host with neither says so
 - A folder that can't be listed shows why in place of the files instead of looking empty, also on the first folder after connecting
+- Copies between hosts of big files no longer fail after about half a minute with "This plugin call has no valid actor"
+- Saving a file you can write but don't own no longer logs a permission error each time
+- Host activity for the file manager is recorded again after connecting
 
 ## 1.4.0
 
