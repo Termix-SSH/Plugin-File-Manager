@@ -1,5 +1,5 @@
 import { useSettings } from "@termix-ssh/plugin-sdk/frontend";
-import { canBrowseFiles, fileManagerHostSetting } from "./host-settings";
+import { canBrowseFiles, hostStartPath } from "./host-settings";
 import {
   useCallback,
   useEffect,
@@ -365,11 +365,11 @@ function RemotePane({
         ...current,
         connectionState: "ready",
         sessionId: result.sessionId || String(host.id),
-        path: fileManagerHostSetting(host, "defaultPath", "") || ".",
+        path: hostStartPath(host) || ".",
       }));
       await loadRemotePath(
         result.sessionId || String(host.id),
-        fileManagerHostSetting(host, "defaultPath", "") || ".",
+        hostStartPath(host) || ".",
       );
     },
     [loadRemotePath, setPane],

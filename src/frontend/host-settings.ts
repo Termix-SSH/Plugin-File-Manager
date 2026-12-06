@@ -25,6 +25,17 @@ export function fileManagerHostSetting<T>(
     : (value as T);
 }
 
+/**
+ * The folder a new files tab opens in, or "" for the login's home folder.
+ * Older versions saved "/" as everyone's default, so "/" means home too.
+ */
+export function hostStartPath(host: object | null | undefined): string {
+  const path = fileManagerHostSetting<unknown>(host, "defaultPath", "");
+  if (typeof path !== "string") return "";
+  const trimmed = path.trim();
+  return trimmed === "/" ? "" : trimmed;
+}
+
 /** Whether files can be browsed on a host: it needs SSH and the plugin on. */
 export function canBrowseFiles(host: object | null | undefined): boolean {
   return (

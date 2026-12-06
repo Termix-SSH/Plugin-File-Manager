@@ -196,6 +196,7 @@
             "key": "defaultPath",
             "type": "string",
             "labelKey": "settings.host.defaultPath.label",
+            "descriptionKey": "settings.host.defaultPath.description",
             "requires": "enableFileManager"
           },
           {

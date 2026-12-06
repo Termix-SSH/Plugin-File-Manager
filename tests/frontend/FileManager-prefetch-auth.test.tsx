@@ -894,3 +894,24 @@ describe("FileManager list errors (#57)", () => {
     expect(grid().listError).toBe("Could not read this folder: Welcome");
   });
 });
+
+describe("FileManager start folder (#33)", () => {
+  it("opens the home folder for a host saved with / by older versions", async () => {
+    render(
+      <FileManager
+        initialHost={
+          {
+            ...host,
+            pluginSettings: { "file-manager": { defaultPath: "/" } },
+          } as SSHHost
+        }
+        compact
+      />,
+    );
+    await tick();
+    await tick();
+    expect(listCalls(".")).toHaveLength(1);
+    expect(listCalls("/")).toHaveLength(0);
+    expect(toolbar().currentPath).toBe("/home/alice");
+  });
+});

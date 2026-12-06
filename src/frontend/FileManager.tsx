@@ -2,7 +2,7 @@ import { Folder } from "lucide-react";
 import {
   availableProtocols,
   canOpenFiles,
-  fileManagerHostSetting,
+  hostStartPath,
   fileProtocol,
 } from "./host-settings";
 import {
@@ -232,22 +232,16 @@ function FileManagerContent({
     return true;
   };
   const [currentPath, setCurrentPath] = useState(
-    initialPath ||
-      fileManagerHostSetting(initialHost, "defaultPath", "") ||
-      ".",
+    initialPath || hostStartPath(initialHost) || ".",
   );
   const currentPathRef = useRef(currentPath);
   const pendingDeleteRef = useRef<Promise<unknown>>(Promise.resolve());
   currentPathRef.current = currentPath;
   const lastSuccessfulPathRef = useRef(
-    initialPath ||
-      fileManagerHostSetting(initialHost, "defaultPath", "") ||
-      ".",
+    initialPath || hostStartPath(initialHost) || ".",
   );
   const [navHistory, setNavHistory] = useState<string[]>([
-    initialPath ||
-      fileManagerHostSetting(initialHost, "defaultPath", "") ||
-      ".",
+    initialPath || hostStartPath(initialHost) || ".",
   ]);
   const [navIndex, setNavIndex] = useState(0);
   const [files, setFiles] = useState<FileItem[]>([]);

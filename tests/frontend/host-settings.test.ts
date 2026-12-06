@@ -6,6 +6,7 @@ import {
   availableProtocols,
   fileProtocol,
   usesFtp,
+  hostStartPath,
 } from "../../src/frontend/host-settings";
 
 describe("canBrowseFiles", () => {
@@ -71,5 +72,27 @@ describe("protocols", () => {
     expect(fileProtocol(sftpOnly, "smb")).toBe("sftp");
     expect(fileProtocol({ enableSsh: false })).toBeNull();
     expect(canOpenFiles({ enableSsh: false })).toBe(false);
+  });
+});
+
+describe("hostStartPath (#33)", () => {
+  const withPath = (defaultPath: unknown) => ({
+    pluginSettings: { "file-manager": { defaultPath } },
+  });
+
+  it("opens home when no path is set", () => {
+    expect(hostStartPath(withPath(undefined))).toBe("");
+    expect(hostStartPath(withPath(""))).toBe("");
+    expect(hostStartPath(null)).toBe("");
+  });
+
+  it("treats the old saved default / as home", () => {
+    expect(hostStartPath(withPath("/"))).toBe("");
+    expect(hostStartPath(withPath(" / "))).toBe("");
+  });
+
+  it("keeps a real folder", () => {
+    expect(hostStartPath(withPath("/var/www"))).toBe("/var/www");
+    expect(hostStartPath(withPath("~/src"))).toBe("~/src");
   });
 });
