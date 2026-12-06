@@ -26,6 +26,7 @@ import {
   CornerLeftUp,
   ArrowDown,
   FileSymlink,
+  FolderSymlink,
   Move,
   GitCompare,
   Loader2,
@@ -179,6 +180,10 @@ const getFileIcon = (
 
   if (file.type === "directory") {
     return <Folder className={`${iconClass} ${colorClass}`} />;
+  }
+
+  if (file.type === "link" && file.linkTargetType === "directory") {
+    return <FolderSymlink className={`${iconClass} ${colorClass}`} />;
   }
 
   if (file.type === "link") {

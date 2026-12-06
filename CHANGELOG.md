@@ -6,6 +6,7 @@
 
 - The files panel beside a terminal follows the terminal folder and syncs to it again, and its cd button types into the terminal. Following needs Termix 26.12.1
 - Open in external editor shows again in the desktop app. Picking a different editor is only offered where the app's file dialog is available; otherwise the file opens with its default app
+- Links to folders show as folders in the list and the folder tree, open under their own path, and the tree keeps following when you go deeper. A link to a file shows the size of that file
 
 ## 1.4.0
 

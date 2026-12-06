@@ -211,6 +211,7 @@ export function registerFileListingRoutes(
                   owner: string;
                   group: string;
                   linkTarget: string | undefined;
+                  linkTargetType?: "file" | "directory";
                   path: string;
                   executable: boolean;
                 }> = [];
@@ -267,17 +268,36 @@ export function registerFileListingRoutes(
                 };
 
                 const readlinkTimeout = setTimeout(sendResponse, 5000);
+                // Each link needs its readlink and a stat of what it points
+                // at, so a link to a folder shows and opens as one.
+                const pending = symlinks.length * 2;
+                const settleOne = () => {
+                  resolved++;
+                  if (resolved === pending) {
+                    clearTimeout(readlinkTimeout);
+                    sendResponse();
+                  }
+                };
 
                 for (const link of symlinks) {
                   sftp.readlink(link.path, (linkErr, target) => {
-                    resolved++;
                     if (!linkErr && target) {
                       files[link.index].linkTarget = target;
                     }
-                    if (resolved === symlinks.length) {
-                      clearTimeout(readlinkTimeout);
-                      sendResponse();
+                    settleOne();
+                  });
+                  sftp.stat(link.path, (statErr, stats) => {
+                    if (!statErr && stats) {
+                      const file = files[link.index];
+                      if (stats.isDirectory()) {
+                        file.linkTargetType = "directory";
+                        file.size = undefined;
+                      } else {
+                        file.linkTargetType = "file";
+                        file.size = stats.size;
+                      }
                     }
+                    settleOne();
                   });
                 }
               },

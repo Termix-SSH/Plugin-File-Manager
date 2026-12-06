@@ -247,7 +247,11 @@ describe("list request sharing", () => {
       try {
         const { request, sshSessions } = setup();
         const readlink = vi.fn();
-        vi.mocked(getSessionSftp).mockResolvedValue({ readlink } as never);
+        const stat = vi.fn();
+        vi.mocked(getSessionSftp).mockResolvedValue({
+          readlink,
+          stat,
+        } as never);
         const listing = request();
         await Promise.resolve();
         vi.mocked(readDirectory).mock.calls[0][2](null, [
@@ -267,7 +271,11 @@ describe("list request sharing", () => {
         await vi.advanceTimersByTimeAsync(kind === "timeout" ? 4999 : 1000);
         expect(listing.res.json).not.toHaveBeenCalled();
         if (kind === "timeout") await vi.advanceTimersByTimeAsync(1);
-        else readlink.mock.calls[0][1](null, "/target");
+        else {
+          readlink.mock.calls[0][1](null, "/target");
+          expect(listing.res.json).not.toHaveBeenCalled();
+          stat.mock.calls[0][1](new Error("dangling"));
+        }
         await listing.done;
         expect(listing.res.json).toHaveBeenCalledExactlyOnceWith({
           files: [
@@ -286,6 +294,60 @@ describe("list request sharing", () => {
       }
     },
   );
+
+  it("marks a link to a folder with its target type", async () => {
+    const { request } = setup();
+    const readlink = vi.fn((_p: string, cb: (e: null, t: string) => void) =>
+      cb(null, "/srv/data"),
+    );
+    const stat = vi.fn(
+      (path: string, cb: (e: null, s: Record<string, unknown>) => void) =>
+        cb(null, {
+          size: path.endsWith("file-link") ? 42 : 4096,
+          isDirectory: () => path.endsWith("dir-link"),
+        }),
+    );
+    vi.mocked(getSessionSftp).mockResolvedValue({ readlink, stat } as never);
+    const listing = request();
+    await reads(1);
+    const link = (filename: string) =>
+      ({
+        filename,
+        attrs: {
+          mode: 0o120777,
+          size: 9,
+          mtime: 1,
+          uid: 1,
+          gid: 1,
+          isDirectory: () => false,
+          isSymbolicLink: () => true,
+        },
+      }) as never;
+    vi.mocked(readDirectory).mock.calls[0][2](null, [
+      link("dir-link"),
+      link("file-link"),
+    ]);
+    await listing.done;
+    expect(stat).toHaveBeenCalledWith("/data/dir-link", expect.any(Function));
+    expect(listing.res.json).toHaveBeenCalledExactlyOnceWith({
+      files: [
+        expect.objectContaining({
+          name: "dir-link",
+          type: "link",
+          linkTargetType: "directory",
+          size: undefined,
+          linkTarget: "/srv/data",
+        }),
+        expect.objectContaining({
+          name: "file-link",
+          type: "link",
+          linkTargetType: "file",
+          size: 42,
+        }),
+      ],
+      path: "/data",
+    });
+  });
 
   it("shares concurrent reads, but never stores a settled result", async () => {
     const { request, sshSessions } = setup();

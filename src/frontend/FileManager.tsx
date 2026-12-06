@@ -2557,6 +2557,13 @@ function FileManagerContent({
       return;
     }
 
+    if (file.type === "link" && file.linkTargetType === "directory") {
+      // Open it under its own path, like other clients, so the folder tree
+      // keeps following.
+      navigateTo(file.path);
+      return;
+    }
+
     if (file.type === "link") {
       await handleSymlinkClick(file);
       return;
