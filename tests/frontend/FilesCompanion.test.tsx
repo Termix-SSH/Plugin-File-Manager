@@ -95,6 +95,35 @@ describe("FilesCompanion", () => {
     expect(sendInput).toHaveBeenCalledWith("cd '/it'\\''s'\r");
   });
 
+  it("a refused cd is caught", async () => {
+    const refused = Promise.reject(new Error("Not allowed on this tab"));
+    const caught = vi.spyOn(refused, "then");
+    const sent: string[] = [];
+    // A plain function: a vi.fn would attach to the promise itself.
+    const sendInput = (data: string) => {
+      sent.push(data);
+      return refused;
+    };
+    setup({ getCwd: vi.fn().mockResolvedValue("/a"), sendInput });
+    await waitFor(() =>
+      expect(screen.getByTestId("file-manager")).toBeTruthy(),
+    );
+    act(() => {
+      (lastProps().onPathChange as (path: string) => void)("/srv");
+    });
+    fireEvent.click(screen.getByTitle("companion.cdTerminal"));
+    expect(sent).toEqual(["cd '/srv'\r"]);
+    expect(caught).toHaveBeenCalled();
+    await refused.catch(() => {});
+  });
+
+  it("asks core for terminal input, which a companion cd needs", async () => {
+    const manifest = (await import("../../manifest.json")).default as {
+      contributes: { uses: string[] };
+    };
+    expect(manifest.contributes.uses).toContain("terminal.sendToActive");
+  });
+
   it("hides the terminal controls without a terminal", async () => {
     setup(null);
     await waitFor(() =>

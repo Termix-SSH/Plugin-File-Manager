@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.5.0
+
+### Fixed
+
+- The files panel beside a terminal follows the terminal folder and syncs to it again, and its cd button types into the terminal. Following needs Termix 26.12.1
+
 ## 1.4.0
 
 ### Added
