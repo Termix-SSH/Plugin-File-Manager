@@ -96,12 +96,14 @@ describe("FilesCompanion", () => {
   });
 
   it("a refused cd is caught", async () => {
-    const refused = Promise.reject(new Error("Not allowed on this tab"));
-    const caught = vi.spyOn(refused, "then");
+    let caught: ReturnType<typeof vi.spyOn> | undefined;
     const sent: string[] = [];
-    // A plain function: a vi.fn would attach to the promise itself.
+    // Rejected only when called, the way a refused frame call arrives. A
+    // plain function: a vi.fn would attach to the promise itself.
     const sendInput = (data: string) => {
       sent.push(data);
+      const refused = Promise.reject(new Error("Not allowed on this tab"));
+      caught = vi.spyOn(refused, "then");
       return refused;
     };
     setup({ getCwd: vi.fn().mockResolvedValue("/a"), sendInput });
@@ -114,7 +116,6 @@ describe("FilesCompanion", () => {
     fireEvent.click(screen.getByTitle("companion.cdTerminal"));
     expect(sent).toEqual(["cd '/srv'\r"]);
     expect(caught).toHaveBeenCalled();
-    await refused.catch(() => {});
   });
 
   it("asks core for terminal input, which a companion cd needs", async () => {
