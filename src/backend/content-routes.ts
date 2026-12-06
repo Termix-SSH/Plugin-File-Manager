@@ -44,6 +44,26 @@ const parseByteOffset = (value: string | undefined): number | null => {
  * The editor sends text. Binary callers say so with encoding "base64";
  * guessing breaks text that happens to be valid base64.
  */
+/**
+ * Puts a file's mode back after a save. Writing over a file keeps its mode,
+ * so usually there is nothing to do, and a chmod would fail for a file the
+ * user may write but does not own.
+ */
+export function restoreModeIfChanged(
+  sftp: Pick<import("ssh2").SFTPWrapper, "stat" | "chmod">,
+  filePath: string,
+  mode: number,
+  done: (error?: Error | null) => void,
+): void {
+  sftp.stat(filePath, (statErr, stats) => {
+    if (!statErr && stats && (stats.mode & 0o7777) === mode) {
+      done();
+      return;
+    }
+    sftp.chmod(filePath, mode, (chmodErr) => done(chmodErr));
+  });
+}
+
 export function decodeWriteContent(
   content: unknown,
   encoding?: unknown,
@@ -559,7 +579,7 @@ export function registerFileContentRoutes(
       const permissions = preservedMode.toString(8);
 
       if (sftp) {
-        sftp.chmod(filePath, preservedMode, (chmodErr) => {
+        restoreModeIfChanged(sftp, filePath, preservedMode, (chmodErr) => {
           if (chmodErr) {
             ctx.log.warn(
               `Failed to restore file permissions after save: ${sessionId} (${filePath}, permissions=${permissions}, error=${chmodErr.message})`,
