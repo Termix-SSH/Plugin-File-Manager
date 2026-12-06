@@ -111,3 +111,25 @@ describe("FileWindow", () => {
     expect(toast.success).not.toHaveBeenCalled();
   });
 });
+
+describe("FileWindow in a desktop frame", () => {
+  afterEach(() => {
+    delete (window as { IS_ELECTRON?: boolean }).IS_ELECTRON;
+  });
+
+  it("offers the external editor without window.electronAPI", async () => {
+    (window as { IS_ELECTRON?: boolean }).IS_ELECTRON = true;
+    expect(window.electronAPI).toBeUndefined();
+    await open();
+    const props = viewer as unknown as Record<string, unknown>;
+    expect(typeof props.onOpenExternal).toBe("function");
+    // Picking an editor needs the app's dialog, which a frame lacks.
+    expect(props.onChooseExternalEditor).toBeUndefined();
+  });
+
+  it("hides it in a browser", async () => {
+    await open();
+    const props = viewer as unknown as Record<string, unknown>;
+    expect(props.onOpenExternal).toBeUndefined();
+  });
+});

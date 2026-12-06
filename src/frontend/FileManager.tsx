@@ -70,7 +70,10 @@ import { LocalFilePane } from "./LocalFilePane.tsx";
 import { useLocalTransfers } from "./hooks/useLocalTransfers.ts";
 import { usePaneWidth } from "./hooks/usePaneWidth.ts";
 import { PaneResizeHandle } from "./components/PaneResizeHandle.tsx";
-import { isLocalFileBrowserAvailable } from "./lib/local-files";
+import {
+  canOpenInExternalEditor,
+  isLocalFileBrowserAvailable,
+} from "./lib/local-files";
 import { TransferToHostDialog } from "./components/TransferToHostDialog.tsx";
 import { FileManagerTrashDialog } from "./FileManagerTrashDialog.tsx";
 import { TerminalWindow } from "./components/TerminalWindow.tsx";
@@ -2444,8 +2447,7 @@ function FileManagerContent({
   }
 
   async function handleOpenExternally(file: FileItem) {
-    const api = window.electronAPI;
-    if (!api?.isElectron) {
+    if (!canOpenInExternalEditor()) {
       toast.error(t("fileManager.externalEditorDesktopOnly"));
       return;
     }
@@ -2566,7 +2568,7 @@ function FileManagerContent({
     }
 
     if (
-      window.electronAPI?.isElectron &&
+      canOpenInExternalEditor() &&
       opensExternally(file.name, openExternallyTypes)
     ) {
       await handleOpenExternally(file);
@@ -4339,9 +4341,7 @@ function FileManagerContent({
                 canDownloadFolders={localPaneAvailable && !isFtp}
                 onPreview={handleFileOpen}
                 onOpenExternally={
-                  window.electronAPI?.isElectron
-                    ? handleOpenExternally
-                    : undefined
+                  canOpenInExternalEditor() ? handleOpenExternally : undefined
                 }
                 onRename={handleRenameFile}
                 onCopy={isFtp ? undefined : handleCopyFiles}

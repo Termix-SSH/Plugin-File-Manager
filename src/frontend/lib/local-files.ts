@@ -16,6 +16,19 @@ export function isLocalFileBrowserAvailable(): boolean {
   return isElectron();
 }
 
+/**
+ * Opening in a desktop editor goes through this plugin's backend, so it works
+ * in a sandboxed frame too, where window.electronAPI is missing.
+ */
+export function canOpenInExternalEditor(): boolean {
+  return isElectron();
+}
+
+/** Picking the editor needs the app's file dialog, only on the main window. */
+export function canChooseExternalEditor(): boolean {
+  return typeof window !== "undefined" && !!window.electronAPI?.showOpenDialog;
+}
+
 function unwrap<T>(result: LocalFsResult<T>): T {
   if (!result || result.success !== true) {
     const message =
