@@ -133,6 +133,8 @@
     "uploadFile": "Upload File",
     "downloadFile": "Download",
     "downloadToLocalFolder": "Download to local folder",
+    "downloadFolderAsArchive": "Download as archive",
+    "folderDownloadNeedsArchiver": "Downloading a folder needs zip or tar on the host. Install one of them, then try again.",
     "extractArchive": "Extract Archive",
     "extractingArchive": "Extracting {{name}}...",
     "archiveExtractedSuccessfully": "{{name}} extracted successfully",

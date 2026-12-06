@@ -1905,6 +1905,70 @@ function FileManagerContent({
     }
   }
 
+  async function handleDownloadFolder(folder: FileItem) {
+    if (!sshSessionId) return;
+    const toastId = `download-${folder.path}-${Date.now()}`;
+    const controller = new AbortController();
+    const cancel = {
+      label: t("fileManager.cancel"),
+      onClick: () => controller.abort(),
+    };
+    try {
+      await ensureSSHConnection();
+      const { downloadSSHFolder } =
+        await import("./api/ssh-file-operations-api");
+      toast.loading(
+        <DownloadProgressToast t={t} fileName={folder.name} loaded={0} />,
+        { id: toastId, duration: Infinity, cancel },
+      );
+      const how = await downloadSSHFolder(
+        sshSessionId,
+        folder.path,
+        ({ loaded }) => {
+          if (controller.signal.aborted) return;
+          toast.loading(
+            <DownloadProgressToast
+              t={t}
+              fileName={folder.name}
+              loaded={loaded}
+            />,
+            { id: toastId, duration: Infinity, cancel },
+          );
+        },
+        controller.signal,
+      );
+      toast.success(
+        t(
+          how === "browser"
+            ? "fileManager.downloadStarted"
+            : "fileManager.fileDownloadedSuccessfully",
+          { name: folder.name },
+        ),
+        { id: toastId, duration: undefined },
+      );
+    } catch (error: unknown) {
+      if (controller.signal.aborted) {
+        toast.info(t("fileManager.localTransferCancelled"), {
+          id: toastId,
+          duration: undefined,
+        });
+        return;
+      }
+      const body = (await downloadErrorBody(error)) as {
+        code?: string;
+      } | null;
+      const status = asHttpError(error).response?.status;
+      toast.error(
+        body?.code === "noArchiver"
+          ? t("fileManager.folderDownloadNeedsArchiver")
+          : status === 403
+            ? t("fileManager.permissionDenied")
+            : t("fileManager.failedToDownloadFile"),
+        { id: toastId, duration: undefined },
+      );
+    }
+  }
+
   async function handleDownloadSelection(items: FileItem[]) {
     if (
       items.some((item) => item.type === "directory") &&
@@ -1930,6 +1994,12 @@ function FileManagerContent({
       return;
     }
     items.filter((item) => item.type === "file").forEach(handleDownloadFile);
+    // Without the desktop's local pane a folder comes down as one archive.
+    if (!isFtp) {
+      items
+        .filter((item) => item.type === "directory")
+        .forEach((folder) => void handleDownloadFolder(folder));
+    }
   }
 
   type BulkDeleteOutcome = {
@@ -4345,7 +4415,8 @@ function FileManagerContent({
                   setContextMenu((prev) => ({ ...prev, isVisible: false }))
                 }
                 onDownload={handleDownloadSelection}
-                canDownloadFolders={localPaneAvailable && !isFtp}
+                canDownloadFolders={!isFtp}
+                downloadFoldersToLocalPane={localPaneAvailable}
                 onPreview={handleFileOpen}
                 onOpenExternally={
                   canOpenInExternalEditor() ? handleOpenExternally : undefined

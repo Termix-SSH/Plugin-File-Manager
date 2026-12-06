@@ -120,11 +120,13 @@ export async function downloadFromServer(
   sessionId: string,
   path: string,
   fileName: string,
+  route = "/downloadFileStream",
+  extra: Record<string, string> = {},
 ): Promise<void> {
   const protocol = remoteSessions.get(sessionId);
-  const query = new URLSearchParams({ sessionId, path }).toString();
+  const query = new URLSearchParams({ sessionId, path, ...extra }).toString();
   await (app() as StreamingApp).downloadFromApi!(
-    `${protocol ? `/${protocol}` : ""}/downloadFileStream?${query}`,
+    `${protocol ? `/${protocol}` : ""}${route}?${query}`,
     { fileName },
   );
 }
