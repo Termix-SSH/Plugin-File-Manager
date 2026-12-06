@@ -395,7 +395,12 @@ export function registerFileListingRoutes(
                 ctx.log.error(
                   `SSH listFiles command failed with code ${code}: ${errorData.replace(/\n/g, " ").trim()}`,
                 );
-                return finish(500, { error: `Command failed: ${errorData}` });
+                // The host answered, so this is not a lost connection.
+                const detail = errorData.trim().slice(0, 300) || `exit ${code}`;
+                return finish(/no such file/i.test(errorData) ? 404 : 422, {
+                  error: `Could not read this folder: ${detail}`,
+                  listFailed: true,
+                });
               }
               release();
 
@@ -462,8 +467,9 @@ export function registerFileListingRoutes(
                 ctx.log.warn(
                   `listFiles got no listing for ${sshPath}: ${detail}`,
                 );
-                return finish(500, {
+                return finish(422, {
                   error: `Could not read this folder: ${detail}`,
+                  listFailed: true,
                 });
               }
 
@@ -530,8 +536,9 @@ export function registerFileListingRoutes(
               ctx.log.error(
                 `SSH sudo listFiles failed with code ${code}: ${errorData.replace(/\n/g, " ").trim()}`,
               );
-              return finish(500, {
-                error: `Sudo command failed: ${errorData || data}`,
+              return finish(422, {
+                error: `Sudo command failed: ${(errorData || data).trim().slice(0, 300)}`,
+                listFailed: true,
               });
             }
 

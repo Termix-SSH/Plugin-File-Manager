@@ -869,3 +869,28 @@ describe("FileManager folder upload conflicts", () => {
     },
   );
 });
+
+describe("FileManager list errors (#57)", () => {
+  it("shows why the first folder could not be listed instead of empty", async () => {
+    mocks.get.mockImplementation(async () => {
+      throw {
+        response: {
+          status: 422,
+          data: {
+            error: "Could not read this folder: Welcome",
+            listFailed: true,
+          },
+        },
+      };
+    });
+    render(<FileManager initialHost={host} initialPath="/srv" compact />);
+    await tick();
+    await tick();
+    expect(grid().files).toEqual([]);
+    expect(grid().listError).toBe("Could not read this folder: Welcome");
+    // A folder error is not a dropped connection: no reconnect loop.
+    await tick(3000);
+    expect(mocks.connect).toHaveBeenCalledTimes(1);
+    expect(grid().listError).toBe("Could not read this folder: Welcome");
+  });
+});

@@ -64,6 +64,20 @@ describe("remote file rename", () => {
     expect(screen.getByText("fileManager.emptyFolder")).toBeInTheDocument();
   });
 
+  it("shows why a folder could not be listed instead of empty (#57)", () => {
+    render(
+      <FileManagerGrid
+        {...props}
+        files={[]}
+        listError="Could not read this folder: Welcome"
+      />,
+    );
+    expect(screen.getByRole("alert")).toHaveTextContent(
+      "Could not read this folder: Welcome",
+    );
+    expect(screen.queryByText("fileManager.emptyFolder")).toBeNull();
+  });
+
   it.each(["F2", "F6"])("starts rename with %s in the visible pane", (key) => {
     vi.spyOn(HTMLElement.prototype, "offsetParent", "get").mockReturnValue(
       document.body,

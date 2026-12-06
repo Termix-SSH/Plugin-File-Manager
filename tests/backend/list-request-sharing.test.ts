@@ -704,9 +704,25 @@ describe("ls fallback output", () => {
     await reads(1);
     complete(0, new Error("sftp readdir failed"));
     await done;
-    expect(res.statusCode).toBe(500);
+    expect(res.statusCode).toBe(422);
     expect(res.json).toHaveBeenCalledWith({
       error: "Could not read this folder: Welcome to the server",
+      listFailed: true,
+    });
+  });
+
+  it("reports a failed ls as a folder error, not a lost connection (#57)", async () => {
+    fakeLs("", "ls: cannot open directory '/x': Input/output error\n", 2);
+    const { request } = setup();
+    const { res, done } = request("/x");
+    await reads(1);
+    complete(0, new Error("sftp readdir failed"));
+    await done;
+    expect(res.statusCode).toBe(422);
+    expect(res.json).toHaveBeenCalledWith({
+      error:
+        "Could not read this folder: ls: cannot open directory '/x': Input/output error",
+      listFailed: true,
     });
   });
 

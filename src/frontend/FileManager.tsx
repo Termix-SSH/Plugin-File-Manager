@@ -251,6 +251,8 @@ function FileManagerContent({
   ]);
   const [navIndex, setNavIndex] = useState(0);
   const [files, setFiles] = useState<FileItem[]>([]);
+  // Why the folder on screen could not be listed, shown instead of "empty".
+  const [listError, setListError] = useState<string | null>(null);
   const filesRef = useRef(files);
   filesRef.current = files;
   const directoryRequestRef = useRef(0);
@@ -270,6 +272,23 @@ function FileManagerContent({
     path: string;
     files: FileItem[];
   } | null>(null);
+
+  /**
+   * The first listing after connecting failed. Say why where the files would
+   * be, or ask for sudo, rather than show an empty folder.
+   */
+  function reportConnectedListingError(error: unknown, path: string) {
+    initialLoadDoneRef.current = true;
+    const data = asHttpError(error).response?.data as
+      { needsSudo?: boolean; error?: string } | undefined;
+    if (data?.needsSudo) {
+      setPendingSudoOperation({ type: "navigate", path });
+      setSudoDialogOpen(true);
+      return;
+    }
+    setFiles([]);
+    setListError(data?.error || getErrorMessage(error, String(error)));
+  }
 
   function publishConnectedListing(
     sessionId: string,
@@ -918,7 +937,9 @@ function FileManagerContent({
         if (!result?.requires_totp) {
           logFileManagerActivity();
         }
-      } catch (dirError: unknown) {}
+      } catch (dirError: unknown) {
+        reportConnectedListingError(dirError, currentPath);
+      }
     } catch (error: unknown) {
       const sshError = error as SSHConnectionError;
 
@@ -1053,6 +1074,7 @@ function FileManagerContent({
           );
         }
         lastSuccessfulPathRef.current = listedPath;
+        setListError(null);
         clearSelection();
         return true;
       } catch (error: unknown) {
@@ -1068,6 +1090,7 @@ function FileManagerContent({
                 error?: string;
                 sudoFailed?: boolean;
                 disconnected?: boolean;
+                listFailed?: boolean;
               };
             };
             message?: string;
@@ -1097,16 +1120,19 @@ function FileManagerContent({
           const errorMessage =
             apiError.response?.data?.error || apiError.message || String(error);
 
+          // The host answered, but not with a listing: not a lost connection.
+          const listFailed = apiError.response?.data?.listFailed === true;
           const isConnectionError =
+            !listFailed &&
             // 500s from the file manager are SSH channel/session errors
-            httpStatus === 500 ||
-            httpStatus === 503 ||
-            apiError.response?.data?.disconnected === true ||
-            errorMessage?.includes("channel open failure") ||
-            errorMessage?.includes("open failed") ||
-            errorMessage?.includes("SSH connection not established") ||
-            errorMessage?.includes("SSH session") ||
-            errorMessage?.toLowerCase().includes("not connected");
+            (httpStatus === 500 ||
+              httpStatus === 503 ||
+              apiError.response?.data?.disconnected === true ||
+              errorMessage?.includes("channel open failure") ||
+              errorMessage?.includes("open failed") ||
+              errorMessage?.includes("SSH connection not established") ||
+              errorMessage?.includes("SSH session") ||
+              errorMessage?.toLowerCase().includes("not connected"));
 
           if (isConnectionError && sshSessionId && currentHost) {
             setIsReconnecting(true);
@@ -1134,7 +1160,14 @@ function FileManagerContent({
             })();
 
             return false;
-          } else if (initialLoadDoneRef.current) {
+          }
+          if (!isConnectionError) {
+            // Shown in place of the list, so a folder that failed never
+            // looks empty, on the first load too.
+            setFiles([]);
+            setListError(errorMessage);
+          }
+          if (!isConnectionError && initialLoadDoneRef.current) {
             const isPermissionDenied =
               httpStatus === 403 ||
               errorMessage?.toLowerCase().includes("permission denied") ||
@@ -3518,7 +3551,9 @@ function FileManagerContent({
           toast.success(t("fileManager.connectedSuccessfully"));
 
           logFileManagerActivity();
-        } catch (dirError: unknown) {}
+        } catch (dirError: unknown) {
+          reportConnectedListingError(dirError, currentPath);
+        }
       }
     } catch (error: unknown) {
       toast.error(t("fileManager.totpVerificationFailed"));
@@ -3566,7 +3601,9 @@ function FileManagerContent({
           toast.success(t("fileManager.connectedSuccessfully"));
 
           logFileManagerActivity();
-        } catch (dirError: unknown) {}
+        } catch (dirError: unknown) {
+          reportConnectedListingError(dirError, currentPath);
+        }
       }
     } catch (error: unknown) {
       toast.error(t("fileManager.browserSignInFailed"));
@@ -3666,7 +3703,9 @@ function FileManagerContent({
         initialLoadDoneRef.current = true;
         toast.success(t("fileManager.connectedSuccessfully"));
         logFileManagerActivity();
-      } catch (dirError: unknown) {}
+      } catch (dirError: unknown) {
+        reportConnectedListingError(dirError, currentPath);
+      }
     } catch (error: unknown) {
       setAuthDialogReason("auth_failed");
       setShowAuthDialog(true);
@@ -3753,7 +3792,9 @@ function FileManagerContent({
         initialLoadDoneRef.current = true;
         toast.success(t("fileManager.connectedSuccessfully"));
         logFileManagerActivity();
-      } catch (dirError: unknown) {}
+      } catch (dirError: unknown) {
+        reportConnectedListingError(dirError, currentPath);
+      }
     } catch (error: unknown) {
       setShowPassphraseDialog(true);
       toast.error(t("fileManager.incorrectPassphrase"));
@@ -4345,6 +4386,7 @@ function FileManagerContent({
                 footerStatus={<ArchiveProgress items={archiveProgress} t={t} />}
                 searchQuery={searchQuery}
                 isLoading={isLoading}
+                listError={listError}
                 selectedFiles={selectedFiles}
                 deletingPaths={deletingPaths}
                 onFileOpen={handleFileOpen}
