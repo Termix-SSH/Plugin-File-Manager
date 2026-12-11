@@ -18,7 +18,8 @@
         "description": "SFTP के माध्यम से इस होस्ट पर फ़ाइलों को ब्राउज़ और संपादित करें।"
       },
       "defaultPath": {
-        "label": "डिफ़ॉल्ट पथ"
+        "label": "डिफ़ॉल्ट पथ",
+        "description": "वह फ़ोल्डर जहाँ नया फ़ाइल टैब खुलता है। इसे खाली छोड़ें, या / सेट करें ताकि आपका होम फ़ोल्डर खुले।"
       },
       "scpLegacy": {
         "label": "SCP लीगसी मोड"
@@ -75,6 +76,10 @@
       "confirmBeforeTrash": {
         "label": "फ़ाइलों को ट्रैश में ले जाने से पहले पुष्टि करें",
         "description": "रिमोट फ़ाइलों को ट्रैश में ले जाने से पहले पूछें। स्थायी हटाने के लिए अभी भी पुष्टि की आवश्यकता होती है।"
+      },
+      "openEditorMaximized": {
+        "label": "फ़ाइल एडिटर को मैक्सिमाइज़्ड में खोलें",
+        "description": "नए फ़ाइल एडिटर विंडो को पूरी आकार में शुरू करें।"
       },
       "companionAutoOpen": {
         "label": "नए टर्मिनल के साथ फ़ाइलें पैनल खोलें",
@@ -133,6 +138,8 @@
     "uploadFile": "फ़ाइल अपलोड करें",
     "downloadFile": "डाउनलोड",
     "downloadToLocalFolder": "स्थानीय फ़ोल्डर में डाउनलोड करें",
+    "downloadFolderAsArchive": "आर्काइव के रूप में डाउनलोड करें",
+    "folderDownloadNeedsArchiver": "फ़ोल्डर डाउनलोड करने के लिए होस्ट पर zip या tar की आवश्यकता होती है। उनमें से एक इंस्टॉल करें, फिर पुनः प्रयास करें।",
     "extractArchive": "आर्काइव निकालें",
     "extractingArchive": "{{name}} निकाला जा रहा है...",
     "archiveExtractedSuccessfully": "{{name}} सफलतापूर्वक निकाला गया",
@@ -320,12 +327,12 @@
     "fileSavedSuccessfully": "फ़ाइल सफलतापूर्वक सेव की गई",
     "failedToSaveFile": "फ़ाइल सेव करने में विफल",
     "confirmDeleteSingleItem": "\"{{name}}\" को हटाएं?",
-    "confirmDeleteMultipleItems_one": "{{count}} आइटम हटाएं?",
-    "confirmDeleteMultipleItems_other": "{{count}} आइटम हटाएं?",
-    "confirmDeleteMultipleItemsWithFolders_one": "{{count}} आइटम हटाएं? इसमें एक फ़ोल्डर और उसका सामग्री शामिल है।",
-    "confirmDeleteMultipleItemsWithFolders_other": "{{count}} आइटम हटाएं? इसमें फ़ोल्डर और उनकी सामग्री शामिल है।",
+    "confirmDeleteMultipleItems_one": "{{count}} आइटम को हटाएं?",
+    "confirmDeleteMultipleItems_other": "{{count}} आइटम को हटाएं?",
+    "confirmDeleteMultipleItemsWithFolders_one": "{{count}} आइटम को हटाएं? इसमें एक फ़ोल्डर और उसका सामग्री शामिल है।",
+    "confirmDeleteMultipleItemsWithFolders_other": "{{count}} आइटम को हटाएं? इसमें फ़ोल्डर और उनका सामग्री शामिल है।",
     "confirmDeleteFolder": "क्या आप फ़ोल्डर \"{{name}}\" और उसकी सभी सामग्री को हटाना चाहते हैं?",
-    "moveToTrashWarning": "यह Termix ट्रैश में जाएगा और रिटेंशन अवधि समाप्त होने तक इसे पुनर्स्थापित किया जा सकता है।",
+    "moveToTrashWarning": "यह Termix Trash में जाता है और रिटेंशन अवधि समाप्त होने तक इसे पुनर्स्थापित किया जा सकता है।",
     "itemsMovedToTrash_one": "{{count}} आइटम को ट्राश में डाल दिया गया",
     "itemsMovedToTrash_other": "{{count}} आइटमों को ट्राश में डाल दिया गया",
     "deletingItems": "हटाया जा रहा है: {{done}} / {{total}}। पेस्ट या अपलोड करने से पहले इसके पूरा होने का इंतज़ार करें।",

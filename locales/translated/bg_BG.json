@@ -18,7 +18,8 @@
         "description": "Разглеждане и редактиране на файлове на този хост чрез SFTP."
       },
       "defaultPath": {
-        "label": "Потвърден път"
+        "label": "Потвърден път",
+        "description": "Папката, в която се отваря новият файл. Оставете я празна или задайте /, за да отворите домашната си папка."
       },
       "scpLegacy": {
         "label": "SCP Legacy Mode"
@@ -75,6 +76,10 @@
       "confirmBeforeTrash": {
         "label": "Потвърждение преди изтриване на файлове",
         "description": "Попитайте преди преместване на отдалечени файлове в кошчето. Пърманентното изтриване все още изисква потвърждение."
+      },
+      "openEditorMaximized": {
+        "label": "Отваряне на редактора на файлове в максимизиран режим",
+        "description": "Новите прозорци на редактора на файлове се отварят на цял екран."
       },
       "companionAutoOpen": {
         "label": "Отваряне на панела с файлове с нови терминали",
@@ -133,6 +138,8 @@
     "uploadFile": "Качване на файл",
     "downloadFile": "Изтегляне",
     "downloadToLocalFolder": "Изтегляне в локална папка",
+    "downloadFolderAsArchive": "Изтегляне като архив",
+    "folderDownloadNeedsArchiver": "За изтегляне на папка е необходим zip или tar на хоста. Инсталирайте един от тях и опитайте отново.",
     "extractArchive": "Извличане на архив",
     "extractingArchive": "Извличане на {{name}}...",
     "archiveExtractedSuccessfully": "{{name}} е извлечен успешно",
@@ -319,13 +326,13 @@
     "serverError": "Грешка на сървъра",
     "fileSavedSuccessfully": "Файлът е запазен успешно",
     "failedToSaveFile": "Неуспешно запазване на файла",
-    "confirmDeleteSingleItem": "Изтриване на „{{name}}“?",
+    "confirmDeleteSingleItem": "Изтриване на \"{{name}}\"?",
     "confirmDeleteMultipleItems_one": "Изтриване на {{count}} елемент?",
     "confirmDeleteMultipleItems_other": "Изтриване на {{count}} елемента?",
     "confirmDeleteMultipleItemsWithFolders_one": "Изтриване на {{count}} елемент? Това включва папка и съдържанието ѝ.",
     "confirmDeleteMultipleItemsWithFolders_other": "Изтриване на {{count}} елемента? Това включва папки и съдържанието им.",
-    "confirmDeleteFolder": "Изтриване на папката „{{name}}“ и цялото ѝ съдържание?",
-    "moveToTrashWarning": "Ще бъде преместена в кошчето на Termix и може да бъде възстановена, докато периодът за задържане не изтече.",
+    "confirmDeleteFolder": "Изтриване на папката \"{{name}}\" и цялото ѝ съдържание?",
+    "moveToTrashWarning": "Ще бъде преместена в кошчето на Termix и може да бъде възстановена, докато периодът за запазване не изтече.",
     "itemsMovedToTrash_one": "Преместени {{count}} елемент в Кошчето",
     "itemsMovedToTrash_other": "Преместени {{count}} елемента в Кошчето",
     "deletingItems": "Изтриване: {{done}} / {{total}}. Изчакайте да приключи, преди да поставяте или качвате файлове.",

@@ -27,6 +27,7 @@ import {
   removeFolderShortcut,
 } from "./api/file-manager-data-api";
 import { listSSHFiles } from "./api/ssh-file-operations-api";
+import { isFolderLike } from "./file-list";
 import { mountForPath, type DiskFilesystem } from "./disk-info";
 import { toast } from "sonner";
 import FolderTree from "./components/FolderTree";
@@ -210,6 +211,8 @@ export function FileManagerSidebar({
    * re-fetch on every re-selection / collapse-reopen.
    */
   const loadedFoldersRef = useRef<Set<string>>(new Set(["/"]));
+  // Folders the tree sync asked for once, so a failed one is not retried.
+  const syncLoadsRef = useRef<Set<string>>(new Set());
 
   const [contextMenu, setContextMenu] = useState<{
     x: number;
@@ -276,7 +279,7 @@ export function FileManagerSidebar({
         const response = await listSSHFiles(sshSessionId, "/");
         const rootFiles = (response.files || []) as DirectoryItemData[];
         const rootFolders = rootFiles
-          .filter((item: DirectoryItemData) => item.type === "directory")
+          .filter((item: DirectoryItemData) => isFolderLike(item))
           .sort((a, b) =>
             a.name.localeCompare(b.name, undefined, { sensitivity: "base" }),
           );
@@ -337,7 +340,7 @@ export function FileManagerSidebar({
         const subResponse = await listSSHFiles(sshSessionId, folderPath);
         const subFiles = (subResponse.files || []) as DirectoryItemData[];
         const subFolders = subFiles
-          .filter((item: DirectoryItemData) => item.type === "directory")
+          .filter((item: DirectoryItemData) => isFolderLike(item))
           .sort((a, b) =>
             a.name.localeCompare(b.name, undefined, { sensitivity: "base" }),
           );
@@ -409,6 +412,7 @@ export function FileManagerSidebar({
   useEffect(() => {
     if (sshSessionId) {
       loadedFoldersRef.current = new Set(["/"]);
+      syncLoadsRef.current = new Set();
       loadDirectoryTree();
     }
   }, [loadDirectoryTree, sshSessionId]);
@@ -418,23 +422,33 @@ export function FileManagerSidebar({
   useEffect(() => {
     if (!sshSessionId || currentPath === "/") return;
 
-    const parentPath =
-      currentPath.substring(0, currentPath.lastIndexOf("/")) || "/";
-
-    const findByPath = (items: SidebarItem[]): SidebarItem | null => {
+    const findByPath = (
+      items: SidebarItem[],
+      path: string,
+    ): SidebarItem | null => {
       for (const item of items) {
-        if (item.path === parentPath) return item;
+        if (item.path === path) return item;
         if (item.children) {
-          const found = findByPath(item.children);
+          const found = findByPath(item.children, path);
           if (found) return found;
         }
       }
       return null;
     };
 
-    const parent = findByPath(directoryTree);
-    if (parent && !loadedFoldersRef.current.has(parent.path)) {
-      void loadSubdirectory(parent.id, parent.path);
+    // Load the first folder on the way down that is not loaded yet. Each load
+    // changes the tree and runs this again, so a deep jump (a link, a typed
+    // path) fills in every level until the current folder shows.
+    const parts = currentPath.split("/").filter(Boolean);
+    for (let depth = 0; depth < parts.length; depth++) {
+      const path = depth === 0 ? "/" : `/${parts.slice(0, depth).join("/")}`;
+      if (loadedFoldersRef.current.has(path)) continue;
+      const folder = findByPath(directoryTree, path);
+      if (folder && !syncLoadsRef.current.has(path)) {
+        syncLoadsRef.current.add(path);
+        void loadSubdirectory(folder.id, folder.path);
+      }
+      break;
     }
   }, [currentPath, directoryTree, loadSubdirectory, sshSessionId]);
 

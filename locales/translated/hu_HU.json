@@ -18,7 +18,8 @@
         "description": "Fájlok böngészése és szerkesztése ezen a hoszton SFTP-n keresztül."
       },
       "defaultPath": {
-        "label": "Alapértelmezett elérési út"
+        "label": "Alapértelmezett elérési út",
+        "description": "A mappa, amelyben egy új fájl-fül nyílik meg. Hagyd üresen, vagy állítsd be /-re, hogy a kezdőmappádat nyissa meg."
       },
       "scpLegacy": {
         "label": "SCP régi mód"
@@ -75,6 +76,10 @@
       "confirmBeforeTrash": {
         "label": "Megerősítés a fájlok kukába helyezése előtt",
         "description": "Kérdezzen rá a távoli fájlok kukába helyezése előtt. A végleges törléshez továbbra is szükséges a megerősítés."
+      },
+      "openEditorMaximized": {
+        "label": "A fájl szerkesztő megnyitása teljes képernyőn",
+        "description": "Az új fájl szerkesztő ablakok teljes méretben induljanak."
       },
       "companionAutoOpen": {
         "label": "Fájlok panel megnyitása az új terminálokkal",
@@ -133,6 +138,8 @@
     "uploadFile": "Fájl feltöltése",
     "downloadFile": "Letöltés",
     "downloadToLocalFolder": "Letöltés a helyi mappába",
+    "downloadFolderAsArchive": "Letöltés archívumként",
+    "folderDownloadNeedsArchiver": "A mappa letöltéséhez zip vagy tar szükséges a hoszton. Telepítsd az egyiket, majd próbáld meg újra.",
     "extractArchive": "Archívum kibontása",
     "extractingArchive": "{{name}} kibontása...",
     "archiveExtractedSuccessfully": "{{name}} sikeresen kibontva",
@@ -325,7 +332,7 @@
     "confirmDeleteMultipleItemsWithFolders_one": "Törli a(z) {{count}} elemet? Ez tartalmaz egy mappát és annak tartalmát.",
     "confirmDeleteMultipleItemsWithFolders_other": "Törli a(z) {{count}} elemet? Ez tartalmaz mappákat és azok tartalmát.",
     "confirmDeleteFolder": "Törli a(z) \"{{name}}\" mappát és annak összes tartalmát?",
-    "moveToTrashWarning": "A Termix Kuka mappába kerül, és a megőrzési idő lejárta előtt visszaállítható.",
+    "moveToTrashWarning": "A Termix Kukaiba kerül, és visszaállítható, amíg a megőrzési idő lejár.",
     "itemsMovedToTrash_one": "{{count}} elem áthelyezve a Kuka mappába",
     "itemsMovedToTrash_other": "{{count}} elem áthelyezve a Kuka mappába",
     "deletingItems": "Törlés: {{done}} / {{total}}. Várjon, amíg befejeződik, mielőtt beillesztene vagy feltöltené.",

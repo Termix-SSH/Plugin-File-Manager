@@ -18,7 +18,8 @@
         "description": "Naršyti ir redaguoti failus šiame serveryje per SFTP."
       },
       "defaultPath": {
-        "label": "Numatytasis kelias"
+        "label": "Numatytasis kelias",
+        "description": "Aplankas, kuriame atidaromas naujas failų skirtukas. Palikite tuščią arba nustatykite /, kad atidarytumėte namų aplanką."
       },
       "scpLegacy": {
         "label": "SCP paveldėtas režimas"
@@ -75,6 +76,10 @@
       "confirmBeforeTrash": {
         "label": "Patvirtinti prieš perkėlus failus į šiukšlinę",
         "description": "Klausti prieš perkėlus nuotolinius failus į šiukšlinę. Galutinis ištrynimas vis tiek reikalauja patvirtinimo."
+      },
+      "openEditorMaximized": {
+        "label": "Atidaryti failų redaktorių visame lange",
+        "description": "Naujus failų redaktoriaus langus atidaryti visame dydžio lange."
       },
       "companionAutoOpen": {
         "label": "Atidaryti failų skydelį su naujais terminalais",
@@ -133,6 +138,8 @@
     "uploadFile": "Įkelti failą",
     "downloadFile": "Atsisiųsti",
     "downloadToLocalFolder": "Atsisiųsti į vietinį aplanką",
+    "downloadFolderAsArchive": "Atsisiųsti kaip archyvą",
+    "folderDownloadNeedsArchiver": "Norint atsisiųsti aplanką, serveryje turi būti įdiegtas zip arba tar. Įdiekite vieną iš jų ir bandykite dar kartą.",
     "extractArchive": "Išskleisti archyvą",
     "extractingArchive": "Išskleidžiamas {{name}}...",
     "archiveExtractedSuccessfully": "{{name}} sėkmingai išskleistas",
@@ -365,17 +372,17 @@
     "serverError": "Serverio klaida",
     "fileSavedSuccessfully": "Failas sėkmingai išsaugotas",
     "failedToSaveFile": "Nepavyko išsaugoti failo",
-    "confirmDeleteSingleItem": "Pašalinti „{{name}}“?",
-    "confirmDeleteMultipleItems_one": "Pašalinti {{count}} elementą?",
-    "confirmDeleteMultipleItems_few": "Pašalinti {{count}} elementus?",
-    "confirmDeleteMultipleItems_many": "Pašalinti {{count}} elementų?",
-    "confirmDeleteMultipleItems_other": "Pašalinti {{count}} elementų?",
-    "confirmDeleteMultipleItemsWithFolders_one": "Pašalinti {{count}} elementą? Tai apima aplanką ir jo turinį.",
-    "confirmDeleteMultipleItemsWithFolders_few": "Pašalinti {{count}} elementus? Tai apima aplankus ir jų turinį.",
-    "confirmDeleteMultipleItemsWithFolders_many": "Pašalinti {{count}} elementų? Tai apima aplankus ir jų turinį.",
-    "confirmDeleteMultipleItemsWithFolders_other": "Pašalinti {{count}} elementų? Tai apima aplankus ir jų turinį.",
-    "confirmDeleteFolder": "Pašalinti aplanką „{{name}}“ ir visą jo turinį?",
-    "moveToTrashWarning": "Jis bus perkeltas į Termix šiukšlinę ir galės būti atkurtas, kol baigsis išlaikymo laikotarpis.",
+    "confirmDeleteSingleItem": "Ištrinti „{{name}}“?",
+    "confirmDeleteMultipleItems_one": "Ištrinti {{count}} elementą?",
+    "confirmDeleteMultipleItems_few": "Ištrinti {{count}} elementus?",
+    "confirmDeleteMultipleItems_many": "Ištrinti {{count}} elementų?",
+    "confirmDeleteMultipleItems_other": "Ištrinti {{count}} elementų?",
+    "confirmDeleteMultipleItemsWithFolders_one": "Ištrinti {{count}} elementą? Tai apima aplanką ir jo turinį.",
+    "confirmDeleteMultipleItemsWithFolders_few": "Ištrinti {{count}} elementus? Tai apima aplankus ir jų turinį.",
+    "confirmDeleteMultipleItemsWithFolders_many": "Ištrinti {{count}} elementų? Tai apima aplankus ir jų turinį.",
+    "confirmDeleteMultipleItemsWithFolders_other": "Ištrinti {{count}} elementų? Tai apima aplankus ir jų turinį.",
+    "confirmDeleteFolder": "Ištrinti aplanką „{{name}}“ ir visą jo turinį?",
+    "moveToTrashWarning": "Jis bus perkeltas į Termix šiukšlinę ir galės būti atkurtas, kol baigsis išsaugojimo laikotarpis.",
     "itemsMovedToTrash_one": "{{count}} elementas perkeltas į Šiukšlinę",
     "itemsMovedToTrash_few": "{{count}} elementai perkelti į Šiukšlinę",
     "itemsMovedToTrash_many": "{{count}} elementų perkelta į Šiukšlinę",

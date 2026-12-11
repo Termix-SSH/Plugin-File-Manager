@@ -55,5 +55,7 @@ export interface FileItem {
   owner?: string;
   group?: string;
   linkTarget?: string;
+  /** What a link points at, when the server could tell. */
+  linkTargetType?: "file" | "directory";
   executable?: boolean;
 }

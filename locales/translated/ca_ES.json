@@ -18,7 +18,8 @@
         "description": "Navega i edita fitxers en aquest host a través de SFTP."
       },
       "defaultPath": {
-        "label": "Camí predeterminat"
+        "label": "Camí predeterminat",
+        "description": "La carpeta on s'obre una nova pestanya de fitxers. Deixa-la buida o estableix / per obrir la carpeta d'inici."
       },
       "scpLegacy": {
         "label": "Mode SCP llegat"
@@ -75,6 +76,10 @@
       "confirmBeforeTrash": {
         "label": "Confirma abans de moure fitxers a la paperera",
         "description": "Demana confirmació abans de moure fitxers remots a la paperera. La supressió permanent continua requerint confirmació."
+      },
+      "openEditorMaximized": {
+        "label": "Obrir l'editor de fitxers en mode maximitzat",
+        "description": "Iniciar les noves finestres de l'editor de fitxers a mida completa."
       },
       "companionAutoOpen": {
         "label": "Obre el panell de fitxers amb els nous terminals",
@@ -133,6 +138,8 @@
     "uploadFile": "Puja un fitxer",
     "downloadFile": "Baixa",
     "downloadToLocalFolder": "Descarrega a la carpeta local",
+    "downloadFolderAsArchive": "Descarregar com a arxiu",
+    "folderDownloadNeedsArchiver": "Per descarregar una carpeta cal tenir zip o tar instal·lat a l'amfitrió. Instal·la'n un i torna-ho a provar.",
     "extractArchive": "Extreu l'arxiu",
     "extractingArchive": "Extreient {{name}}...",
     "archiveExtractedSuccessfully": "{{name}} extret correctament",
@@ -350,7 +357,7 @@
     "confirmDeleteMultipleItemsWithFolders_many": "Vols suprimir {{count}} elements? Això inclou carpetes i el seu contingut.",
     "confirmDeleteMultipleItemsWithFolders_other": "Vols suprimir {{count}} elements? Això inclou carpetes i el seu contingut.",
     "confirmDeleteFolder": "Vols suprimir la carpeta «{{name}}» i tot el seu contingut?",
-    "moveToTrashWarning": "Es mou a la Paperera de Termix i es pot restaurar fins que acabi el període de retenció.",
+    "moveToTrashWarning": "S'anirà a la Paperera de Termix i es podrà restaurar fins que acabi el període de retenció.",
     "itemsMovedToTrash_one": "{{count}} element s'ha mogut a la Paperera",
     "itemsMovedToTrash_many": "{{count}} elements s'han mogut a la Paperera",
     "itemsMovedToTrash_other": "{{count}} elements s'han mogut a la Paperera",

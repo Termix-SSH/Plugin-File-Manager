@@ -18,7 +18,8 @@
         "description": "تصفح الملفات وتعديلها على هذا المضيف عبر SFTP."
       },
       "defaultPath": {
-        "label": "المسار الافتراضي"
+        "label": "المسار الافتراضي",
+        "description": "المجلد الذي تفتح فيه علامة تبويب الملفات الجديدة. اتركه فارغاً، أو اضبطه على / لفتح مجلد المستخدم الرئيسي."
       },
       "scpLegacy": {
         "label": "وضع SCP القديم"
@@ -75,6 +76,10 @@
       "confirmBeforeTrash": {
         "label": "تأكيد قبل نقل الملفات إلى سلة المهملات",
         "description": "اسأل قبل نقل الملفات البعيدة إلى سلة المهملات. لا يزال الحذف الدائم يتطلب تأكيدًا."
+      },
+      "openEditorMaximized": {
+        "label": "فتح محرر الملفات بحالة ملء الشاشة",
+        "description": "بدء نوافذ محرر الملفات الجديدة بحجم كامل."
       },
       "companionAutoOpen": {
         "label": "فتح لوحة الملفات مع الطرفيات الجديدة",
@@ -133,6 +138,8 @@
     "uploadFile": "رفع ملف",
     "downloadFile": "تنزيل",
     "downloadToLocalFolder": "تحميل إلى مجلد محلي",
+    "downloadFolderAsArchive": "تحميل كملف مضغوط",
+    "folderDownloadNeedsArchiver": "يتطلب تحميل مجلد وجود أداة zip أو tar على الخادم. قم بتثبيت إحدى هذه الأدوات ثم حاول مرة أخرى.",
     "extractArchive": "استخراج الأرشيف",
     "extractingArchive": "جارٍ استخراج {{name}}...",
     "archiveExtractedSuccessfully": "تم استخراج {{name}} بنجاح",
@@ -416,13 +423,13 @@
     "confirmDeleteMultipleItems_one": "هل تريد حذف عنصر واحد؟",
     "confirmDeleteMultipleItems_two": "هل تريد حذف عنصرين؟",
     "confirmDeleteMultipleItems_few": "هل تريد حذف {{count}} عناصر؟",
-    "confirmDeleteMultipleItems_many": "هل تريد حذف {{count}} عنصرًا؟",
+    "confirmDeleteMultipleItems_many": "هل تريد حذف {{count}} عنصراً؟",
     "confirmDeleteMultipleItems_other": "هل تريد حذف {{count}} عنصر؟",
     "confirmDeleteMultipleItemsWithFolders_zero": "هل تريد حذف {{count}} عنصر؟ يتضمن ذلك مجلدات ومحتوياتها.",
-    "confirmDeleteMultipleItemsWithFolders_one": "هل تريد حذف عنصر واحد؟ يتضمن ذلك مجلدًا ومحتوياته.",
+    "confirmDeleteMultipleItemsWithFolders_one": "هل تريد حذف عنصر واحد؟ يتضمن ذلك مجلداً ومحتوياته.",
     "confirmDeleteMultipleItemsWithFolders_two": "هل تريد حذف عنصرين؟ يتضمن ذلك مجلدات ومحتوياتها.",
     "confirmDeleteMultipleItemsWithFolders_few": "هل تريد حذف {{count}} عناصر؟ يتضمن ذلك مجلدات ومحتوياتها.",
-    "confirmDeleteMultipleItemsWithFolders_many": "هل تريد حذف {{count}} عنصرًا؟ يتضمن ذلك مجلدات ومحتوياتها.",
+    "confirmDeleteMultipleItemsWithFolders_many": "هل تريد حذف {{count}} عنصراً؟ يتضمن ذلك مجلدات ومحتوياتها.",
     "confirmDeleteMultipleItemsWithFolders_other": "هل تريد حذف {{count}} عنصر؟ يتضمن ذلك مجلدات ومحتوياتها.",
     "confirmDeleteFolder": "هل تريد حذف المجلد \"{{name}}\" وجميع محتوياته؟",
     "moveToTrashWarning": "سيتم نقله إلى سلة مهملات Termix ويمكن استعادته حتى انتهاء فترة الاحتفاظ.",

@@ -18,7 +18,8 @@
         "description": "เรียกดูและแก้ไขไฟล์บนโฮสต์นี้ผ่าน SFTP"
       },
       "defaultPath": {
-        "label": "พาธเริ่มต้น"
+        "label": "พาธเริ่มต้น",
+        "description": "โฟลเดอร์ที่แท็บไฟล์ใหม่จะเปิดขึ้น ทิ้งว่างไว้ หรือตั้งเป็น / เพื่อเปิดโฟลเดอร์หลักของคุณ"
       },
       "scpLegacy": {
         "label": "โหมด SCP แบบเดิม"
@@ -75,6 +76,10 @@
       "confirmBeforeTrash": {
         "label": "ยืนยันก่อนย้ายไฟล์ไปยังถังขยะ",
         "description": "ถามก่อนย้ายไฟล์ระยะไกลไปยังถังขยะ การลบถาวรยังคงต้องมีการยืนยัน"
+      },
+      "openEditorMaximized": {
+        "label": "เปิดโปรแกรมแก้ไขไฟล์แบบเต็มจอ",
+        "description": "เปิดหน้าต่างโปรแกรมแก้ไขไฟล์ใหม่ในขนาดเต็มจอ"
       },
       "companionAutoOpen": {
         "label": "เปิดแผงไฟล์พร้อมเทอร์มินัลใหม่",
@@ -133,6 +138,8 @@
     "uploadFile": "อัปโหลดไฟล์",
     "downloadFile": "ดาวน์โหลด",
     "downloadToLocalFolder": "ดาวน์โหลดไปยังโฟลเดอร์ในเครื่อง",
+    "downloadFolderAsArchive": "ดาวน์โหลดเป็นไฟล์เก็บถาวร",
+    "folderDownloadNeedsArchiver": "การดาวน์โหลดโฟลเดอร์จำเป็นต้องมี zip หรือ tar บนโฮสต์ ติดตั้งอย่างใดอย่างหนึ่งแล้วลองอีกครั้ง",
     "extractArchive": "แตกไฟล์อาร์ไคฟ์",
     "extractingArchive": "กำลังแตก {{name}}...",
     "archiveExtractedSuccessfully": "แตก {{name}} สำเร็จ",
@@ -296,11 +303,11 @@
     "serverError": "ข้อผิดพลาดของเซิร์ฟเวอร์",
     "fileSavedSuccessfully": "บันทึกไฟล์สำเร็จ",
     "failedToSaveFile": "ไม่สามารถบันทึกไฟล์ได้",
-    "confirmDeleteSingleItem": "ต้องการลบ \"{{name}}\" หรือไม่?",
-    "confirmDeleteMultipleItems_other": "ต้องการลบ {{count}} รายการหรือไม่?",
-    "confirmDeleteMultipleItemsWithFolders_other": "ต้องการลบ {{count}} รายการหรือไม่? รวมถึงโฟลเดอร์และเนื้อหาภายใน",
-    "confirmDeleteFolder": "ต้องการลบโฟลเดอร์ \"{{name}}\" และเนื้อหาทั้งหมดหรือไม่?",
-    "moveToTrashWarning": "ไฟล์จะถูกย้ายไปยังถังขยะของ Termix และสามารถกู้คืนได้จนกว่าจะหมดระยะเวลาเก็บรักษา",
+    "confirmDeleteSingleItem": "ลบ \"{{name}}\" หรือไม่?",
+    "confirmDeleteMultipleItems_other": "ลบ {{count}} รายการหรือไม่?",
+    "confirmDeleteMultipleItemsWithFolders_other": "ลบ {{count}} รายการหรือไม่? รวมถึงโฟลเดอร์และเนื้อหาภายใน",
+    "confirmDeleteFolder": "ลบโฟลเดอร์ \"{{name}}\" และเนื้อหาทั้งหมดหรือไม่?",
+    "moveToTrashWarning": "ไฟล์จะถูกย้ายไปยังถังขยะของ Termix และสามารถกู้คืนได้จนกว่าจะหมดระยะเวลาการเก็บรักษา",
     "itemsMovedToTrash_other": "ย้าย {{count}} รายการไปยังถังขยะแล้ว",
     "deletingItems": "กำลังลบ: {{done}} / {{total}} โปรดรอจนกว่าจะเสร็จสิ้นก่อนวางหรืออัปโหลดไฟล์",
     "movingToTrash": "กำลังย้ายไปยังถังขยะ: {{done}} / {{total}} โปรดรอจนกว่าจะเสร็จสิ้นก่อนวางหรืออัปโหลดไฟล์",

@@ -18,7 +18,8 @@
         "description": "Sfoglia e modifica i file su questo host tramite SFTP."
       },
       "defaultPath": {
-        "label": "Percorso predefinito"
+        "label": "Percorso predefinito",
+        "description": "La cartella in cui si apre una nuova scheda file. Lasciala vuota o impostala su / per aprire la tua home directory."
       },
       "scpLegacy": {
         "label": "Modalità SCP Legacy"
@@ -75,6 +76,10 @@
       "confirmBeforeTrash": {
         "label": "Conferma prima di spostare i file nel cestino",
         "description": "Chiedi conferma prima di spostare i file remoti nel cestino. La cancellazione permanente richiede comunque conferma."
+      },
+      "openEditorMaximized": {
+        "label": "Apri l'editor di file a schermo intero",
+        "description": "Avvia le nuove finestre dell'editor di file a schermo intero."
       },
       "companionAutoOpen": {
         "label": "Apri il pannello file con i nuovi terminal",
@@ -133,6 +138,8 @@
     "uploadFile": "Carica file",
     "downloadFile": "Scarica",
     "downloadToLocalFolder": "Scarica nella cartella locale",
+    "downloadFolderAsArchive": "Scarica come archivio",
+    "folderDownloadNeedsArchiver": "Per scaricare una cartella è necessario che sul server sia installato zip o tar. Installane uno e riprova.",
     "extractArchive": "Estrai archivio",
     "extractingArchive": "Estrazione di {{name}}...",
     "archiveExtractedSuccessfully": "{{name}} estratto con successo",
@@ -346,9 +353,9 @@
     "confirmDeleteMultipleItems_one": "Eliminare {{count}} elemento?",
     "confirmDeleteMultipleItems_many": "Eliminare {{count}} elementi?",
     "confirmDeleteMultipleItems_other": "Eliminare {{count}} elementi?",
-    "confirmDeleteMultipleItemsWithFolders_one": "Eliminare {{count}} elemento? Include una cartella e il suo contenuto.",
-    "confirmDeleteMultipleItemsWithFolders_many": "Eliminare {{count}} elementi? Include cartelle e il loro contenuto.",
-    "confirmDeleteMultipleItemsWithFolders_other": "Eliminare {{count}} elementi? Include cartelle e il loro contenuto.",
+    "confirmDeleteMultipleItemsWithFolders_one": "Eliminare {{count}} elemento? Questo include una cartella e il suo contenuto.",
+    "confirmDeleteMultipleItemsWithFolders_many": "Eliminare {{count}} elementi? Questo include cartelle e il loro contenuto.",
+    "confirmDeleteMultipleItemsWithFolders_other": "Eliminare {{count}} elementi? Questo include cartelle e il loro contenuto.",
     "confirmDeleteFolder": "Eliminare la cartella \"{{name}}\" e tutto il suo contenuto?",
     "moveToTrashWarning": "Verrà spostato nel Cestino di Termix e potrà essere ripristinato fino alla scadenza del periodo di conservazione.",
     "itemsMovedToTrash_one": "{{count}} elemento spostato nel Cestino",

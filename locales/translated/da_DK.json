@@ -18,7 +18,8 @@
         "description": "Gennemse og redigere filer på denne vært via SFTP."
       },
       "defaultPath": {
-        "label": "Standardsti"
+        "label": "Standardsti",
+        "description": "Mappen, en ny filfane åbner i. Lad den være tom, eller indstil til /, for at åbne din hjemmemappe."
       },
       "scpLegacy": {
         "label": "SCP Legacy-tilstand"
@@ -75,6 +76,10 @@
       "confirmBeforeTrash": {
         "label": "Bekræft, før filer flyttes til papirkurven",
         "description": "Spørg, før fjernfiler flyttes til papirkurven. Permanent sletning kræver stadig bekræftelse."
+      },
+      "openEditorMaximized": {
+        "label": "Åbn filredigeren i fuld skærm",
+        "description": "Start nye filredigeringsvinduer i fuld størrelse."
       },
       "companionAutoOpen": {
         "label": "Åbn filer-panelet med nye terminaler",
@@ -133,6 +138,8 @@
     "uploadFile": "Upload fil",
     "downloadFile": "Download",
     "downloadToLocalFolder": "Download til lokal mappe",
+    "downloadFolderAsArchive": "Download som arkiv",
+    "folderDownloadNeedsArchiver": "Download af en mappe kræver zip eller tar på værten. Installer en af dem, og prøv igen.",
     "extractArchive": "Udpak arkiv",
     "extractingArchive": "Udpakker {{name}}...",
     "archiveExtractedSuccessfully": "{{name}} er udpakket",
@@ -325,7 +332,7 @@
     "confirmDeleteMultipleItemsWithFolders_one": "Slet {{count}} element? Dette inkluderer en mappe og dens indhold.",
     "confirmDeleteMultipleItemsWithFolders_other": "Slet {{count}} elementer? Dette inkluderer mapper og deres indhold.",
     "confirmDeleteFolder": "Slet mappen \"{{name}}\" og alt dens indhold?",
-    "moveToTrashWarning": "Den sendes til Termix-skraldespanden og kan gendannes, indtil opbevaringsperioden udløber.",
+    "moveToTrashWarning": "Den flyttes til Termix Papirkurv og kan gendannes, indtil opbevaringsperioden udløber.",
     "itemsMovedToTrash_one": "{{count}} element flyttet til Papirkurv",
     "itemsMovedToTrash_other": "{{count}} elementer flyttet til Papirkurv",
     "deletingItems": "Sletter: {{done}} / {{total}}. Vent til det er færdigt, før du indsætter eller uploader.",

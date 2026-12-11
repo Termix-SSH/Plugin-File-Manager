@@ -18,7 +18,8 @@
         "description": "Sirvi ja muuda selle hosti faile SFTP kaudu."
       },
       "defaultPath": {
-        "label": "Vaikimisi asukoht"
+        "label": "Vaikimisi asukoht",
+        "description": "Kaust, milles avaneb uus failide vahekaart. Jäta see tühjaks või määra /, et avada kodukaust."
       },
       "scpLegacy": {
         "label": "SCP legacy-režiim"
@@ -75,6 +76,10 @@
       "confirmBeforeTrash": {
         "label": "Kinnita enne failide prügikasti viimist",
         "description": "Küsi kinnitust enne kaugfailide prügikasti viimist. Püsiv kustutamine nõuab ikka kinnitust."
+      },
+      "openEditorMaximized": {
+        "label": "Ava failiredaktor maksimeerituna",
+        "description": "Ava uued failiredaktori aknad täisekraanis."
       },
       "companionAutoOpen": {
         "label": "Ava failide paneel koos uute terminaalidega",
@@ -133,6 +138,8 @@
     "uploadFile": "Laadi fail üles",
     "downloadFile": "Laadi alla",
     "downloadToLocalFolder": "Laadi alla kohalikku kausta",
+    "downloadFolderAsArchive": "Laadi alla arhiivina",
+    "folderDownloadNeedsArchiver": "Kausta allalaadimiseks on hostil vaja zip või tar. Paigalda üks neist ja proovi uuesti.",
     "extractArchive": "Paki arhiiv lahti",
     "extractingArchive": "Pakitakse arhiivi {{name}} lahti...",
     "archiveExtractedSuccessfully": "Arhiiv {{name}} pakiti edukalt lahti",

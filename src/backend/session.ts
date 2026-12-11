@@ -1,4 +1,14 @@
-import type { Client as SSHClient } from "ssh2";
+import { randomUUID } from "node:crypto";
+import { quotePosixPath } from "./operation-commands.js";
+import {
+  promisifySftpClose,
+  promisifySftpOpen,
+  promisifySftpUnlink,
+  SFTP_OPEN_CREATE,
+  SFTP_OPEN_EXCLUSIVE,
+} from "./sftp-promisify.js";
+import type { Client as SSHClient, SFTPWrapper } from "ssh2";
+import { isWindowsSftpPath } from "./transfer-paths.js";
 
 const CHANNEL_OPEN_TIMEOUT_MS = 20_000;
 const SESSION_PROBE_TIMEOUT_MS = 5_000;
@@ -65,7 +75,8 @@ export interface SSHSession {
   timeout?: NodeJS.Timeout;
   activeOperations: number;
   sudoPassword?: string;
-  sftp?: import("ssh2").SFTPWrapper;
+  sftp?: SFTPWrapper;
+  usedSftp?: boolean;
   sftpPending?: Promise<import("ssh2").SFTPWrapper>;
   channelOpener: ChannelOpenSerializer;
   poolKey?: string;
@@ -263,6 +274,7 @@ export function getSessionSftp(
   session: SSHSession,
 ): Promise<import("ssh2").SFTPWrapper> {
   if (session.sftp) {
+    session.usedSftp = true;
     return Promise.resolve(session.sftp);
   }
 
@@ -277,6 +289,7 @@ export function getSessionSftp(
           session.client.sftp((err, sftp) => {
             if (err) return reject(err);
             session.sftp = sftp;
+            session.usedSftp = true;
             sftp.on("error", () => {
               session.sftp = undefined;
             });
@@ -357,7 +370,134 @@ export async function getLiveSessionSftp(
   return getSessionSftp(session);
 }
 
+export const SHELL_PATH_MISMATCH =
+  "The SFTP and SSH shell paths could not be matched. This operation requires matching paths.";
+
+const shellPathChecks = new WeakMap<SFTPWrapper, Promise<boolean>>();
+
+export function isSftpUnavailable(error: unknown): boolean {
+  return (
+    error instanceof Error &&
+    /channel open failure|open failed|subsystem request failed|unable to start subsystem/i.test(
+      error.message,
+    )
+  );
+}
+
+async function shellPathsMatch(session: SSHSession): Promise<boolean> {
+  let sftp: SFTPWrapper;
+  try {
+    sftp = await withDeadline(
+      getSessionSftp(session),
+      SESSION_PROBE_TIMEOUT_MS,
+      "Opening SFTP",
+    );
+  } catch (error) {
+    return !session.usedSftp && isSftpUnavailable(error);
+  }
+
+  let check = shellPathChecks.get(sftp);
+  if (!check) {
+    check = withDeadline(
+      checkLoginDirectories(session, sftp),
+      SESSION_PROBE_TIMEOUT_MS,
+      "Checking SSH paths",
+    ).catch(() => false);
+    shellPathChecks.set(sftp, check);
+  }
+  return check;
+}
+
+async function checkLoginDirectories(
+  session: SSHSession,
+  sftp: SFTPWrapper,
+): Promise<boolean> {
+  const home = await new Promise<string>((resolve, reject) => {
+    sftp.realpath(".", (error, value) =>
+      error ? reject(error) : resolve(value),
+    );
+  });
+  if (!home) return false;
+  const windows = isWindowsSftpPath(home);
+  if (!windows && !home.startsWith("/")) return false;
+  const normalizeWindows = (value: string) =>
+    value.replace(/\\/g, "/").replace(/^\//, "").toLowerCase();
+  const pwd = await probeShell(
+    session,
+    windows ? "cmd.exe /d /c cd" : "pwd -P",
+  );
+  if (pwd === null) return false;
+  if (windows ? normalizeWindows(pwd) !== normalizeWindows(home) : pwd !== home)
+    return false;
+
+  // Identical directory names alone do not prove that a virtual tree points
+  // at the same directory. Check a fresh marker without touching existing files.
+  const markerName = `.termix-path-check-${randomUUID()}`;
+  const markerPath = `${home.replace(/\/$/, "")}/${markerName}`;
+  const handle = await promisifySftpOpen(
+    sftp,
+    markerPath,
+    SFTP_OPEN_CREATE | SFTP_OPEN_EXCLUSIVE,
+    0o600,
+  );
+  try {
+    await promisifySftpClose(sftp, handle);
+    const command = windows
+      ? `cmd.exe /d /c if exist ${markerName} echo matched`
+      : `test -f ${quotePosixPath(markerPath)} && printf matched`;
+    return (await probeShell(session, command)) === "matched";
+  } finally {
+    await promisifySftpUnlink(sftp, markerPath);
+  }
+}
+
+function probeShell(
+  session: SSHSession,
+  command: string,
+): Promise<string | null> {
+  return new Promise((resolve) => {
+    openExecChannel(session, command, (error, stream) => {
+      if (error) return resolve(null);
+      let output = "";
+      const timer = setTimeout(() => {
+        resolve(null);
+        stream.close();
+      }, SESSION_PROBE_TIMEOUT_MS);
+      stream.stderr.resume();
+      stream.on("data", (chunk: Buffer) => {
+        output += chunk.toString();
+        if (output.length > 4096) {
+          clearTimeout(timer);
+          resolve(null);
+          stream.close();
+        }
+      });
+      stream.on("error", () => {
+        clearTimeout(timer);
+        resolve(null);
+      });
+      stream.on("close", (code) => {
+        clearTimeout(timer);
+        resolve(code === 0 ? output.replace(/[\r\n]+$/, "") : null);
+      });
+    });
+  });
+}
+
 export function execChannel(
+  session: SSHSession,
+  command: string,
+  callback: Parameters<typeof openExecChannel>[2],
+): void {
+  // The login-directory probe has no file operand and must work without SFTP.
+  if (command === "pwd -P") return openExecChannel(session, command, callback);
+  void shellPathsMatch(session).then((matches) => {
+    if (matches) openExecChannel(session, command, callback);
+    else callback(new Error(SHELL_PATH_MISMATCH), undefined as never);
+  });
+}
+
+function openExecChannel(
   session: SSHSession,
   command: string,
   callback: (

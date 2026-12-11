@@ -18,7 +18,8 @@
         "description": "Navegue e edite arquivos neste host via SFTP."
       },
       "defaultPath": {
-        "label": "Caminho Padrão"
+        "label": "Caminho Padrão",
+        "description": "A pasta em que uma nova aba de arquivos é aberta. Deixe vazio ou defina como / para abrir sua pasta pessoal."
       },
       "scpLegacy": {
         "label": "Modo SCP Legacy"
@@ -75,6 +76,10 @@
       "confirmBeforeTrash": {
         "label": "Confirmar antes de mover arquivos para a lixeira",
         "description": "Pergunte antes de mover arquivos remotos para a lixeira. A exclusão permanente ainda requer confirmação."
+      },
+      "openEditorMaximized": {
+        "label": "Abrir o editor de arquivos maximizado",
+        "description": "Abrir novas janelas do editor de arquivos em tela cheia."
       },
       "companionAutoOpen": {
         "label": "Abrir o painel de arquivos com novos terminais",
@@ -133,6 +138,8 @@
     "uploadFile": "Fazer Upload de Arquivo",
     "downloadFile": "Baixar",
     "downloadToLocalFolder": "Baixar para pasta local",
+    "downloadFolderAsArchive": "Baixar como arquivo compactado",
+    "folderDownloadNeedsArchiver": "Para baixar uma pasta, é necessário ter zip ou tar instalado no servidor. Instale um deles e tente novamente.",
     "extractArchive": "Extrair Arquivo Compactado",
     "extractingArchive": "Extraindo {{name}}...",
     "archiveExtractedSuccessfully": "{{name}} extraído com sucesso",
@@ -350,7 +357,7 @@
     "confirmDeleteMultipleItemsWithFolders_many": "Excluir {{count}} itens? Isso inclui pastas e seus conteúdos.",
     "confirmDeleteMultipleItemsWithFolders_other": "Excluir {{count}} itens? Isso inclui pastas e seus conteúdos.",
     "confirmDeleteFolder": "Excluir a pasta \"{{name}}\" e todo o seu conteúdo?",
-    "moveToTrashWarning": "O item vai para a Lixeira do Termix e pode ser restaurado até o fim do período de retenção.",
+    "moveToTrashWarning": "O item será movido para a Lixeira do Termix e poderá ser restaurado até o fim do período de retenção.",
     "itemsMovedToTrash_one": "{{count}} item movido para a Lixeira",
     "itemsMovedToTrash_many": "{{count}} itens movidos para a Lixeira",
     "itemsMovedToTrash_other": "{{count}} itens movidos para a Lixeira",

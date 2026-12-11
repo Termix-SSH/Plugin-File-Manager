@@ -618,6 +618,47 @@ export async function downloadSSHFileStream(
   return "done";
 }
 
+/**
+ * Downloads a folder as a zip or tar.gz the host makes on the fly, the same
+ * two ways as a file. Throws with code noArchiver when the host has neither.
+ */
+export async function downloadSSHFolder(
+  sessionId: string,
+  folderPath: string,
+  onProgress?: (event: DownloadProgressEvent) => void,
+  signal?: AbortSignal,
+): Promise<"browser" | "done"> {
+  const api = getFileManagerApiForSession(sessionId);
+  const { data } = await api.post<{
+    format: "zip" | "tar.gz";
+    fileName: string;
+  }>("/downloadFolderCheck", { sessionId, path: folderPath });
+  if (canDownloadFromServer(sessionId)) {
+    await downloadFromServer(
+      sessionId,
+      folderPath,
+      data.fileName,
+      "/downloadFolderStream",
+      { format: data.format },
+    );
+    return "browser";
+  }
+  const response = await api.post(
+    "/downloadFolderStream",
+    { sessionId, path: folderPath, format: data.format },
+    {
+      responseType: "blob",
+      timeout: 0,
+      signal,
+      onDownloadProgress: onProgress
+        ? (event) => onProgress({ loaded: event.loaded, total: event.total })
+        : undefined,
+    },
+  );
+  triggerBlobDownload(response.data as Blob, data.fileName);
+  return "done";
+}
+
 export async function createSSHFile(
   sessionId: string,
   path: string,

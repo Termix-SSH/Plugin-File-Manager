@@ -1,7 +1,7 @@
 {
   "id": "file-manager",
   "name": "File Manager",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "description": "Browse, edit and move files over SFTP, FTP, WebDAV and SMB, including straight from one server to another.",
   "author": {
     "name": "Termix"
@@ -108,6 +108,13 @@
           "default": true
         },
         {
+          "key": "openEditorMaximized",
+          "type": "boolean",
+          "labelKey": "settings.user.openEditorMaximized.label",
+          "descriptionKey": "settings.user.openEditorMaximized.description",
+          "default": false
+        },
+        {
           "key": "openExternallyTypes",
           "type": "string",
           "labelKey": "settings.user.openExternallyTypes.label",
@@ -196,6 +203,7 @@
             "key": "defaultPath",
             "type": "string",
             "labelKey": "settings.host.defaultPath.label",
+            "descriptionKey": "settings.host.defaultPath.description",
             "requires": "enableFileManager"
           },
           {
@@ -345,6 +353,7 @@
       "homepage.widgets",
       "host-metrics.disk",
       "terminal.open",
+      "terminal.sendToActive",
       "terminal.view"
     ],
     "operations": {

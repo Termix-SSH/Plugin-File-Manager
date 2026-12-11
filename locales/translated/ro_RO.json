@@ -18,7 +18,8 @@
         "description": "Navighează și editează fișiere pe acest gazdă prin SFTP."
       },
       "defaultPath": {
-        "label": "Cale implicită"
+        "label": "Cale implicită",
+        "description": "Dosarul în care se deschide un nou tab de fișiere. Lăsați-l gol sau setați / pentru a deschide dosarul principal."
       },
       "scpLegacy": {
         "label": "Mod SCP Legacy"
@@ -75,6 +76,10 @@
       "confirmBeforeTrash": {
         "label": "Confirmă înainte de a muta fișierele la coșul de gunoi",
         "description": "Solicită confirmare înainte de a muta fișierele remote la coșul de gunoi. Ștergerea permanentă necesită totuși confirmare."
+      },
+      "openEditorMaximized": {
+        "label": "Deschide editorul de fișiere în fereastră maximizată",
+        "description": "Deschide ferestrele noi ale editorului de fișiere la dimensiune maximă."
       },
       "companionAutoOpen": {
         "label": "Deschide panoul de fișiere cu terminalele noi",
@@ -133,6 +138,8 @@
     "uploadFile": "Încarcă fișier",
     "downloadFile": "Descarcă",
     "downloadToLocalFolder": "Descarcă în folderul local",
+    "downloadFolderAsArchive": "Descarcă ca arhivă",
+    "folderDownloadNeedsArchiver": "Descărcarea unui dosar necesită zip sau tar pe gazdă. Instalați unul dintre ele și încercați din nou.",
     "extractArchive": "Extrage arhiva",
     "extractingArchive": "Se extrage {{name}}...",
     "archiveExtractedSuccessfully": "{{name}} extras cu succes",
@@ -346,11 +353,11 @@
     "confirmDeleteMultipleItems_one": "Ștergeți {{count}} element?",
     "confirmDeleteMultipleItems_few": "Ștergeți {{count}} elemente?",
     "confirmDeleteMultipleItems_other": "Ștergeți {{count}} elemente?",
-    "confirmDeleteMultipleItemsWithFolders_one": "Ștergeți {{count}} element? Acesta include un folder și conținutul său.",
-    "confirmDeleteMultipleItemsWithFolders_few": "Ștergeți {{count}} elemente? Acestea includ foldere și conținutul lor.",
-    "confirmDeleteMultipleItemsWithFolders_other": "Ștergeți {{count}} elemente? Acestea includ foldere și conținutul lor.",
-    "confirmDeleteFolder": "Ștergeți folderul „{{name}}” și tot conținutul său?",
-    "moveToTrashWarning": "Va fi mutat în Coșul de gunoi Termix și poate fi restaurat până la expirarea perioadei de retenție.",
+    "confirmDeleteMultipleItemsWithFolders_one": "Ștergeți {{count}} element? Acesta include un dosar și conținutul său.",
+    "confirmDeleteMultipleItemsWithFolders_few": "Ștergeți {{count}} elemente? Acestea includ dosare și conținutul lor.",
+    "confirmDeleteMultipleItemsWithFolders_other": "Ștergeți {{count}} elemente? Acestea includ dosare și conținutul lor.",
+    "confirmDeleteFolder": "Ștergeți dosarul „{{name}}” și tot conținutul său?",
+    "moveToTrashWarning": "Va fi mutat în Coșul Termix și poate fi restaurat până la expirarea perioadei de retenție.",
     "itemsMovedToTrash_one": "{{count}} element mutat în Coș",
     "itemsMovedToTrash_few": "{{count}} elemente mutate în Coș",
     "itemsMovedToTrash_other": "{{count}} elemente mutate în Coș",

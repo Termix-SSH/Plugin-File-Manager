@@ -2,7 +2,7 @@ import { Folder } from "lucide-react";
 import {
   availableProtocols,
   canOpenFiles,
-  fileManagerHostSetting,
+  hostStartPath,
   fileProtocol,
 } from "./host-settings";
 import {
@@ -70,7 +70,10 @@ import { LocalFilePane } from "./LocalFilePane.tsx";
 import { useLocalTransfers } from "./hooks/useLocalTransfers.ts";
 import { usePaneWidth } from "./hooks/usePaneWidth.ts";
 import { PaneResizeHandle } from "./components/PaneResizeHandle.tsx";
-import { isLocalFileBrowserAvailable } from "./lib/local-files";
+import {
+  canOpenInExternalEditor,
+  isLocalFileBrowserAvailable,
+} from "./lib/local-files";
 import { TransferToHostDialog } from "./components/TransferToHostDialog.tsx";
 import { FileManagerTrashDialog } from "./FileManagerTrashDialog.tsx";
 import { TerminalWindow } from "./components/TerminalWindow.tsx";
@@ -213,6 +216,8 @@ function FileManagerContent({
   const confirm = useConfirm();
   const userSettings = useSettings("user").values;
   const confirmBeforeTrash = userSettings.confirmBeforeTrash !== false;
+  const openEditorMaximized =
+    compact || userSettings.openEditorMaximized === true;
   const openExternallyTypes = userSettings.openExternallyTypes;
   const { addLog, clearLogs } = useConnectionLog();
 
@@ -229,25 +234,21 @@ function FileManagerContent({
     return true;
   };
   const [currentPath, setCurrentPath] = useState(
-    initialPath ||
-      fileManagerHostSetting(initialHost, "defaultPath", "") ||
-      ".",
+    initialPath || hostStartPath(initialHost) || ".",
   );
   const currentPathRef = useRef(currentPath);
   const pendingDeleteRef = useRef<Promise<unknown>>(Promise.resolve());
   currentPathRef.current = currentPath;
   const lastSuccessfulPathRef = useRef(
-    initialPath ||
-      fileManagerHostSetting(initialHost, "defaultPath", "") ||
-      ".",
+    initialPath || hostStartPath(initialHost) || ".",
   );
   const [navHistory, setNavHistory] = useState<string[]>([
-    initialPath ||
-      fileManagerHostSetting(initialHost, "defaultPath", "") ||
-      ".",
+    initialPath || hostStartPath(initialHost) || ".",
   ]);
   const [navIndex, setNavIndex] = useState(0);
   const [files, setFiles] = useState<FileItem[]>([]);
+  // Why the folder on screen could not be listed, shown instead of "empty".
+  const [listError, setListError] = useState<string | null>(null);
   const filesRef = useRef(files);
   filesRef.current = files;
   const directoryRequestRef = useRef(0);
@@ -267,6 +268,23 @@ function FileManagerContent({
     path: string;
     files: FileItem[];
   } | null>(null);
+
+  /**
+   * The first listing after connecting failed. Say why where the files would
+   * be, or ask for sudo, rather than show an empty folder.
+   */
+  function reportConnectedListingError(error: unknown, path: string) {
+    initialLoadDoneRef.current = true;
+    const data = asHttpError(error).response?.data as
+      { needsSudo?: boolean; error?: string } | undefined;
+    if (data?.needsSudo) {
+      setPendingSudoOperation({ type: "navigate", path });
+      setSudoDialogOpen(true);
+      return;
+    }
+    setFiles([]);
+    setListError(data?.error || getErrorMessage(error, String(error)));
+  }
 
   function publishConnectedListing(
     sessionId: string,
@@ -712,11 +730,11 @@ function FileManagerContent({
       y: offsetY,
       width: 800,
       height: 600,
-      isMaximized: compact,
+      isMaximized: openEditorMaximized,
       isMinimized: false,
       component: createWindowComponent,
     });
-  }, [sshSessionId, initialFilePath]);
+  }, [sshSessionId, initialFilePath, openEditorMaximized]);
 
   const initialLoadDoneRef = useRef(false);
   const lastPathChangeRef = useRef<string>("");
@@ -915,7 +933,9 @@ function FileManagerContent({
         if (!result?.requires_totp) {
           logFileManagerActivity();
         }
-      } catch (dirError: unknown) {}
+      } catch (dirError: unknown) {
+        reportConnectedListingError(dirError, currentPath);
+      }
     } catch (error: unknown) {
       const sshError = error as SSHConnectionError;
 
@@ -1050,6 +1070,7 @@ function FileManagerContent({
           );
         }
         lastSuccessfulPathRef.current = listedPath;
+        setListError(null);
         clearSelection();
         return true;
       } catch (error: unknown) {
@@ -1065,6 +1086,7 @@ function FileManagerContent({
                 error?: string;
                 sudoFailed?: boolean;
                 disconnected?: boolean;
+                listFailed?: boolean;
               };
             };
             message?: string;
@@ -1094,16 +1116,19 @@ function FileManagerContent({
           const errorMessage =
             apiError.response?.data?.error || apiError.message || String(error);
 
+          // The host answered, but not with a listing: not a lost connection.
+          const listFailed = apiError.response?.data?.listFailed === true;
           const isConnectionError =
+            !listFailed &&
             // 500s from the file manager are SSH channel/session errors
-            httpStatus === 500 ||
-            httpStatus === 503 ||
-            apiError.response?.data?.disconnected === true ||
-            errorMessage?.includes("channel open failure") ||
-            errorMessage?.includes("open failed") ||
-            errorMessage?.includes("SSH connection not established") ||
-            errorMessage?.includes("SSH session") ||
-            errorMessage?.toLowerCase().includes("not connected");
+            (httpStatus === 500 ||
+              httpStatus === 503 ||
+              apiError.response?.data?.disconnected === true ||
+              errorMessage?.includes("channel open failure") ||
+              errorMessage?.includes("open failed") ||
+              errorMessage?.includes("SSH connection not established") ||
+              errorMessage?.includes("SSH session") ||
+              errorMessage?.toLowerCase().includes("not connected"));
 
           if (isConnectionError && sshSessionId && currentHost) {
             setIsReconnecting(true);
@@ -1131,7 +1156,14 @@ function FileManagerContent({
             })();
 
             return false;
-          } else if (initialLoadDoneRef.current) {
+          }
+          if (!isConnectionError) {
+            // Shown in place of the list, so a folder that failed never
+            // looks empty, on the first load too.
+            setFiles([]);
+            setListError(errorMessage);
+          }
+          if (!isConnectionError && initialLoadDoneRef.current) {
             const isPermissionDenied =
               httpStatus === 403 ||
               errorMessage?.toLowerCase().includes("permission denied") ||
@@ -1902,6 +1934,70 @@ function FileManagerContent({
     }
   }
 
+  async function handleDownloadFolder(folder: FileItem) {
+    if (!sshSessionId) return;
+    const toastId = `download-${folder.path}-${Date.now()}`;
+    const controller = new AbortController();
+    const cancel = {
+      label: t("fileManager.cancel"),
+      onClick: () => controller.abort(),
+    };
+    try {
+      await ensureSSHConnection();
+      const { downloadSSHFolder } =
+        await import("./api/ssh-file-operations-api");
+      toast.loading(
+        <DownloadProgressToast t={t} fileName={folder.name} loaded={0} />,
+        { id: toastId, duration: Infinity, cancel },
+      );
+      const how = await downloadSSHFolder(
+        sshSessionId,
+        folder.path,
+        ({ loaded }) => {
+          if (controller.signal.aborted) return;
+          toast.loading(
+            <DownloadProgressToast
+              t={t}
+              fileName={folder.name}
+              loaded={loaded}
+            />,
+            { id: toastId, duration: Infinity, cancel },
+          );
+        },
+        controller.signal,
+      );
+      toast.success(
+        t(
+          how === "browser"
+            ? "fileManager.downloadStarted"
+            : "fileManager.fileDownloadedSuccessfully",
+          { name: folder.name },
+        ),
+        { id: toastId, duration: undefined },
+      );
+    } catch (error: unknown) {
+      if (controller.signal.aborted) {
+        toast.info(t("fileManager.localTransferCancelled"), {
+          id: toastId,
+          duration: undefined,
+        });
+        return;
+      }
+      const body = (await downloadErrorBody(error)) as {
+        code?: string;
+      } | null;
+      const status = asHttpError(error).response?.status;
+      toast.error(
+        body?.code === "noArchiver"
+          ? t("fileManager.folderDownloadNeedsArchiver")
+          : status === 403
+            ? t("fileManager.permissionDenied")
+            : t("fileManager.failedToDownloadFile"),
+        { id: toastId, duration: undefined },
+      );
+    }
+  }
+
   async function handleDownloadSelection(items: FileItem[]) {
     if (
       items.some((item) => item.type === "directory") &&
@@ -1927,6 +2023,12 @@ function FileManagerContent({
       return;
     }
     items.filter((item) => item.type === "file").forEach(handleDownloadFile);
+    // Without the desktop's local pane a folder comes down as one archive.
+    if (!isFtp) {
+      items
+        .filter((item) => item.type === "directory")
+        .forEach((folder) => void handleDownloadFolder(folder));
+    }
   }
 
   type BulkDeleteOutcome = {
@@ -2352,7 +2454,7 @@ function FileManagerContent({
           y: offsetY,
           width: 800,
           height: 600,
-          isMaximized: compact,
+          isMaximized: openEditorMaximized,
           isMinimized: false,
           component: createWindowComponent,
         });
@@ -2396,7 +2498,7 @@ function FileManagerContent({
       y: offsetY,
       width: 800,
       height: 600,
-      isMaximized: compact,
+      isMaximized: openEditorMaximized,
       isMinimized: false,
       component: createWindowComponent,
     });
@@ -2444,8 +2546,7 @@ function FileManagerContent({
   }
 
   async function handleOpenExternally(file: FileItem) {
-    const api = window.electronAPI;
-    if (!api?.isElectron) {
+    if (!canOpenInExternalEditor()) {
       toast.error(t("fileManager.externalEditorDesktopOnly"));
       return;
     }
@@ -2555,6 +2656,13 @@ function FileManagerContent({
       return;
     }
 
+    if (file.type === "link" && file.linkTargetType === "directory") {
+      // Open it under its own path, like other clients, so the folder tree
+      // keeps following.
+      navigateTo(file.path);
+      return;
+    }
+
     if (file.type === "link") {
       await handleSymlinkClick(file);
       return;
@@ -2566,7 +2674,7 @@ function FileManagerContent({
     }
 
     if (
-      window.electronAPI?.isElectron &&
+      canOpenInExternalEditor() &&
       opensExternally(file.name, openExternallyTypes)
     ) {
       await handleOpenExternally(file);
@@ -3364,7 +3472,9 @@ function FileManagerContent({
       );
 
       toast.success(
-        t("fileManager.itemRenamedSuccessfully", { name: newName }),
+        t("fileManager.itemRenamedSuccessfully", {
+          type: t(`fileManager.type_${file.type}`),
+        }),
       );
       if (
         sshSessionIdRef.current === operationSession &&
@@ -3439,7 +3549,9 @@ function FileManagerContent({
           toast.success(t("fileManager.connectedSuccessfully"));
 
           logFileManagerActivity();
-        } catch (dirError: unknown) {}
+        } catch (dirError: unknown) {
+          reportConnectedListingError(dirError, currentPath);
+        }
       }
     } catch (error: unknown) {
       toast.error(t("fileManager.totpVerificationFailed"));
@@ -3487,7 +3599,9 @@ function FileManagerContent({
           toast.success(t("fileManager.connectedSuccessfully"));
 
           logFileManagerActivity();
-        } catch (dirError: unknown) {}
+        } catch (dirError: unknown) {
+          reportConnectedListingError(dirError, currentPath);
+        }
       }
     } catch (error: unknown) {
       toast.error(t("fileManager.browserSignInFailed"));
@@ -3587,7 +3701,9 @@ function FileManagerContent({
         initialLoadDoneRef.current = true;
         toast.success(t("fileManager.connectedSuccessfully"));
         logFileManagerActivity();
-      } catch (dirError: unknown) {}
+      } catch (dirError: unknown) {
+        reportConnectedListingError(dirError, currentPath);
+      }
     } catch (error: unknown) {
       setAuthDialogReason("auth_failed");
       setShowAuthDialog(true);
@@ -3674,7 +3790,9 @@ function FileManagerContent({
         initialLoadDoneRef.current = true;
         toast.success(t("fileManager.connectedSuccessfully"));
         logFileManagerActivity();
-      } catch (dirError: unknown) {}
+      } catch (dirError: unknown) {
+        reportConnectedListingError(dirError, currentPath);
+      }
     } catch (error: unknown) {
       setShowPassphraseDialog(true);
       toast.error(t("fileManager.incorrectPassphrase"));
@@ -4266,6 +4384,7 @@ function FileManagerContent({
                 footerStatus={<ArchiveProgress items={archiveProgress} t={t} />}
                 searchQuery={searchQuery}
                 isLoading={isLoading}
+                listError={listError}
                 selectedFiles={selectedFiles}
                 deletingPaths={deletingPaths}
                 onFileOpen={handleFileOpen}
@@ -4336,12 +4455,11 @@ function FileManagerContent({
                   setContextMenu((prev) => ({ ...prev, isVisible: false }))
                 }
                 onDownload={handleDownloadSelection}
-                canDownloadFolders={localPaneAvailable && !isFtp}
+                canDownloadFolders={!isFtp}
+                downloadFoldersToLocalPane={localPaneAvailable}
                 onPreview={handleFileOpen}
                 onOpenExternally={
-                  window.electronAPI?.isElectron
-                    ? handleOpenExternally
-                    : undefined
+                  canOpenInExternalEditor() ? handleOpenExternally : undefined
                 }
                 onRename={handleRenameFile}
                 onCopy={isFtp ? undefined : handleCopyFiles}

@@ -23,6 +23,20 @@ describe("filterAndSortFiles", () => {
     );
     expect(out.map((x) => x.name)).toEqual(["z", "a2", "a10"]);
   });
+  it("puts links to folders with the folders", () => {
+    const out = filterAndSortFiles(
+      [
+        f("a"),
+        { ...f("b", "link"), linkTargetType: "directory" },
+        { ...f("c", "link"), linkTargetType: "file" },
+        f("d", "directory"),
+      ],
+      "",
+      "name",
+      "asc",
+    );
+    expect(out.map((x) => x.name)).toEqual(["b", "d", "a", "c"]);
+  });
   it("filters case-insensitively and reverses", () => {
     const out = filterAndSortFiles(
       [f("Ab", "file", 1), f("ab2", "file", 2), f("c")],

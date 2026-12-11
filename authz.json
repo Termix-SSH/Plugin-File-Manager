@@ -70,6 +70,18 @@
       "access": "user",
       "permission": "file-manager.use"
     },
+    "POST /plugin-api/file-manager/downloadFolderCheck": {
+      "access": "user",
+      "permission": "file-manager.use"
+    },
+    "POST /plugin-api/file-manager/downloadFolderStream": {
+      "access": "user",
+      "permission": "file-manager.use"
+    },
+    "GET /plugin-api/file-manager/downloadFolderStream": {
+      "access": "user",
+      "permission": "file-manager.use"
+    },
     "POST /plugin-api/file-manager/downloadFileStream": {
       "access": "user",
       "permission": "file-manager.use"

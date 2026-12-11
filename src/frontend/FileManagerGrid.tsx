@@ -26,6 +26,7 @@ import {
   CornerLeftUp,
   ArrowDown,
   FileSymlink,
+  FolderSymlink,
   Move,
   GitCompare,
   Loader2,
@@ -97,6 +98,8 @@ interface FileManagerGridProps {
   footerStatus?: React.ReactNode;
   /** Show a spinner instead of the empty-folder text while a listing is in flight. */
   isLoading?: boolean;
+  /** Why the folder could not be listed; shown instead of "empty". */
+  listError?: string | null;
   /** Active name filter; when it leaves nothing to show, the empty state names it. */
   searchQuery?: string;
   selectedFiles: FileItem[];
@@ -181,6 +184,10 @@ const getFileIcon = (
     return <Folder className={`${iconClass} ${colorClass}`} />;
   }
 
+  if (file.type === "link" && file.linkTargetType === "directory") {
+    return <FolderSymlink className={`${iconClass} ${colorClass}`} />;
+  }
+
   if (file.type === "link") {
     return <FileSymlink className={`${iconClass} ${colorClass}`} />;
   }
@@ -247,6 +254,7 @@ export function FileManagerGrid({
   files,
   footerStatus,
   isLoading,
+  listError,
   searchQuery,
   selectedFiles,
   deletingPaths,
@@ -1306,6 +1314,19 @@ export function FileManagerGrid({
               <div className="flex-1 flex flex-col items-center justify-center gap-2 text-muted-foreground select-none pointer-events-none">
                 {isLoading ? (
                   <LoadingState label={t("common.loading")} />
+                ) : listError && !searchQuery ? (
+                  <div
+                    role="alert"
+                    className="flex max-w-md flex-col items-center gap-1 px-4 text-center"
+                  >
+                    <Folder className="size-8 text-destructive/60" />
+                    <span className="text-xs font-medium text-foreground">
+                      {t("fileManager.failedToLoadDirectory")}
+                    </span>
+                    <span className="text-xs break-words select-text">
+                      {listError}
+                    </span>
+                  </div>
                 ) : (
                   <>
                     <Folder className="size-8 text-muted-foreground/30" />

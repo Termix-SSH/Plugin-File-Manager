@@ -18,7 +18,8 @@
         "description": "Prezeranie a úprava súborov na tomto hostiteľovi cez SFTP."
       },
       "defaultPath": {
-        "label": "Predvolená cesta"
+        "label": "Predvolená cesta",
+        "description": "Adresár, v ktorom sa otvorí nová karta súborov. Nechajte prázdne alebo nastavte /, aby sa otvoril váš domovský adresár."
       },
       "scpLegacy": {
         "label": "Režim SCP Legacy"
@@ -75,6 +76,10 @@
       "confirmBeforeTrash": {
         "label": "Potvrdiť pred presunutím súborov do koša",
         "description": "Opýtať sa pred presunutím vzdialených súborov do koša. Trvalé vymazanie si stále vyžaduje potvrdenie."
+      },
+      "openEditorMaximized": {
+        "label": "Otvoriť editor súborov na celú obrazovku",
+        "description": "Otvoriť nové okná editora súborov na celú obrazovku."
       },
       "companionAutoOpen": {
         "label": "Otvoriť panel súborov s novými terminálmi",
@@ -133,6 +138,8 @@
     "uploadFile": "Nahrať súbor",
     "downloadFile": "Stiahnuť",
     "downloadToLocalFolder": "Stiahnuť do lokálneho priečinka",
+    "downloadFolderAsArchive": "Stiahnuť ako archív",
+    "folderDownloadNeedsArchiver": "Na stiahnutie adresára je potrebný príkaz zip alebo tar na hostiteľovi. Nainštalujte jeden z nich a skúste to znova.",
     "extractArchive": "Rozbaliť archív",
     "extractingArchive": "Rozbaľovanie {{name}}...",
     "archiveExtractedSuccessfully": "{{name}} úspešne rozbalený",
@@ -365,17 +372,17 @@
     "serverError": "Chyba servera",
     "fileSavedSuccessfully": "Súbor úspešne uložený",
     "failedToSaveFile": "Nepodarilo sa uložiť súbor",
-    "confirmDeleteSingleItem": "Odstrániť „{{name}}“?",
-    "confirmDeleteMultipleItems_one": "Odstrániť {{count}} položku?",
-    "confirmDeleteMultipleItems_few": "Odstrániť {{count}} položky?",
-    "confirmDeleteMultipleItems_many": "Odstrániť {{count}} položiek?",
-    "confirmDeleteMultipleItems_other": "Odstrániť {{count}} položiek?",
-    "confirmDeleteMultipleItemsWithFolders_one": "Odstrániť {{count}} položku? Zahŕňa priečinok a jeho obsah.",
-    "confirmDeleteMultipleItemsWithFolders_few": "Odstrániť {{count}} položky? Zahŕňa priečinky a ich obsah.",
-    "confirmDeleteMultipleItemsWithFolders_many": "Odstrániť {{count}} položiek? Zahŕňa priečinky a ich obsah.",
-    "confirmDeleteMultipleItemsWithFolders_other": "Odstrániť {{count}} položiek? Zahŕňa priečinky a ich obsah.",
-    "confirmDeleteFolder": "Odstrániť priečinok „{{name}}“ a celý jeho obsah?",
-    "moveToTrashWarning": "Pôjde do Kôša Termix a bude možné ho obnoviť do konca doby uchovávania.",
+    "confirmDeleteSingleItem": "Vymazať \"{{name}}\"?",
+    "confirmDeleteMultipleItems_one": "Vymazať {{count}} položku?",
+    "confirmDeleteMultipleItems_few": "Vymazať {{count}} položky?",
+    "confirmDeleteMultipleItems_many": "Vymazať {{count}} položiek?",
+    "confirmDeleteMultipleItems_other": "Vymazať {{count}} položiek?",
+    "confirmDeleteMultipleItemsWithFolders_one": "Vymazať {{count}} položku? Zahŕňa to adresár a jeho obsah.",
+    "confirmDeleteMultipleItemsWithFolders_few": "Vymazať {{count}} položky? Zahŕňa to adresáre a ich obsah.",
+    "confirmDeleteMultipleItemsWithFolders_many": "Vymazať {{count}} položiek? Zahŕňa to adresáre a ich obsah.",
+    "confirmDeleteMultipleItemsWithFolders_other": "Vymazať {{count}} položiek? Zahŕňa to adresáre a ich obsah.",
+    "confirmDeleteFolder": "Vymazať adresár \"{{name}}\" a všetok jeho obsah?",
+    "moveToTrashWarning": "Presunie sa do Kôša Termix a bude možné ho obnoviť do konca obdobia uchovávania.",
     "itemsMovedToTrash_one": "{{count}} položka presunutá do Kôša",
     "itemsMovedToTrash_few": "{{count}} položky presunuté do Kôša",
     "itemsMovedToTrash_many": "{{count}} položiek presunutých do Kôša",

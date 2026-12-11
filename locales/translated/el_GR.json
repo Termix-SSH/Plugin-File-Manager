@@ -18,7 +18,8 @@
         "description": "Περιήγηση και επεξεργασία αρχείων σε αυτόν τον υπολογιστή μέσω SFTP."
       },
       "defaultPath": {
-        "label": "Προεπιλεγμένη Διαδρομή"
+        "label": "Προεπιλεγμένη Διαδρομή",
+        "description": "Ο φάκελος που ανοίγει μια νέα καρτέλα αρχείων. Αφήστε το κενό ή ορίστε / για να ανοίξετε τον προσωπικό σας φάκελο."
       },
       "scpLegacy": {
         "label": "Λειτουργία SCP Legacy"
@@ -75,6 +76,10 @@
       "confirmBeforeTrash": {
         "label": "Επιβεβαίωση πριν τη μεταφορά αρχείων στον κάδο απορριμμάτων",
         "description": "Αίτηση επιβεβαίωσης πριν τη μεταφορά απομακρυσμένων αρχείων στον κάδο απορριμμάτων. Η μόνιμη διαγραφή απαιτεί πάντα επιβεβαίωση."
+      },
+      "openEditorMaximized": {
+        "label": "Άνοιγμα του επεξεργαστή αρχείων σε μεγιστοποιημένη μορφή",
+        "description": "Έναρξη νέων παραθύρων επεξεργαστή αρχείων σε πλήρες μέγεθος."
       },
       "companionAutoOpen": {
         "label": "Άνοιγμα πίνακα αρχείων με νέα τερματικά",
@@ -133,6 +138,8 @@
     "uploadFile": "Ανέβασμα Αρχείου",
     "downloadFile": "Λήψη",
     "downloadToLocalFolder": "Λήψη σε τοπικό φάκελο",
+    "downloadFolderAsArchive": "Λήψη ως αρχείο αρχειοθέτησης",
+    "folderDownloadNeedsArchiver": "Η λήψη φακέλου απαιτεί zip ή tar στον υπολογιστή. Εγκαταστήστε ένα από αυτά και προσπαθήστε ξανά.",
     "extractArchive": "Εξαγωγή Αρχείου Συμπίεσης",
     "extractingArchive": "Εξαγωγή του {{name}}...",
     "archiveExtractedSuccessfully": "Το {{name}} εξήχθη με επιτυχία",
@@ -319,12 +326,12 @@
     "serverError": "Σφάλμα διακομιστή",
     "fileSavedSuccessfully": "Το αρχείο αποθηκεύτηκε επιτυχώς",
     "failedToSaveFile": "Αποτυχία αποθήκευσης αρχείου",
-    "confirmDeleteSingleItem": "Διαγραφή του «{{name}}»;",
+    "confirmDeleteSingleItem": "Διαγραφή του \"{{name}}\";",
     "confirmDeleteMultipleItems_one": "Διαγραφή {{count}} στοιχείου;",
     "confirmDeleteMultipleItems_other": "Διαγραφή {{count}} στοιχείων;",
     "confirmDeleteMultipleItemsWithFolders_one": "Διαγραφή {{count}} στοιχείου; Αυτό περιλαμβάνει έναν φάκελο και το περιεχόμενό του.",
     "confirmDeleteMultipleItemsWithFolders_other": "Διαγραφή {{count}} στοιχείων; Αυτό περιλαμβάνει φακέλους και το περιεχόμενό τους.",
-    "confirmDeleteFolder": "Διαγραφή του φακέλου «{{name}}» και όλου του περιεχομένου του;",
+    "confirmDeleteFolder": "Διαγραφή του φακέλου \"{{name}}\" και όλου του περιεχομένου του;",
     "moveToTrashWarning": "Μεταφέρεται στον Καλάθι Απορριμμάτων του Termix και μπορεί να αποκατασταθεί μέχρι να λήξει η περίοδος διατήρησης.",
     "itemsMovedToTrash_one": "{{count}} στοιχείο μετακινήθηκε στον Καλάθι Απορριμμάτων",
     "itemsMovedToTrash_other": "{{count}} στοιχεία μετακινήθηκαν στον Καλάθι Απορριμμάτων",

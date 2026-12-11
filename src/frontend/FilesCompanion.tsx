@@ -70,7 +70,7 @@ export function useFilesCompanionDefaults(): CompanionDefaults {
 
 interface TerminalHandle {
   getCwd?: () => Promise<string | null>;
-  sendInput?: (data: string) => void;
+  sendInput?: (data: string) => void | Promise<void>;
 }
 
 export function FilesCompanion({
@@ -157,7 +157,10 @@ export function FilesCompanion({
     (path: string) => {
       const handle = getHandle() as TerminalHandle | null;
       if (!handle?.sendInput || !path || path === ".") return;
-      handle.sendInput(`cd ${shellQuote(path)}\r`);
+      // In a frame the call is async and core may refuse it.
+      void Promise.resolve(handle.sendInput(`cd ${shellQuote(path)}\r`)).catch(
+        () => {},
+      );
       terminalPathRef.current = path;
     },
     [getHandle],

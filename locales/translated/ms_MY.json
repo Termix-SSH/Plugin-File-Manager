@@ -18,7 +18,8 @@
         "description": "Layari dan sunting fail pada hos ini melalui SFTP."
       },
       "defaultPath": {
-        "label": "Laluan Lalai"
+        "label": "Laluan Lalai",
+        "description": "Folder tempat tab fail baharu dibuka. Biarkan kosong, atau tetapkan /, untuk membuka folder rumah anda."
       },
       "scpLegacy": {
         "label": "Mod Warisan SCP"
@@ -75,6 +76,10 @@
       "confirmBeforeTrash": {
         "label": "Sahkan sebelum memindahkan fail ke tong kitar",
         "description": "Tanya sebelum memindahkan fail jauh ke tong kitar. Pemadaman kekal masih memerlukan pengesahan."
+      },
+      "openEditorMaximized": {
+        "label": "Buka editor fail dalam keadaan maksima",
+        "description": "Mulakan tetingkap editor fail baharu pada saiz penuh."
       },
       "companionAutoOpen": {
         "label": "Buka panel fail dengan terminal baharu",
@@ -133,6 +138,8 @@
     "uploadFile": "Muat Naik Fail",
     "downloadFile": "Muat Turun",
     "downloadToLocalFolder": "Muat turun ke folder tempatan",
+    "downloadFolderAsArchive": "Muat turun sebagai arkib",
+    "folderDownloadNeedsArchiver": "Muat turun folder memerlukan zip atau tar pada hos. Pasang salah satunya, kemudian cuba lagi.",
     "extractArchive": "Ekstrak Arkib",
     "extractingArchive": "Mengekstrak {{name}}...",
     "archiveExtractedSuccessfully": "{{name}} diekstrak dengan berjaya",

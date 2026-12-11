@@ -18,7 +18,8 @@
         "description": "דפדוף ועריכת קבצים במארח זה דרך SFTP."
       },
       "defaultPath": {
-        "label": "נתיב ברירת מחדל"
+        "label": "נתיב ברירת מחדל",
+        "description": "התיקייה שבה ייפתח לשונית קבצים חדשה. השאר ריק, או הגדר ל-/, כדי לפתוח את התיקייה הביתית שלך."
       },
       "scpLegacy": {
         "label": "מצב תאימות לאחור של SCP"
@@ -75,6 +76,10 @@
       "confirmBeforeTrash": {
         "label": "אשר לפני העברת קבצים לפח",
         "description": "בקש אישור לפני העברת קבצים מרוחקים לפח. מחיקה קבועה עדיין דורשת אישור."
+      },
+      "openEditorMaximized": {
+        "label": "פתח את עורך הקבצים במסך מלא",
+        "description": "פתח חלונות עורך קבצים חדשים בגודל מלא."
       },
       "companionAutoOpen": {
         "label": "פתח את לוח הקבצים עם טרמינלים חדשים",
@@ -133,6 +138,8 @@
     "uploadFile": "העלה קובץ",
     "downloadFile": "הורד",
     "downloadToLocalFolder": "הורד לתיקייה מקומית",
+    "downloadFolderAsArchive": "הורד כקובץ ארכיון",
+    "folderDownloadNeedsArchiver": "הורדת תיקייה דורשת התקנת zip או tar על השרת. התקן אחד מהם, ונסה שוב.",
     "extractArchive": "חלץ ארכיון",
     "extractingArchive": "מחלץ את {{name}}...",
     "archiveExtractedSuccessfully": "{{name}} חולץ בהצלחה",
@@ -343,12 +350,12 @@
     "fileSavedSuccessfully": "הקובץ נשמר בהצלחה",
     "failedToSaveFile": "שמירת הקובץ נכשלה",
     "confirmDeleteSingleItem": "למחוק את \"{{name}}\"?",
-    "confirmDeleteMultipleItems_one": "למחוק פריט אחד?",
-    "confirmDeleteMultipleItems_two": "למחוק שני פריטים?",
+    "confirmDeleteMultipleItems_one": "למחוק {{count}} פריט?",
+    "confirmDeleteMultipleItems_two": "למחוק {{count}} פריטים?",
     "confirmDeleteMultipleItems_other": "למחוק {{count}} פריטים?",
-    "confirmDeleteMultipleItemsWithFolders_one": "למחוק פריט אחד? הפעולה כוללת תיקייה ותוכניה.",
-    "confirmDeleteMultipleItemsWithFolders_two": "למחוק שני פריטים? הפעולה כוללת תיקיות ותוכניהן.",
-    "confirmDeleteMultipleItemsWithFolders_other": "למחוק {{count}} פריטים? הפעולה כוללת תיקיות ותוכניהן.",
+    "confirmDeleteMultipleItemsWithFolders_one": "למחוק {{count}} פריט? זה כולל תיקייה ותוכניה.",
+    "confirmDeleteMultipleItemsWithFolders_two": "למחוק {{count}} פריטים? זה כולל תיקיות ותוכנן.",
+    "confirmDeleteMultipleItemsWithFolders_other": "למחוק {{count}} פריטים? זה כולל תיקיות ותוכנן.",
     "confirmDeleteFolder": "למחוק את התיקייה \"{{name}}\" ואת כל תוכניה?",
     "moveToTrashWarning": "הקובץ יועבר לפח של Termix וניתן לשחזר אותו עד לסיום תקופת השמירה.",
     "itemsMovedToTrash_one": "פריט אחד הועבר לפח",

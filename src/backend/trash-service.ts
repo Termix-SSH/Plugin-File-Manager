@@ -95,17 +95,33 @@ async function ensureDirectory(sftp: SFTPWrapper, target: string) {
   }
 }
 
-async function removeTree(sftp: SFTPWrapper, target: string): Promise<void> {
-  const targetStat = await lstat(sftp, target);
-  if (!targetStat.isDirectory()) {
-    await unlink(sftp, target);
-    return;
+export async function removeTree(
+  sftp: SFTPWrapper,
+  target: string,
+  shouldStop: () => boolean = () => false,
+): Promise<void> {
+  if (shouldStop()) throw new Error("Cancelled");
+  try {
+    const targetStat = await lstat(sftp, target);
+    if (!targetStat.isDirectory()) {
+      await unlink(sftp, target);
+      return;
+    }
+    for (const entry of await readdir(sftp, target)) {
+      if (entry.filename === "." || entry.filename === "..") continue;
+      if (entry.filename.includes("/") || entry.filename.includes("\0"))
+        throw new Error("Invalid directory entry");
+      await removeTree(
+        sftp,
+        path.posix.join(target, entry.filename),
+        shouldStop,
+      );
+    }
+    if (shouldStop()) throw new Error("Cancelled");
+    await rmdir(sftp, target);
+  } catch (error) {
+    if ((error as { code?: number })?.code !== 2) throw error;
   }
-  for (const entry of await readdir(sftp, target)) {
-    if (entry.filename === "." || entry.filename === "..") continue;
-    await removeTree(sftp, path.posix.join(target, entry.filename));
-  }
-  await rmdir(sftp, target);
 }
 
 type TrashDirs = { root: string; files: string; info: string };

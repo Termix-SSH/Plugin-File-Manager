@@ -1,6 +1,12 @@
 import type { Express } from "express";
 import type { PluginContext } from "@termix-ssh/plugin-sdk/backend";
-import { execChannel, type SSHSession } from "./session.js";
+import { promisifySftpChmod } from "./sftp-promisify.js";
+import {
+  execChannel,
+  getSessionSftp,
+  isSftpUnavailable,
+  type SSHSession,
+} from "./session.js";
 import { buildTransferCommand } from "./operation-commands.js";
 import { trimEnd } from "./trim.js";
 
@@ -371,6 +377,23 @@ export function registerFileActionRoutes(
     scheduleSessionCleanup(sessionId);
 
     const octalPerms = permissions.slice(-3);
+    let sftpOpened = false;
+    try {
+      const sftp = await getSessionSftp(sshConn);
+      sftpOpened = true;
+      await promisifySftpChmod(sftp, path, Number.parseInt(octalPerms, 8));
+      return res.json({
+        success: true,
+        message: "Permissions changed successfully",
+      });
+    } catch (error) {
+      if (sftpOpened || sshConn.usedSftp || !isSftpUnavailable(error)) {
+        const denied = (error as { code?: number })?.code === 3;
+        return res.status(denied ? 403 : 409).json({
+          error: denied ? "Permission denied" : "Failed to change permissions",
+        });
+      }
+    }
     const escapedPath = path.replace(/'/g, "'\"'\"'");
     const command = `chmod ${octalPerms} '${escapedPath}' && echo "SUCCESS"`;
 

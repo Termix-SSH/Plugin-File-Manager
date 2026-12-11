@@ -18,7 +18,8 @@
         "description": "Перегляд та редагування файлів на цьому хості через SFTP."
       },
       "defaultPath": {
-        "label": "Шлях за замовчуванням"
+        "label": "Шлях за замовчуванням",
+        "description": "Тека, в якій відкривається нова вкладка файлів. Залиште поле порожнім або введіть /, щоб відкривати домашню теку."
       },
       "scpLegacy": {
         "label": "Режим SCP Legacy"
@@ -75,6 +76,10 @@
       "confirmBeforeTrash": {
         "label": "Підтверджувати перед переміщенням файлів у кошик",
         "description": "Запитувати підтвердження перед переміщенням віддалених файлів у кошик. Для остаточного видалення підтвердження все одно потрібне."
+      },
+      "openEditorMaximized": {
+        "label": "Відкривати редактор файлів у розгорнутому режимі",
+        "description": "Відкривати нові вікна редактора файлів у повному розмірі."
       },
       "companionAutoOpen": {
         "label": "Відкривати панель файлів разом із новими терміналами",
@@ -133,6 +138,8 @@
     "uploadFile": "Завантажити файл",
     "downloadFile": "Завантажити",
     "downloadToLocalFolder": "Завантажити в локальну папку",
+    "downloadFolderAsArchive": "Завантажити як архів",
+    "folderDownloadNeedsArchiver": "Для завантаження теки на хості має бути встановлено zip або tar. Встановіть один із них і спробуйте ще раз.",
     "extractArchive": "Розпакувати архів",
     "extractingArchive": "Розпакування {{name}}...",
     "archiveExtractedSuccessfully": "{{name}} успішно розпаковано",
@@ -370,11 +377,11 @@
     "confirmDeleteMultipleItems_few": "Видалити {{count}} елементи?",
     "confirmDeleteMultipleItems_many": "Видалити {{count}} елементів?",
     "confirmDeleteMultipleItems_other": "Видалити {{count}} елементів?",
-    "confirmDeleteMultipleItemsWithFolders_one": "Видалити {{count}} елемент? Це включає папку та її вміст.",
-    "confirmDeleteMultipleItemsWithFolders_few": "Видалити {{count}} елементи? Це включає папки та їх вміст.",
-    "confirmDeleteMultipleItemsWithFolders_many": "Видалити {{count}} елементів? Це включає папки та їх вміст.",
-    "confirmDeleteMultipleItemsWithFolders_other": "Видалити {{count}} елементів? Це включає папки та їх вміст.",
-    "confirmDeleteFolder": "Видалити папку «{{name}}» та весь її вміст?",
+    "confirmDeleteMultipleItemsWithFolders_one": "Видалити {{count}} елемент? Це включає теку та її вміст.",
+    "confirmDeleteMultipleItemsWithFolders_few": "Видалити {{count}} елементи? Це включає теки та їх вміст.",
+    "confirmDeleteMultipleItemsWithFolders_many": "Видалити {{count}} елементів? Це включає теки та їх вміст.",
+    "confirmDeleteMultipleItemsWithFolders_other": "Видалити {{count}} елементів? Це включає теки та їх вміст.",
+    "confirmDeleteFolder": "Видалити теку «{{name}}» та весь її вміст?",
     "moveToTrashWarning": "Файл потрапить у кошик Termix і буде відновлюватися до закінчення терміну зберігання.",
     "itemsMovedToTrash_one": "{{count}} елемент переміщено у Кошик",
     "itemsMovedToTrash_few": "{{count}} елементи переміщено у Кошик",

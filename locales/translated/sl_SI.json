@@ -18,7 +18,8 @@
         "description": "Brskanje in urejanje datotek na tem gostitelju prek SFTP."
       },
       "defaultPath": {
-        "label": "Privzeta pot"
+        "label": "Privzeta pot",
+        "description": "Mapa, v katero se odpre nova zavihek datotek. Pustite prazno ali nastavite /, da se odpre vaša domača mapa."
       },
       "scpLegacy": {
         "label": "SCP način za starejše različice"
@@ -75,6 +76,10 @@
       "confirmBeforeTrash": {
         "label": "Potrdi pred premikom datotek v smeti",
         "description": "Vprašaj pred premikom oddaljenih datotek v smeti. Trajno brisanje še vedno zahteva potrditev."
+      },
+      "openEditorMaximized": {
+        "label": "Odpri urejevalnik datotek v celozaslonskem načinu",
+        "description": "Odprite nova okna urejevalnika datotek v polni velikosti."
       },
       "companionAutoOpen": {
         "label": "Odpri vzornik datotek z novimi terminali",
@@ -133,6 +138,8 @@
     "uploadFile": "Naloži datoteko",
     "downloadFile": "Prenesi",
     "downloadToLocalFolder": "Prenesi v lokalno mapo",
+    "downloadFolderAsArchive": "Prenesi kot arhiv",
+    "folderDownloadNeedsArchiver": "Prenašanje mape zahteva zip ali tar na gostitelju. Namestite eno od njiju in poskusite znova.",
     "extractArchive": "Razširi arhiv",
     "extractingArchive": "Razširjanje {{name}}...",
     "archiveExtractedSuccessfully": "{{name}} uspešno razširjen",
@@ -365,16 +372,16 @@
     "serverError": "Napaka strežnika",
     "fileSavedSuccessfully": "Datoteka uspešno shranjena",
     "failedToSaveFile": "Shranjevanje datoteke ni uspelo",
-    "confirmDeleteSingleItem": "Izbrišem \"{{name}}\"?",
-    "confirmDeleteMultipleItems_one": "Izbrišem {{count}} element?",
-    "confirmDeleteMultipleItems_two": "Izbrišem {{count}} elementa?",
-    "confirmDeleteMultipleItems_few": "Izbrišem {{count}} elemente?",
-    "confirmDeleteMultipleItems_other": "Izbrišem {{count}} elementov?",
-    "confirmDeleteMultipleItemsWithFolders_one": "Izbrišem {{count}} element? To vključuje mapo in njeno vsebino.",
-    "confirmDeleteMultipleItemsWithFolders_two": "Izbrišem {{count}} elementa? To vključuje mapi in njuno vsebino.",
-    "confirmDeleteMultipleItemsWithFolders_few": "Izbrišem {{count}} elemente? To vključuje mape in njihovo vsebino.",
-    "confirmDeleteMultipleItemsWithFolders_other": "Izbrišem {{count}} elementov? To vključuje mape in njihovo vsebino.",
-    "confirmDeleteFolder": "Izbrišem mapo \"{{name}}\" in vso njeno vsebino?",
+    "confirmDeleteSingleItem": "Izbriši \"{{name}}\"?",
+    "confirmDeleteMultipleItems_one": "Izbriši {{count}} element?",
+    "confirmDeleteMultipleItems_two": "Izbriši {{count}} elementa?",
+    "confirmDeleteMultipleItems_few": "Izbriši {{count}} elemente?",
+    "confirmDeleteMultipleItems_other": "Izbriši {{count}} elementov?",
+    "confirmDeleteMultipleItemsWithFolders_one": "Izbriši {{count}} element? To vključuje mapo in njeno vsebino.",
+    "confirmDeleteMultipleItemsWithFolders_two": "Izbriši {{count}} elementa? To vključuje mapi in njuni vsebini.",
+    "confirmDeleteMultipleItemsWithFolders_few": "Izbriši {{count}} elemente? To vključuje mape in njihovo vsebino.",
+    "confirmDeleteMultipleItemsWithFolders_other": "Izbriši {{count}} elementov? To vključuje mape in njihovo vsebino.",
+    "confirmDeleteFolder": "Izbriši mapo \"{{name}}\" in vso njeno vsebino?",
     "moveToTrashWarning": "Element se premakne v Termix Smetnjak in ga je mogoče obnoviti, dokler ne poteče obdobje hrambe.",
     "itemsMovedToTrash_one": "{{count}} element premaknjen v Smeti",
     "itemsMovedToTrash_two": "{{count}} elementa premaknjena v Smeti",

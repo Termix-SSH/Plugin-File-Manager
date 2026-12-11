@@ -18,7 +18,8 @@
         "description": "Pārlūkojiet un rediģējiet failus šajā resursdatorā, izmantojot SFTP."
       },
       "defaultPath": {
-        "label": "Noklusējuma ceļš"
+        "label": "Noklusējuma ceļš",
+        "description": "Mapne, kurā tiek atvērta jauna failu cilne. Atstājiet tukšu vai iestatiet /, lai atvērtu mājas mapes saturu."
       },
       "scpLegacy": {
         "label": "SCP vecā režīma režīms"
@@ -75,6 +76,10 @@
       "confirmBeforeTrash": {
         "label": "Apstiprināt pirms failu pārvietošanas uz atkritni",
         "description": "Jautājiet pirms tālvadības failu pārvietošanas uz atkritni. Pastāvīga dzēšana joprojām prasa apstiprinājumu."
+      },
+      "openEditorMaximized": {
+        "label": "Atvērt failu redaktoru pilnekrāna režīmā",
+        "description": "Jauni failu redaktora logi tiek atvērti pilnā izmērā."
       },
       "companionAutoOpen": {
         "label": "Atvērt failu paneli kopā ar jauniem termināļiem",
@@ -133,6 +138,8 @@
     "uploadFile": "Augšupielādēt failu",
     "downloadFile": "Lejupielādēt",
     "downloadToLocalFolder": "Lejupielādēt uz vietējo mapi",
+    "downloadFolderAsArchive": "Lejupielādēt kā arhīvu",
+    "folderDownloadNeedsArchiver": "Mapes lejupielādei uz servera ir nepieciešama zip vai tar programma. Instalējiet vienu no tām un mēģiniet vēlreiz.",
     "extractArchive": "Izpakot arhīvu",
     "extractingArchive": "Izpako {{name}}...",
     "archiveExtractedSuccessfully": "{{name}} veiksmīgi izpakots",
@@ -350,7 +357,7 @@
     "confirmDeleteMultipleItemsWithFolders_one": "Dzēst {{count}} vienumu? Tas ietver mapi un tās saturu.",
     "confirmDeleteMultipleItemsWithFolders_other": "Dzēst {{count}} vienumus? Tas ietver mapes un to saturu.",
     "confirmDeleteFolder": "Dzēst mapi \"{{name}}\" un visu tās saturu?",
-    "moveToTrashWarning": "Tas nonāk Termix grozā un to var atjaunot, kamēr beidzas glabāšanas periods.",
+    "moveToTrashWarning": "Tas nonāks Termix grozā un to varēs atjaunot, kamēr beidzas glabāšanas periods.",
     "itemsMovedToTrash_zero": "{{count}} elementi pārvietoti uz Lūkaku",
     "itemsMovedToTrash_one": "{{count}} elements pārvietots uz Lūkaku",
     "itemsMovedToTrash_other": "{{count}} elementi pārvietoti uz Lūkaku",

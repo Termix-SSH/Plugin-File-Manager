@@ -18,7 +18,8 @@
         "description": "Duyệt và chỉnh sửa tệp trên máy chủ này qua SFTP."
       },
       "defaultPath": {
-        "label": "Đường dẫn mặc định"
+        "label": "Đường dẫn mặc định",
+        "description": "Thư mục mà tab tệp mới sẽ mở ra. Để trống hoặc đặt là / để mở thư mục home của bạn."
       },
       "scpLegacy": {
         "label": "Chế độ SCP cũ"
@@ -75,6 +76,10 @@
       "confirmBeforeTrash": {
         "label": "Xác nhận trước khi di chuyển tệp vào thùng rác",
         "description": "Yêu cầu xác nhận trước khi di chuyển tệp từ xa vào thùng rác. Việc xóa vĩnh viễn vẫn cần xác nhận."
+      },
+      "openEditorMaximized": {
+        "label": "Mở trình soạn thảo tệp ở chế độ toàn màn hình",
+        "description": "Mở cửa sổ trình soạn thảo tệp mới ở kích thước đầy đủ."
       },
       "companionAutoOpen": {
         "label": "Mở bảng điều khiển tệp cùng với terminal mới",
@@ -133,6 +138,8 @@
     "uploadFile": "Tải lên tệp",
     "downloadFile": "Tải xuống",
     "downloadToLocalFolder": "Tải xuống thư mục cục bộ",
+    "downloadFolderAsArchive": "Tải xuống dưới dạng tệp nén",
+    "folderDownloadNeedsArchiver": "Tải xuống thư mục yêu cầu có zip hoặc tar trên máy chủ. Hãy cài đặt một trong hai công cụ này, sau đó thử lại.",
     "extractArchive": "Giải nén tập tin",
     "extractingArchive": "Đang giải nén {{name}}...",
     "archiveExtractedSuccessfully": "Giải nén {{name}} thành công",
@@ -298,9 +305,9 @@
     "failedToSaveFile": "Không thể lưu tệp",
     "confirmDeleteSingleItem": "Xóa \"{{name}}\"?",
     "confirmDeleteMultipleItems_other": "Xóa {{count}} mục?",
-    "confirmDeleteMultipleItemsWithFolders_other": "Xóa {{count}} mục? Điều này bao gồm các thư mục và nội dung của chúng.",
-    "confirmDeleteFolder": "Xóa thư mục \"{{name}}\" và tất cả nội dung của nó?",
-    "moveToTrashWarning": "Nó sẽ được chuyển vào Thùng rác Termix và có thể khôi phục cho đến khi hết thời gian lưu trữ.",
+    "confirmDeleteMultipleItemsWithFolders_other": "Xóa {{count}} mục? Thao tác này bao gồm cả thư mục và nội dung bên trong.",
+    "confirmDeleteFolder": "Xóa thư mục \"{{name}}\" và toàn bộ nội dung bên trong?",
+    "moveToTrashWarning": "Tệp sẽ được chuyển vào Thùng rác của Termix và có thể khôi phục cho đến khi hết thời gian lưu trữ.",
     "itemsMovedToTrash_other": "Đã di chuyển {{count}} mục vào Thùng rác",
     "deletingItems": "Đang xóa: {{done}} / {{total}}. Vui lòng đợi hoàn tất trước khi dán hoặc tải lên.",
     "movingToTrash": "Đang chuyển vào Thùng rác: {{done}} / {{total}}. Vui lòng đợi hoàn tất trước khi dán hoặc tải lên.",

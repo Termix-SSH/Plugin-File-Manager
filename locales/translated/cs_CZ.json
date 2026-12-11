@@ -18,7 +18,8 @@
         "description": "Procházení a úprava souborů na tomto hostiteli přes SFTP."
       },
       "defaultPath": {
-        "label": "Výchozí cesta"
+        "label": "Výchozí cesta",
+        "description": "Složka, ve které se otevře nová karta souborů. Nechte prázdné nebo nastavte / pro otevření domovské složky."
       },
       "scpLegacy": {
         "label": "Režim SCP Legacy"
@@ -75,6 +76,10 @@
       "confirmBeforeTrash": {
         "label": "Potvrdit před přesunutím souborů do koše",
         "description": "Zeptat se před přesunutím vzdálených souborů do koše. Trvalé smazání stále vyžaduje potvrzení."
+      },
+      "openEditorMaximized": {
+        "label": "Otevřít editor souborů na celou obrazovku",
+        "description": "Nová okna editoru souborů se otevřou na celou obrazovku."
       },
       "companionAutoOpen": {
         "label": "Otevírat panel souborů s novými terminály",
@@ -133,6 +138,8 @@
     "uploadFile": "Nahrát soubor",
     "downloadFile": "Stáhnout",
     "downloadToLocalFolder": "Stáhnout do místní složky",
+    "downloadFolderAsArchive": "Stáhnout jako archiv",
+    "folderDownloadNeedsArchiver": "Ke stažení složky je na serveru potřeba nástroj zip nebo tar. Nainstalujte jeden z nich a zkuste to znovu.",
     "extractArchive": "Rozbalit archiv",
     "extractingArchive": "Rozbalování {{name}}...",
     "archiveExtractedSuccessfully": "{{name}} byl úspěšně rozbalen",
@@ -370,12 +377,12 @@
     "confirmDeleteMultipleItems_few": "Smazat {{count}} položky?",
     "confirmDeleteMultipleItems_many": "Smazat {{count}} položek?",
     "confirmDeleteMultipleItems_other": "Smazat {{count}} položek?",
-    "confirmDeleteMultipleItemsWithFolders_one": "Smazat {{count}} položku? Zahrnuje složku a její obsah.",
-    "confirmDeleteMultipleItemsWithFolders_few": "Smazat {{count}} položky? Zahrnuje složky a jejich obsah.",
-    "confirmDeleteMultipleItemsWithFolders_many": "Smazat {{count}} položek? Zahrnuje složky a jejich obsah.",
-    "confirmDeleteMultipleItemsWithFolders_other": "Smazat {{count}} položek? Zahrnuje složky a jejich obsah.",
+    "confirmDeleteMultipleItemsWithFolders_one": "Smazat {{count}} položku? Zahrnuje to složku a její obsah.",
+    "confirmDeleteMultipleItemsWithFolders_few": "Smazat {{count}} položky? Zahrnuje to složky a jejich obsah.",
+    "confirmDeleteMultipleItemsWithFolders_many": "Smazat {{count}} položek? Zahrnuje to složky a jejich obsah.",
+    "confirmDeleteMultipleItemsWithFolders_other": "Smazat {{count}} položek? Zahrnuje to složky a jejich obsah.",
     "confirmDeleteFolder": "Smazat složku „{{name}}“ a veškerý její obsah?",
-    "moveToTrashWarning": "Přejde do Koše Termixu a lze jej obnovit do konce doby uchovávání.",
+    "moveToTrashWarning": "Položka se přesune do Koše Termix a lze ji obnovit do konce doby uchovávání.",
     "itemsMovedToTrash_one": "Přesunuta {{count}} položka do Koše",
     "itemsMovedToTrash_few": "Přesunuty {{count}} položky do Koše",
     "itemsMovedToTrash_many": "Přesunuto {{count}} položek do Koše",

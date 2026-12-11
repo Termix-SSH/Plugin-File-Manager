@@ -3,20 +3,23 @@ import type { PluginContext } from "@termix-ssh/plugin-sdk/backend";
 import type { SFTPWrapper } from "ssh2";
 import {
   execChannel,
-  execWithSudo,
   ensureSessionAlive,
   getSessionSftp,
+  isSftpUnavailable,
   markSessionLost,
   SessionLostError,
   SftpTimeoutError,
   type SSHSession,
 } from "./session.js";
+import {
+  promisifySftpClose,
+  promisifySftpOpen,
+  promisifySftpRename,
+  SFTP_OPEN_CREATE,
+} from "./sftp-promisify.js";
 import { ensureDirectoryTreeSftp } from "./transfer-sftp-dir.js";
 import { assertNoLinksBelow, UploadGuardError } from "./upload-guard.js";
-import {
-  buildDeleteCommand,
-  buildTransferCommand,
-} from "./operation-commands.js";
+import { buildTransferCommand } from "./operation-commands.js";
 import { removePermanently } from "./permanent-delete.js";
 import {
   emptyTrash,
@@ -326,7 +329,15 @@ export function registerFileOperationRoutes(
       return res.status(403).json({ error: "Session access denied" });
     }
 
-    if (!filePath || !fileName) {
+    if (
+      typeof filePath !== "string" ||
+      !filePath ||
+      typeof fileName !== "string" ||
+      !fileName ||
+      fileName === "." ||
+      fileName === ".." ||
+      /[\/\0]/.test(fileName)
+    ) {
       return res.status(400).json({ error: "File path and name are required" });
     }
 
@@ -335,6 +346,31 @@ export function registerFileOperationRoutes(
     const fullPath = filePath.endsWith("/")
       ? filePath + fileName
       : filePath + "/" + fileName;
+    let sftpOpened = false;
+    try {
+      const sftp = await getSessionSftp(sshConn);
+      sftpOpened = true;
+      const handle = await promisifySftpOpen(
+        sftp,
+        fullPath,
+        SFTP_OPEN_CREATE,
+        0o666,
+      );
+      await promisifySftpClose(sftp, handle);
+      return res.json({
+        message: "File created successfully",
+        path: fullPath,
+        toast: { type: "success", message: `File created: ${fullPath}` },
+      });
+    } catch (error) {
+      if (answerIfSessionLost(sshConn, error, res)) return;
+      if (sftpOpened || sshConn.usedSftp || !isSftpUnavailable(error)) {
+        const denied = (error as { code?: number })?.code === 3;
+        return res.status(denied ? 403 : 409).json({
+          error: denied ? "Permission denied" : "Failed to create file",
+        });
+      }
+    }
     const escapedPath = fullPath.replace(/'/g, "'\"'\"'");
 
     const createCommand = `touch '${escapedPath}' && echo "SUCCESS" && exit 0`;
@@ -546,7 +582,7 @@ export function registerFileOperationRoutes(
       return res.status(403).json({ error: "Session access denied" });
     }
 
-    if (!itemPath) {
+    if (typeof itemPath !== "string" || !itemPath) {
       return res.status(400).json({ error: "Item path is required" });
     }
 
@@ -587,113 +623,28 @@ export function registerFileOperationRoutes(
       }
     }
 
-    const { command: deleteCommand, commandWithSuccess } = buildDeleteCommand(
-      itemPath,
-      Boolean(isDirectory),
-    );
-
-    const executeDelete = (useSudo: boolean): Promise<void> => {
-      return new Promise((resolve) => {
-        if (useSudo && sshConn.sudoPassword) {
-          execWithSudo(sshConn, deleteCommand, sshConn.sudoPassword).then(
-            (result) => {
-              if (result.code === 0) {
-                res.json({
-                  message: "Item deleted successfully",
-                  path: itemPath,
-                  toast: {
-                    type: "success",
-                    message: `${isDirectory ? "Directory" : "File"} deleted: ${itemPath}`,
-                  },
-                });
-              } else {
-                res.status(500).json({
-                  error: `Delete failed: ${result.stderr || result.stdout}`,
-                });
-              }
-              resolve();
-            },
-          );
-          return;
-        }
-
-        execChannel(sshConn, commandWithSuccess, (err, stream) => {
-          if (err) {
-            ctx.log.error("SSH deleteItem error:", err);
-            res.status(500).json({ error: err.message });
-            resolve();
-            return;
-          }
-
-          let outputData = "";
-          let errorData = "";
-          let permissionDenied = false;
-
-          stream.on("data", (chunk: Buffer) => {
-            outputData += chunk.toString();
-          });
-
-          stream.stderr.on("data", (chunk: Buffer) => {
-            errorData += chunk.toString();
-            if (chunk.toString().includes("Permission denied")) {
-              permissionDenied = true;
-            }
-          });
-
-          stream.on("close", (code) => {
-            if (permissionDenied) {
-              if (sshConn.sudoPassword) {
-                executeDelete(true).then(resolve);
-                return;
-              }
-              ctx.log.error(`Permission denied deleting: ${itemPath}`);
-              res.status(403).json({
-                error: `Permission denied: Cannot delete ${itemPath}.`,
-                needsSudo: true,
-              });
-              resolve();
-              return;
-            }
-
-            if (outputData.includes("SUCCESS")) {
-              ctx.log.info(
-                `Item deleted successfully: ${sessionId} (${itemPath})`,
-              );
-              res.json({
-                message: "Item deleted successfully",
-                path: itemPath,
-                toast: {
-                  type: "success",
-                  message: `${isDirectory ? "Directory" : "File"} deleted: ${itemPath}`,
-                },
-              });
-            } else {
-              const detail =
-                errorData.trim() ||
-                outputData.trim() ||
-                `command exited with code ${code} and produced no output (the remote shell may not support the delete command)`;
-              ctx.log.error(
-                `Delete failed for ${itemPath}: ${detail} (sessionId=${sessionId})`,
-              );
-              res.status(500).json({
-                error: `Delete failed: ${detail}`,
-              });
-            }
-            resolve();
-          });
-
-          stream.on("error", (streamErr) => {
-            ctx.log.error("SSH deleteItem stream error:", streamErr);
-            res
-              .status(500)
-              .json({ error: `Stream error: ${streamErr.message}` });
-            resolve();
-          });
+    try {
+      const [result] = await removePermanently(sshConn, [
+        { path: itemPath, isDirectory: Boolean(isDirectory) },
+      ]);
+      if (result.error) {
+        return res.status(result.needsSudo ? 403 : 409).json({
+          error: result.error,
+          needsSudo: result.needsSudo,
         });
+      }
+      return res.json({
+        message: "Item deleted successfully",
+        path: itemPath,
+        toast: {
+          type: "success",
+          message: `${isDirectory ? "Directory" : "File"} deleted: ${itemPath}`,
+        },
       });
-    };
-
-    await executeDelete(false);
+    } catch (error) {
+      if (answerIfSessionLost(sshConn, error, res)) return;
+      return res.status(409).json({ error: (error as Error).message });
+    }
   });
 
   /**
@@ -738,13 +689,19 @@ export function registerFileOperationRoutes(
       if (answerIfSessionLost(session, error, res)) return;
     }
     if (req.body?.permanent === true) {
-      return res.json({
-        results: await removePermanently(
-          session,
-          unique.map((p) => ({ path: p, isDirectory: dirs.has(p) })),
-          shouldStop,
-        ),
-      });
+      try {
+        return res.json({
+          results: await removePermanently(
+            session,
+            unique.map((p) => ({ path: p, isDirectory: dirs.has(p) })),
+            shouldStop,
+          ),
+        });
+      } catch (error) {
+        if (answerIfSessionLost(session, error, res)) return;
+        ctx.log.warn(`Permanent delete failed: ${(error as Error).message}`);
+        return res.status(409).json({ error: "Permanent delete failed" });
+      }
     }
     try {
       const sftp = await getSessionSftp(session);
@@ -836,7 +793,15 @@ export function registerFileOperationRoutes(
       return res.status(403).json({ error: "Session access denied" });
     }
 
-    if (!oldPath || !newName) {
+    if (
+      typeof oldPath !== "string" ||
+      !oldPath ||
+      typeof newName !== "string" ||
+      !newName ||
+      newName === "." ||
+      newName === ".." ||
+      /[\/\0]/.test(newName)
+    ) {
       return res
         .status(400)
         .json({ error: "Old path and new name are required" });
@@ -847,6 +812,29 @@ export function registerFileOperationRoutes(
     const oldDir = oldPath.substring(0, oldPath.lastIndexOf("/") + 1);
     const newPath = oldDir + newName;
     ctx.log.info(`Renaming item: ${sessionId} (${oldPath} -> ${newPath})`);
+    let sftpOpened = false;
+    try {
+      const sftp = await getSessionSftp(sshConn);
+      sftpOpened = true;
+      await promisifySftpRename(sftp, oldPath, newPath);
+      return res.json({
+        message: "Item renamed successfully",
+        oldPath,
+        newPath,
+        toast: {
+          type: "success",
+          message: `Item renamed: ${oldPath} -> ${newPath}`,
+        },
+      });
+    } catch (error) {
+      if (answerIfSessionLost(sshConn, error, res)) return;
+      if (sftpOpened || sshConn.usedSftp || !isSftpUnavailable(error)) {
+        const denied = (error as { code?: number })?.code === 3;
+        return res.status(denied ? 403 : 409).json({
+          error: denied ? "Permission denied" : "Failed to rename item",
+        });
+      }
+    }
     const escapedOldPath = oldPath.replace(/'/g, "'\"'\"'");
     const escapedNewPath = newPath.replace(/'/g, "'\"'\"'");
 
@@ -1001,6 +989,25 @@ export function registerFileOperationRoutes(
     }
 
     sshConn.lastActive = Date.now();
+
+    if (overwrite !== true) {
+      try {
+        const sftp = await getSessionSftp(sshConn);
+        await promisifySftpRename(sftp, oldPath, newPath);
+        return res.json({
+          message: "Item moved successfully",
+          oldPath,
+          newPath,
+          toast: {
+            type: "success",
+            message: `Item moved: ${oldPath} -> ${newPath}`,
+          },
+        });
+      } catch (error) {
+        if (answerIfSessionLost(sshConn, error, res)) return;
+        // Cross-filesystem moves may need the guarded shell implementation.
+      }
+    }
 
     const moveCommand = buildTransferCommand(
       "move",

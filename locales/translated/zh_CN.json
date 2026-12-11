@@ -18,7 +18,8 @@
         "description": "通过 SFTP 在此主机上浏览和编辑文件。"
       },
       "defaultPath": {
-        "label": "默认路径"
+        "label": "默认路径",
+        "description": "新文件标签页打开时所在的文件夹。留空或设置为 / 以打开主文件夹。"
       },
       "scpLegacy": {
         "label": "SCP 兼容模式"
@@ -75,6 +76,10 @@
       "confirmBeforeTrash": {
         "label": "将文件移至回收站前确认",
         "description": "在将远程文件移至回收站前进行询问。永久删除仍需要确认。"
+      },
+      "openEditorMaximized": {
+        "label": "最大化打开文件编辑器",
+        "description": "以全屏尺寸打开新的文件编辑器窗口。"
       },
       "companionAutoOpen": {
         "label": "新终端打开时显示文件面板",
@@ -133,6 +138,8 @@
     "uploadFile": "上传文件",
     "downloadFile": "下载",
     "downloadToLocalFolder": "下载到本地文件夹",
+    "downloadFolderAsArchive": "下载为归档文件",
+    "folderDownloadNeedsArchiver": "下载文件夹需要在主机上安装 zip 或 tar。请安装其中之一，然后重试。",
     "extractArchive": "解压归档",
     "extractingArchive": "正在解压 {{name}}...",
     "archiveExtractedSuccessfully": "{{name}} 解压成功",

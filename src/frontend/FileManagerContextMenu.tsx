@@ -47,6 +47,8 @@ interface ContextMenuProps {
   onClose: () => void;
   onDownload?: (files: FileItem[]) => void;
   canDownloadFolders?: boolean;
+  /** Folders go to the desktop's local pane instead of as an archive. */
+  downloadFoldersToLocalPane?: boolean;
   onRename?: (file: FileItem) => void;
   onCopy?: (files: FileItem[]) => void;
   onCut?: (files: FileItem[]) => void;
@@ -93,6 +95,7 @@ export function FileManagerContextMenu({
   onClose,
   onDownload,
   canDownloadFolders = false,
+  downloadFoldersToLocalPane = false,
   onRename,
   onCopy,
   onCut,
@@ -274,7 +277,9 @@ export function FileManagerContextMenu({
         icon: <Download className="size-3.5" />,
         label:
           canDownloadFolders && files.some((file) => file.type === "directory")
-            ? t("fileManager.downloadToLocalFolder")
+            ? downloadFoldersToLocalPane
+              ? t("fileManager.downloadToLocalFolder")
+              : t("fileManager.downloadFolderAsArchive")
             : isMultipleFiles
               ? t("fileManager.downloadFiles", { count: files.length })
               : t("fileManager.downloadFile"),

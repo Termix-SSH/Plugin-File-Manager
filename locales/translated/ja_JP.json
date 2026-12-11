@@ -18,7 +18,8 @@
         "description": "SFTP経由でこのホスト上のファイルを閲覧・編集します。"
       },
       "defaultPath": {
-        "label": "デフォルトパス"
+        "label": "デフォルトパス",
+        "description": "新しいファイルタブが開くフォルダです。ホームフォルダを開くには、空白のままにするか / を設定してください。"
       },
       "scpLegacy": {
         "label": "SCPレガシーモード"
@@ -75,6 +76,10 @@
       "confirmBeforeTrash": {
         "label": "ファイルをゴミ箱に移動する前に確認する",
         "description": "リモートファイルをゴミ箱に移動する前に確認を求めます。恒久的な削除は依然として確認が必要です。"
+      },
+      "openEditorMaximized": {
+        "label": "ファイルエディタを最大化して開く",
+        "description": "新しいファイルエディタウィンドウを全画面サイズで起動します。"
       },
       "companionAutoOpen": {
         "label": "新しいターミナルでファイルパネルを開く",
@@ -133,6 +138,8 @@
     "uploadFile": "ファイルをアップロード",
     "downloadFile": "ダウンロード",
     "downloadToLocalFolder": "ローカルフォルダにダウンロード",
+    "downloadFolderAsArchive": "アーカイブとしてダウンロード",
+    "folderDownloadNeedsArchiver": "フォルダのダウンロードには、ホストに zip または tar が必要です。いずれかをインストールしてから、もう一度お試しください。",
     "extractArchive": "アーカイブを解凍",
     "extractingArchive": "{{name}} を解凍中...",
     "archiveExtractedSuccessfully": "{{name}} の解凍が完了しました",
@@ -298,9 +305,9 @@
     "failedToSaveFile": "ファイルの保存に失敗しました",
     "confirmDeleteSingleItem": "「{{name}}」を削除しますか？",
     "confirmDeleteMultipleItems_other": "{{count}} 個のアイテムを削除しますか？",
-    "confirmDeleteMultipleItemsWithFolders_other": "{{count}} 個のアイテムを削除しますか？フォルダとその中身が含まれます。",
+    "confirmDeleteMultipleItemsWithFolders_other": "{{count}} 個のアイテムを削除しますか？これにはフォルダとその中身が含まれます。",
     "confirmDeleteFolder": "フォルダ「{{name}}」とその中身をすべて削除しますか？",
-    "moveToTrashWarning": "Termix のゴミ箱に移動され、保存期間が終了するまで復元できます。",
+    "moveToTrashWarning": "Termix のゴミ箱に移動し、保持期間が終了するまで復元できます。",
     "itemsMovedToTrash_other": "{{count}} 個のアイテムをゴミ箱に移動しました",
     "deletingItems": "削除中: {{done}} / {{total}}。貼り付けやアップロードする前に完了を待ってください。",
     "movingToTrash": "ゴミ箱へ移動中: {{done}} / {{total}}。貼り付けやアップロードする前に完了を待ってください。",

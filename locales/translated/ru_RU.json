@@ -18,7 +18,8 @@
         "description": "Просмотр и редактирование файлов на этом хосте по SFTP."
       },
       "defaultPath": {
-        "label": "Путь по умолчанию"
+        "label": "Путь по умолчанию",
+        "description": "Папка, в которой открывается новая вкладка файлов. Оставьте поле пустым или укажите /, чтобы открывать домашнюю папку."
       },
       "scpLegacy": {
         "label": "Режим совместимости SCP"
@@ -75,6 +76,10 @@
       "confirmBeforeTrash": {
         "label": "Подтверждать перемещение файлов в корзину",
         "description": "Запрашивать подтверждение перед перемещением удалённых файлов в корзину. Для безвозвратного удаления подтверждение всё равно потребуется."
+      },
+      "openEditorMaximized": {
+        "label": "Открывать редактор файлов в развёрнутом виде",
+        "description": "Открывать новые окна редактора файлов на весь экран."
       },
       "companionAutoOpen": {
         "label": "Открывать панель файлов вместе с новыми терминалами",
@@ -133,6 +138,8 @@
     "uploadFile": "Загрузить файл",
     "downloadFile": "Скачать",
     "downloadToLocalFolder": "Скачать в локальную папку",
+    "downloadFolderAsArchive": "Скачать как архив",
+    "folderDownloadNeedsArchiver": "Для скачивания папки на хосте должен быть установлен zip или tar. Установите один из них и повторите попытку.",
     "extractArchive": "Извлечь архив",
     "extractingArchive": "Извлечение {{name}}...",
     "archiveExtractedSuccessfully": "{{name}} успешно извлечён",
@@ -375,7 +382,7 @@
     "confirmDeleteMultipleItemsWithFolders_many": "Удалить {{count}} элементов? Это включает папки и их содержимое.",
     "confirmDeleteMultipleItemsWithFolders_other": "Удалить {{count}} элементов? Это включает папки и их содержимое.",
     "confirmDeleteFolder": "Удалить папку «{{name}}» и всё её содержимое?",
-    "moveToTrashWarning": "Файл попадет в корзину Termix и может быть восстановлен до окончания срока хранения.",
+    "moveToTrashWarning": "Файл попадёт в корзину Termix и будет восстановим до окончания срока хранения.",
     "itemsMovedToTrash_one": "{{count}} элемент перемещен в Корзину",
     "itemsMovedToTrash_few": "{{count}} элемента перемещены в Корзину",
     "itemsMovedToTrash_many": "{{count}} элементов перемещены в Корзину",

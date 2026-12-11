@@ -18,7 +18,8 @@
         "description": "Selaa ja muokkaa tiedostoja tässä isäntäpalvelimessa SFTP-yhteydellä."
       },
       "defaultPath": {
-        "label": "Oletuspolku"
+        "label": "Oletuspolku",
+        "description": "Kansio, jossa uusi tiedostovälilehti avautuu. Jätä se tyhjäksi tai aseta /, jotta kotikansio avautuu."
       },
       "scpLegacy": {
         "label": "SCP-perinteinen tila"
@@ -75,6 +76,10 @@
       "confirmBeforeTrash": {
         "label": "Vahvista ennen tiedostojen siirtämistä roskakoriin",
         "description": "Kysy vahvistus ennen etätiestojen siirtämistä roskakoriin. Pysyvä poisto vaatii edelleen vahvistuksen."
+      },
+      "openEditorMaximized": {
+        "label": "Avaa tiedostosuunnittelija täydessä kokoossa",
+        "description": "Avaa uudet tiedostosuunnittelija-ikkunat täydessä kokoossa."
       },
       "companionAutoOpen": {
         "label": "Avaa tiedostopaneeli uusien terminaaleiden kanssa",
@@ -133,6 +138,8 @@
     "uploadFile": "Lataa tiedosto",
     "downloadFile": "Lataa",
     "downloadToLocalFolder": "Lataa paikalliseen kansioon",
+    "downloadFolderAsArchive": "Lataa arkistona",
+    "folderDownloadNeedsArchiver": "Kansion lataaminen vaatii zip- tai tar-ohjelman palvelimella. Asenna toinen niistä ja yritä uudelleen.",
     "extractArchive": "Pura arkisto",
     "extractingArchive": "Puretaan {{name}}...",
     "archiveExtractedSuccessfully": "{{name}} purettu onnistuneesti",
@@ -319,13 +326,13 @@
     "serverError": "Palvelinvirhe",
     "fileSavedSuccessfully": "Tiedosto tallennettu onnistuneesti",
     "failedToSaveFile": "Tiedoston tallennus epäonnistui",
-    "confirmDeleteSingleItem": "Haluatko poistaa tiedoston \"{{name}}\"?",
+    "confirmDeleteSingleItem": "Haluatko poistaa \"{{name}}\"?",
     "confirmDeleteMultipleItems_one": "Haluatko poistaa {{count}} kohteen?",
     "confirmDeleteMultipleItems_other": "Haluatko poistaa {{count}} kohdetta?",
     "confirmDeleteMultipleItemsWithFolders_one": "Haluatko poistaa {{count}} kohteen? Tämä sisältää kansion ja sen sisällön.",
     "confirmDeleteMultipleItemsWithFolders_other": "Haluatko poistaa {{count}} kohdetta? Tämä sisältää kansiot ja niiden sisällön.",
-    "confirmDeleteFolder": "Haluatko poistaa kansion \"{{name}}\" ja kaikki sen sisällöt?",
-    "moveToTrashWarning": "Tiedosto siirtyy Termixin roskakoriin, ja se voidaan palauttaa, kunnes säilytysaika päättyy.",
+    "confirmDeleteFolder": "Haluatko poistaa kansion \"{{name}}\" ja kaikki sen sisällön?",
+    "moveToTrashWarning": "Se siirtyy Termixin roskakoriin, ja sitä voi palauttaa, kunnes säilytysaika päättyy.",
     "itemsMovedToTrash_one": "{{count}} kohde siirretty roskakoriin",
     "itemsMovedToTrash_other": "{{count}} kohdetta siirretty roskakoriin",
     "deletingItems": "Poistetaan: {{done}} / {{total}}. Odota, kunnes toimenpide on valmis, ennen kuin liität tai lataat tiedostoja.",

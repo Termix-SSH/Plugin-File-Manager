@@ -2,7 +2,13 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { SSHSession } from "../../src/backend/session.js";
 
 const s = vi.hoisted(() => ({ execBuffer: vi.fn(), execWithSudo: vi.fn() }));
-vi.mock("../../src/backend/session.js", () => s);
+vi.mock("../../src/backend/session.js", async (original) => ({
+  ...(await original<object>()),
+  ...s,
+  getSessionSftp: async () => {
+    throw new Error("Subsystem request failed");
+  },
+}));
 import {
   isRemovablePath,
   removePermanently,

@@ -18,7 +18,8 @@
         "description": "Przeglądaj i edytuj pliki na tym hoście przez SFTP."
       },
       "defaultPath": {
-        "label": "Domyślna ścieżka"
+        "label": "Domyślna ścieżka",
+        "description": "Katalog, w którym otwiera się nowa karta plików. Zostaw puste lub ustaw /, aby otworzyć katalog domowy."
       },
       "scpLegacy": {
         "label": "Tryb zgodności SCP"
@@ -75,6 +76,10 @@
       "confirmBeforeTrash": {
         "label": "Potwierdź przed przeniesieniem plików do kosza",
         "description": "Pytaj przed przeniesieniem zdalnych plików do kosza. Trwałe usunięcie nadal wymaga potwierdzenia."
+      },
+      "openEditorMaximized": {
+        "label": "Otwieraj edytor plików w trybie pełnoekranowym",
+        "description": "Otwieraj nowe okna edytora plików w pełnym rozmiarze."
       },
       "companionAutoOpen": {
         "label": "Otwieraj panel plików z nowymi terminalami",
@@ -133,6 +138,8 @@
     "uploadFile": "Prześlij plik",
     "downloadFile": "Pobierz",
     "downloadToLocalFolder": "Pobierz do lokalnego folderu",
+    "downloadFolderAsArchive": "Pobierz jako archiwum",
+    "folderDownloadNeedsArchiver": "Pobieranie folderu wymaga narzędzia zip lub tar na hoście. Zainstaluj jedno z nich i spróbuj ponownie.",
     "extractArchive": "Rozpakuj archiwum",
     "extractingArchive": "Rozpakowywanie {{name}}...",
     "archiveExtractedSuccessfully": "{{name}} zostało pomyślnie rozpakowane",

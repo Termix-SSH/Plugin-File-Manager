@@ -18,7 +18,8 @@
         "description": "Explorar y editar archivos en este host mediante SFTP."
       },
       "defaultPath": {
-        "label": "Ruta predeterminada"
+        "label": "Ruta predeterminada",
+        "description": "La carpeta en la que se abre una nueva pestaña de archivos. Déjalo vacío o establece / para abrir tu carpeta personal."
       },
       "scpLegacy": {
         "label": "Modo SCP Legacy"
@@ -75,6 +76,10 @@
       "confirmBeforeTrash": {
         "label": "Confirmar antes de mover archivos a la papelera",
         "description": "Preguntar antes de mover archivos remotos a la papelera. La eliminación permanente sigue requiriendo confirmación."
+      },
+      "openEditorMaximized": {
+        "label": "Abrir el editor de archivos en pantalla completa",
+        "description": "Iniciar nuevas ventanas del editor de archivos en tamaño completo."
       },
       "companionAutoOpen": {
         "label": "Abrir el panel de archivos con nuevas terminales",
@@ -133,6 +138,8 @@
     "uploadFile": "Subir archivo",
     "downloadFile": "Descargar",
     "downloadToLocalFolder": "Descargar en la carpeta local",
+    "downloadFolderAsArchive": "Descargar como archivo comprimido",
+    "folderDownloadNeedsArchiver": "Para descargar una carpeta se necesita zip o tar en el host. Instala uno de ellos e inténtalo de nuevo.",
     "extractArchive": "Extraer archivo comprimido",
     "extractingArchive": "Extrayendo {{name}}...",
     "archiveExtractedSuccessfully": "{{name}} extraído correctamente",
@@ -342,14 +349,14 @@
     "serverError": "Error del servidor",
     "fileSavedSuccessfully": "Archivo guardado correctamente",
     "failedToSaveFile": "Error al guardar el archivo",
-    "confirmDeleteSingleItem": "¿Eliminar «{{name}}»?",
+    "confirmDeleteSingleItem": "¿Eliminar \"{{name}}\"?",
     "confirmDeleteMultipleItems_one": "¿Eliminar {{count}} elemento?",
     "confirmDeleteMultipleItems_many": "¿Eliminar {{count}} elementos?",
     "confirmDeleteMultipleItems_other": "¿Eliminar {{count}} elementos?",
     "confirmDeleteMultipleItemsWithFolders_one": "¿Eliminar {{count}} elemento? Esto incluye una carpeta y su contenido.",
     "confirmDeleteMultipleItemsWithFolders_many": "¿Eliminar {{count}} elementos? Esto incluye carpetas y su contenido.",
     "confirmDeleteMultipleItemsWithFolders_other": "¿Eliminar {{count}} elementos? Esto incluye carpetas y su contenido.",
-    "confirmDeleteFolder": "¿Eliminar la carpeta «{{name}}» y todo su contenido?",
+    "confirmDeleteFolder": "¿Eliminar la carpeta \"{{name}}\" y todo su contenido?",
     "moveToTrashWarning": "Se moverá a la Papelera de Termix y se podrá restaurar hasta que finalice el período de retención.",
     "itemsMovedToTrash_one": "{{count}} elemento movido a la Papelera",
     "itemsMovedToTrash_many": "{{count}} elementos movidos a la Papelera",

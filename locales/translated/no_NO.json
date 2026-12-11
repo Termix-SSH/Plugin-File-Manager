@@ -18,7 +18,8 @@
         "description": "Bla gjennom og rediger filer på denne verten via SFTP."
       },
       "defaultPath": {
-        "label": "Standardsti"
+        "label": "Standardsti",
+        "description": "Mappen en ny filfane åpnes i. La den være tom, eller sett til /, for å åpne hjemmemappen din."
       },
       "scpLegacy": {
         "label": "SCP-tilbakekompatibilitet"
@@ -75,6 +76,10 @@
       "confirmBeforeTrash": {
         "label": "Bekreft før filer flyttes til papirkurven",
         "description": "Spør før fjernfiler flyttes til papirkurven. Permanent sletting krever fortsatt bekreftelse."
+      },
+      "openEditorMaximized": {
+        "label": "Åpne filredigeren maksimert",
+        "description": "Start nye filredigeringsvinduer i full størrelse."
       },
       "companionAutoOpen": {
         "label": "Åpne filpanelet med nye terminaler",
@@ -133,6 +138,8 @@
     "uploadFile": "Last opp fil",
     "downloadFile": "Last ned",
     "downloadToLocalFolder": "Last ned til lokal mappe",
+    "downloadFolderAsArchive": "Last ned som arkiv",
+    "folderDownloadNeedsArchiver": "Nedlasting av en mappe krever zip eller tar på verten. Installer en av dem, og prøv igjen.",
     "extractArchive": "Pakk ut arkiv",
     "extractingArchive": "Pakker ut {{name}}...",
     "archiveExtractedSuccessfully": "{{name}} ble pakket ut",

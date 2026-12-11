@@ -38,6 +38,8 @@ import { registerFileListingRoutes } from "./list-routes.js";
 import { registerFileContentRoutes } from "./content-routes.js";
 import { registerFileOperationRoutes } from "./operation-routes.js";
 import { registerFileDownloadRoutes } from "./download-routes.js";
+import { registerFolderDownloadRoutes } from "./folder-download.js";
+import { bindDetached, runDetached } from "./detached.js";
 import { registerFileActionRoutes } from "./action-routes.js";
 import { registerPropertiesRoutes } from "./properties-routes.js";
 import {
@@ -133,6 +135,7 @@ function assertResolvedHost(
 }
 
 export async function activate(ctx: PluginContext) {
+  bindDetached();
   fileLogger = createFileLogger(ctx.log);
   setPluginSsh(ctx.ssh);
   setPluginCtx(ctx);
@@ -331,14 +334,14 @@ export async function activate(ctx: PluginContext) {
       username: host.username,
     });
 
-    const connection = await ctx.ssh.connect<SSHClient>(
-      host as unknown as PluginSshHost,
-      {
+    // A copy runs detached from its request, so it acts as its user here.
+    const connection = await ctx.asUser(userId, () =>
+      ctx.ssh.connect<SSHClient>(host as unknown as PluginSshHost, {
         purpose: "file-transfer",
         profile: "stream",
         timeoutMs: 60000,
         overrides: { tcpKeepAliveInitialDelay: 5000 },
-      },
+      }),
     );
     const client = connection.client;
 
@@ -1311,16 +1314,18 @@ export async function activate(ctx: PluginContext) {
     port: number,
   ): Promise<void> {
     try {
-      // Runs after the connection is set up, outside the request, so every
-      // ctx.hosts call needs the user made explicit.
-      await ctx.asUser(userId, async () => {
-        const host = await ctx.hosts.get(hostId);
-        await ctx.hosts.recordActivity(
-          hostId,
-          "file_manager",
-          host?.name || `${username}@${ip}:${port}`,
-        );
-      });
+      // Runs after the connection is set up, maybe after the request's token
+      // is gone, so it runs detached and names the user itself.
+      await runDetached(() =>
+        ctx.asUser(userId, async () => {
+          const host = await ctx.hosts.get(hostId);
+          await ctx.hosts.recordActivity(
+            hostId,
+            "file_manager",
+            host?.name || `${username}@${ip}:${port}`,
+          );
+        }),
+      );
     } catch (error) {
       fileLogger.warn("Failed to log file manager activity", {
         operation: "activity_log_error",
@@ -1754,6 +1759,11 @@ export async function activate(ctx: PluginContext) {
     ctx,
     sshSessions,
     scheduleSessionCleanup,
+    verifySessionOwnership,
+  });
+  registerFolderDownloadRoutes(app, {
+    ctx,
+    sshSessions,
     verifySessionOwnership,
   });
   registerPropertiesRoutes(app, { ctx, sshSessions, verifySessionOwnership });

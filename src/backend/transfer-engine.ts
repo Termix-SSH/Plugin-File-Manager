@@ -3,6 +3,7 @@ import { randomUUID } from "crypto";
 import { performance } from "node:perf_hooks";
 import type { ClientChannel } from "ssh2";
 import { pluginCtx } from "./plugin-ctx.js";
+import { runDetached } from "./detached.js";
 import {
   basename,
   dirname,
@@ -3104,7 +3105,7 @@ export function retryHostTransfer(
     return false;
   }
 
-  void (async () => {
+  void runDetached(async () => {
     if (
       progress.method === "stream" &&
       progress.destPath &&
@@ -3160,7 +3161,7 @@ export function retryHostTransfer(
       userId,
       parallelSegmentCount: latest.requestSnapshot.parallelSegmentCount,
     });
-  })();
+  });
 
   return true;
 }
@@ -3291,7 +3292,7 @@ export function startHostTransfer(
   if (isSingleSmallFile) {
     const sourceSession = deps.sshSessions[request.sourceSessionId];
     if (sourceSession?.sftp || sourceSession?.isConnected) {
-      void (async () => {
+      void runDetached(async () => {
         try {
           const sftp = await deps.getSessionSftp(sourceSession);
           const stats = await promisifySftpStat(sftp, request.sourcePaths[0]);
@@ -3303,12 +3304,12 @@ export function startHostTransfer(
           /* fall through to async */
         }
         void runTransfer(deps, transferId, request);
-      })();
+      });
       return { transferId };
     }
   }
 
-  void runTransfer(deps, transferId, request);
+  void runDetached(() => runTransfer(deps, transferId, request));
   return { transferId };
 }
 

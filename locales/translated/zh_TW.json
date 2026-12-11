@@ -18,7 +18,8 @@
         "description": "透過 SFTP 在此主機上瀏覽和編輯檔案。"
       },
       "defaultPath": {
-        "label": "預設路徑"
+        "label": "預設路徑",
+        "description": "新檔案分頁開啟時所在的資料夾。留空或設為 /，即可開啟您的主資料夾。"
       },
       "scpLegacy": {
         "label": "SCP 傳統模式"
@@ -75,6 +76,10 @@
       "confirmBeforeTrash": {
         "label": "將檔案移至垃圾桶前確認",
         "description": "在將遠端檔案移至垃圾桶前詢問。永久刪除仍需確認。"
+      },
+      "openEditorMaximized": {
+        "label": "以最大化方式開啟檔案編輯器",
+        "description": "以全螢幕大小開啟新的檔案編輯器視窗。"
       },
       "companionAutoOpen": {
         "label": "開啟新終端機時顯示檔案面板",
@@ -133,6 +138,8 @@
     "uploadFile": "上傳檔案",
     "downloadFile": "下載",
     "downloadToLocalFolder": "下載至本機資料夾",
+    "downloadFolderAsArchive": "下載為壓縮檔",
+    "folderDownloadNeedsArchiver": "下載資料夾需要主機上安裝 zip 或 tar。請安裝其中一個，然後再試一次。",
     "extractArchive": "解壓縮封存檔",
     "extractingArchive": "正在解壓縮 {{name}}...",
     "archiveExtractedSuccessfully": "{{name}} 已成功解壓縮",
@@ -296,11 +303,11 @@
     "serverError": "伺服器錯誤",
     "fileSavedSuccessfully": "檔案儲存成功",
     "failedToSaveFile": "無法儲存檔案",
-    "confirmDeleteSingleItem": "刪除「{{name}}」？",
-    "confirmDeleteMultipleItems_other": "刪除 {{count}} 個項目？",
-    "confirmDeleteMultipleItemsWithFolders_other": "刪除 {{count}} 個項目？這包含資料夾及其內容。",
-    "confirmDeleteFolder": "刪除資料夾「{{name}}」及其所有內容？",
-    "moveToTrashWarning": "項目將移至 Termix 垃圾桶，在保留期限結束前可還原。",
+    "confirmDeleteSingleItem": "要刪除「{{name}}」嗎？",
+    "confirmDeleteMultipleItems_other": "要刪除 {{count}} 個項目嗎？",
+    "confirmDeleteMultipleItemsWithFolders_other": "要刪除 {{count}} 個項目嗎？這包含資料夾及其內容。",
+    "confirmDeleteFolder": "要刪除資料夾「{{name}}」及其所有內容嗎？",
+    "moveToTrashWarning": "它將移至 Termix 垃圾桶，並可在保留期限結束前還原。",
     "itemsMovedToTrash_other": "已將 {{count}} 個項目移至垃圾桶",
     "deletingItems": "正在刪除：{{done}} / {{total}}。請等待完成後再貼上或上傳檔案。",
     "movingToTrash": "正在移至垃圾桶：{{done}} / {{total}}。請等待完成後再貼上或上傳檔案。",

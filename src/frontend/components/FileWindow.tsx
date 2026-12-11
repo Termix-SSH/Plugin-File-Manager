@@ -18,6 +18,10 @@ import type { SSHHost } from "../host-types";
 import { useTranslation } from "@termix-ssh/plugin-sdk/frontend";
 import { fileManagerApi } from "../api/client";
 import { subscribeLocalEvents } from "../lib/local-events";
+import {
+  canChooseExternalEditor,
+  canOpenInExternalEditor,
+} from "../lib/local-files";
 import { isEditLocked, useEditLocked } from "../lib/edit-lock";
 
 interface FileItem {
@@ -106,10 +110,10 @@ export function FileWindow({
   const currentWindow = windows.find((w) => w.id === windowId);
 
   useEffect(() => {
-    if (!window.electronAPI?.isElectron) return;
+    if (!window.electronAPI?.getSetting) return;
 
     window.electronAPI
-      .getSetting?.("fileManager.externalEditorPath")
+      .getSetting("fileManager.externalEditorPath")
       .then((value) => {
         if (typeof value === "string") setExternalEditorPath(value);
       })
@@ -397,7 +401,7 @@ export function FileWindow({
   };
 
   const handleOpenExternalEditor = async () => {
-    if (!window.electronAPI?.isElectron) {
+    if (!canOpenInExternalEditor()) {
       toast.error(t("fileManager.externalEditorDesktopOnly"));
       return;
     }
@@ -441,7 +445,7 @@ export function FileWindow({
   };
 
   const handleChooseExternalEditor = async () => {
-    if (!window.electronAPI?.isElectron) {
+    if (!window.electronAPI || !canChooseExternalEditor()) {
       toast.error(t("fileManager.externalEditorDesktopOnly"));
       return;
     }
@@ -621,12 +625,12 @@ export function FileWindow({
         onSave={(newContent) => handleSave(newContent)}
         onDownload={handleDownload}
         onOpenExternal={
-          window.electronAPI?.isElectron && isEditable
+          canOpenInExternalEditor() && isEditable
             ? handleOpenExternalEditor
             : undefined
         }
         onChooseExternalEditor={
-          window.electronAPI?.isElectron && isEditable
+          canChooseExternalEditor() && isEditable
             ? handleChooseExternalEditor
             : undefined
         }

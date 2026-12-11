@@ -18,7 +18,8 @@
         "description": "Blader en bewerk bestanden op deze host via SFTP."
       },
       "defaultPath": {
-        "label": "Standaardpad"
+        "label": "Standaardpad",
+        "description": "De map waarin een nieuw bestanden-tabblad wordt geopend. Laat dit leeg of stel / in om je thuismap te openen."
       },
       "scpLegacy": {
         "label": "SCP Legacy-modus"
@@ -75,6 +76,10 @@
       "confirmBeforeTrash": {
         "label": "Bevestigen voordat bestanden naar prullenbak worden verplaatst",
         "description": "Vragen voordat externe bestanden naar de prullenbak worden verplaatst. Permanente verwijdering vereist nog steeds bevestiging."
+      },
+      "openEditorMaximized": {
+        "label": "Bestandbewerker gemaximaliseerd openen",
+        "description": "Nieuwe vensters van de bestandbewerker op volledige grootte openen."
       },
       "companionAutoOpen": {
         "label": "Bestandenpaneel openen bij nieuwe terminals",
@@ -133,6 +138,8 @@
     "uploadFile": "Bestand uploaden",
     "downloadFile": "Downloaden",
     "downloadToLocalFolder": "Downloaden naar lokale map",
+    "downloadFolderAsArchive": "Downloaden als archief",
+    "folderDownloadNeedsArchiver": "Het downloaden van een map vereist zip of tar op de host. Installeer een van beide en probeer het opnieuw.",
     "extractArchive": "Archief uitpakken",
     "extractingArchive": "{{name}} uitpakken...",
     "archiveExtractedSuccessfully": "{{name}} succesvol uitgepakt",
@@ -319,13 +326,13 @@
     "serverError": "Serverfout",
     "fileSavedSuccessfully": "Bestand succesvol opgeslagen",
     "failedToSaveFile": "Bestand opslaan mislukt",
-    "confirmDeleteSingleItem": "\"{{name}}\" verwijderen?",
+    "confirmDeleteSingleItem": "„{{name}}” verwijderen?",
     "confirmDeleteMultipleItems_one": "{{count}} item verwijderen?",
     "confirmDeleteMultipleItems_other": "{{count}} items verwijderen?",
-    "confirmDeleteMultipleItemsWithFolders_one": "{{count}} item verwijderen? Dit omvat een map en de inhoud ervan.",
+    "confirmDeleteMultipleItemsWithFolders_one": "{{count}} item verwijderen? Dit omvat een map en de inhoud daarvan.",
     "confirmDeleteMultipleItemsWithFolders_other": "{{count}} items verwijderen? Dit omvat mappen en hun inhoud.",
-    "confirmDeleteFolder": "De map \"{{name}}\" en al haar inhoud verwijderen?",
-    "moveToTrashWarning": "Het wordt verplaatst naar de Termix-prullenbak en kan worden hersteld tot de bewaarperiode is verstreken.",
+    "confirmDeleteFolder": "De map „{{name}}” en al haar inhoud verwijderen?",
+    "moveToTrashWarning": "Het item gaat naar de Termix-prullenbak en kan worden hersteld totdat de bewaarperiode is verstreken.",
     "itemsMovedToTrash_one": "{{count}} item naar Prullenbak verplaatst",
     "itemsMovedToTrash_other": "{{count}} items naar Prullenbak verplaatst",
     "deletingItems": "Verwijderen: {{done}} / {{total}}. Wacht tot het klaar is voordat je plakt of uploadt.",

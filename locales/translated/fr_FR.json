@@ -18,7 +18,8 @@
         "description": "Parcourir et modifier les fichiers sur cet hôte via SFTP."
       },
       "defaultPath": {
-        "label": "Chemin par défaut"
+        "label": "Chemin par défaut",
+        "description": "Le dossier dans lequel s'ouvre un nouvel onglet de fichiers. Laissez-le vide ou définissez / pour ouvrir votre dossier personnel."
       },
       "scpLegacy": {
         "label": "Mode SCP Legacy"
@@ -75,6 +76,10 @@
       "confirmBeforeTrash": {
         "label": "Confirmer avant de déplacer les fichiers vers la corbeille",
         "description": "Demander confirmation avant de déplacer les fichiers distants vers la corbeille. La suppression définitive nécessite toujours une confirmation."
+      },
+      "openEditorMaximized": {
+        "label": "Ouvrir l'éditeur de fichiers en plein écran",
+        "description": "Ouvrir les nouvelles fenêtres de l'éditeur de fichiers en taille maximale."
       },
       "companionAutoOpen": {
         "label": "Ouvrir le panneau de fichiers avec les nouveaux terminaux",
@@ -133,6 +138,8 @@
     "uploadFile": "Téléverser un fichier",
     "downloadFile": "Télécharger",
     "downloadToLocalFolder": "Télécharger dans le dossier local",
+    "downloadFolderAsArchive": "Télécharger sous forme d'archive",
+    "folderDownloadNeedsArchiver": "Le téléchargement d'un dossier nécessite zip ou tar sur l'hôte. Installez l'un d'eux, puis réessayez.",
     "extractArchive": "Extraire l'archive",
     "extractingArchive": "Extraction de {{name}}...",
     "archiveExtractedSuccessfully": "{{name}} extrait avec succès",
@@ -350,7 +357,7 @@
     "confirmDeleteMultipleItemsWithFolders_many": "Supprimer {{count}} éléments ? Cela inclut des dossiers et leur contenu.",
     "confirmDeleteMultipleItemsWithFolders_other": "Supprimer {{count}} éléments ? Cela inclut des dossiers et leur contenu.",
     "confirmDeleteFolder": "Supprimer le dossier « {{name}} » et tout son contenu ?",
-    "moveToTrashWarning": "Il est déplacé vers la corbeille de Termix et peut être restauré jusqu'à la fin de la période de rétention.",
+    "moveToTrashWarning": "Il sera déplacé vers la corbeille de Termix et pourra être restauré jusqu'à la fin de la période de rétention.",
     "itemsMovedToTrash_one": "{{count}} élément déplacé vers la Corbeille",
     "itemsMovedToTrash_many": "{{count}} éléments déplacés vers la Corbeille",
     "itemsMovedToTrash_other": "{{count}} éléments déplacés vers la Corbeille",

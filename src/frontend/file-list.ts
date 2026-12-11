@@ -2,6 +2,17 @@ import type { FileItem } from "./host-types";
 
 export type SortBy = "name" | "modified" | "size";
 
+/** A folder, or a link that points at one. */
+export function isFolderLike(file: {
+  type: string;
+  linkTargetType?: string;
+}): boolean {
+  return (
+    file.type === "directory" ||
+    (file.type === "link" && file.linkTargetType === "directory")
+  );
+}
+
 /** Filters by name substring, directories first, then sorts. Returns a new array. */
 export function filterAndSortFiles(
   files: FileItem[],
@@ -24,8 +35,8 @@ export function filterAndSortFiles(
   return files
     .filter((file) => !q || file.name.toLowerCase().includes(q))
     .sort((a, b) => {
-      if (a.type === "directory" && b.type !== "directory") return -1;
-      if (a.type !== "directory" && b.type === "directory") return 1;
+      if (isFolderLike(a) && !isFolderLike(b)) return -1;
+      if (!isFolderLike(a) && isFolderLike(b)) return 1;
       let result = 0;
       switch (sortBy) {
         case "name":

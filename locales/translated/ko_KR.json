@@ -18,7 +18,8 @@
         "description": "SFTP를 통해 이 호스트의 파일을 탐색하고 편집합니다."
       },
       "defaultPath": {
-        "label": "기본 경로"
+        "label": "기본 경로",
+        "description": "새 파일 탭이 열리는 폴더입니다. 홈 폴더를 열려면 비워 두거나 /로 설정하세요."
       },
       "scpLegacy": {
         "label": "SCP 레거시 모드"
@@ -75,6 +76,10 @@
       "confirmBeforeTrash": {
         "label": "파일을 휴지통으로 이동하기 전 확인",
         "description": "원격 파일을 휴지통으로 이동하기 전에 확인합니다. 영구 삭제는 여전히 확인이 필요합니다."
+      },
+      "openEditorMaximized": {
+        "label": "파일 편집기를 최대화하여 열기",
+        "description": "새 파일 편집기 창을 전체 화면으로 시작합니다."
       },
       "companionAutoOpen": {
         "label": "새 터미널과 함께 파일 패널 열기",
@@ -133,6 +138,8 @@
     "uploadFile": "파일 업로드",
     "downloadFile": "다운로드",
     "downloadToLocalFolder": "로컬 폴더로 다운로드",
+    "downloadFolderAsArchive": "압축 파일로 다운로드",
+    "folderDownloadNeedsArchiver": "폴더를 다운로드하려면 호스트에 zip 또는 tar가 필요합니다. 하나를 설치한 후 다시 시도하세요.",
     "extractArchive": "압축 파일 추출",
     "extractingArchive": "{{name}} 추출 중...",
     "archiveExtractedSuccessfully": "{{name}}이(가) 성공적으로 추출되었습니다",

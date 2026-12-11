@@ -18,7 +18,8 @@
         "description": "Blai en redigeer lêers op hierdie gasheer oor SFTP."
       },
       "defaultPath": {
-        "label": "Verstekpad"
+        "label": "Verstekpad",
+        "description": "Die vouer waarin 'n nuwe lêer-oopmaak. Laat dit leeg, of stel dit op / om jou tuisvouer oop te maak."
       },
       "scpLegacy": {
         "label": "SCP Ouerweergawe-modus"
@@ -75,6 +76,10 @@
       "confirmBeforeTrash": {
         "label": "Bevestig voor lêers na die prulblik geskuif word",
         "description": "Vra voor afgeleë lêers na die prulblik geskuif word. Permanente verwydering vereis steeds bevestiging."
+      },
+      "openEditorMaximized": {
+        "label": "Maak die lêerediteur gemaksimeer oop",
+        "description": "Begin nuwe lêerediteur-vensters op volle grootte."
       },
       "companionAutoOpen": {
         "label": "Maak die lêe-paneel oop met nuwe terminale",
@@ -133,6 +138,8 @@
     "uploadFile": "Laai Lêer Op",
     "downloadFile": "Laai Af",
     "downloadToLocalFolder": "Laai af na plaaslike gids",
+    "downloadFolderAsArchive": "Laai af as argief",
+    "folderDownloadNeedsArchiver": "Om 'n vouer af te laai, word zip of tar op die gasheer benodig. Installeer een van hulle en probeer weer.",
     "extractArchive": "Pak Argief Uit",
     "extractingArchive": "Pak {{name}} uit...",
     "archiveExtractedSuccessfully": "{{name}} suksesvol uitgepak",
@@ -322,10 +329,10 @@
     "confirmDeleteSingleItem": "Verwyder \"{{name}}\"?",
     "confirmDeleteMultipleItems_one": "Verwyder {{count}} item?",
     "confirmDeleteMultipleItems_other": "Verwyder {{count}} items?",
-    "confirmDeleteMultipleItemsWithFolders_one": "Verwyder {{count}} item? Dit sluit 'n gids en sy inhoud in.",
-    "confirmDeleteMultipleItemsWithFolders_other": "Verwyder {{count}} items? Dit sluit gidse en hul inhoud in.",
-    "confirmDeleteFolder": "Verwyder die gids \"{{name}}\" en al sy inhoud?",
-    "moveToTrashWarning": "Dit gaan na die Termix-pruim en kan herstel word totdat die behoudstermyn verstryk.",
+    "confirmDeleteMultipleItemsWithFolders_one": "Verwyder {{count}} item? Dit sluit 'n vouer en sy inhoud in.",
+    "confirmDeleteMultipleItemsWithFolders_other": "Verwyder {{count}} items? Dit sluit vouers en hul inhoud in.",
+    "confirmDeleteFolder": "Verwyder die vouer \"{{name}}\" en al sy inhoud?",
+    "moveToTrashWarning": "Dit gaan na die Termix-pruim en kan herstel word totdat die behoudstydperk verstryk.",
     "itemsMovedToTrash_one": "{{count}} item na Prulblik geskuif",
     "itemsMovedToTrash_other": "{{count}} items na Prulblik geskuif",
     "deletingItems": "Verwyder: {{done}} / {{total}}. Wag tot dit klaar is voordat jy plak of oplaai.",

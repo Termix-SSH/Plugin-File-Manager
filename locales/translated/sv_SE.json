@@ -18,7 +18,8 @@
         "description": "Bläddra och redigera filer på denna värd via SFTP."
       },
       "defaultPath": {
-        "label": "Standard sökväg"
+        "label": "Standard sökväg",
+        "description": "Mappen som en ny filflik öppnas i. Lämna den tom, eller ange /, för att öppna hemmappen."
       },
       "scpLegacy": {
         "label": "SCP Legacy-läge"
@@ -75,6 +76,10 @@
       "confirmBeforeTrash": {
         "label": "Bekräfta innan filer flyttas till papperskorgen",
         "description": "Fråga innan fjärrfiler flyttas till papperskorgen. Permanent radering kräver fortfarande bekräftelse."
+      },
+      "openEditorMaximized": {
+        "label": "Öppna filredigeraren i fullskärm",
+        "description": "Starta nya filredigerarfönster i full storlek."
       },
       "companionAutoOpen": {
         "label": "Öppna filsfältet med nya terminaler",
@@ -133,6 +138,8 @@
     "uploadFile": "Ladda upp fil",
     "downloadFile": "Ladda ner",
     "downloadToLocalFolder": "Ladda ner till lokal mapp",
+    "downloadFolderAsArchive": "Ladda ner som arkiv",
+    "folderDownloadNeedsArchiver": "Nedladdning av en mapp kräver zip eller tar på värdservern. Installera ett av dem och försök igen.",
     "extractArchive": "Paketa ut arkiv",
     "extractingArchive": "Paketer ut {{name}}...",
     "archiveExtractedSuccessfully": "{{name}} har packats ut",

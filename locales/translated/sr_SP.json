@@ -18,7 +18,8 @@
         "description": "Прегледај и уређуј датотеке на овом хосту преко SFTP-а."
       },
       "defaultPath": {
-        "label": "Подразумевана путања"
+        "label": "Подразумевана путања",
+        "description": "Фасцикла у којој се отвара нова картица фајлова. Оставите празно или поставите / да бисте отворили своју домаћу фасциклу."
       },
       "scpLegacy": {
         "label": "SCP Legacy режим"
@@ -75,6 +76,10 @@
       "confirmBeforeTrash": {
         "label": "Потврди пре померања датотека у смеће",
         "description": "Питај пре померања удаљених датотека у смеће. Трајно брисање и даље захтева потврду."
+      },
+      "openEditorMaximized": {
+        "label": "Отвори уређивач фајлова у максимизованом режиму",
+        "description": "Отвори нове прозоре уређивача фајлова у пуном величини."
       },
       "companionAutoOpen": {
         "label": "Отвори панел датотека са новим терминалима",
@@ -133,6 +138,8 @@
     "uploadFile": "Пошаљи датотеку",
     "downloadFile": "Преузми",
     "downloadToLocalFolder": "Преузми у локални фолдер",
+    "downloadFolderAsArchive": "Преузми као архиву",
+    "folderDownloadNeedsArchiver": "За преузимање фасцикле потребан је zip или tar на хосту. Инсталирајте један од њих, па покушајте поново.",
     "extractArchive": "Извучи архиву",
     "extractingArchive": "Извлачење {{name}}...",
     "archiveExtractedSuccessfully": "{{name}} је успешно извучен",
@@ -346,10 +353,10 @@
     "confirmDeleteMultipleItems_one": "Обриши {{count}} ставку?",
     "confirmDeleteMultipleItems_few": "Обриши {{count}} ставке?",
     "confirmDeleteMultipleItems_other": "Обриши {{count}} ставки?",
-    "confirmDeleteMultipleItemsWithFolders_one": "Обриши {{count}} ставку? Ово укључује фолдер и његов садржај.",
-    "confirmDeleteMultipleItemsWithFolders_few": "Обриши {{count}} ставке? Ово укључује фолдере и њихов садржај.",
-    "confirmDeleteMultipleItemsWithFolders_other": "Обриши {{count}} ставки? Ово укључује фолдере и њихов садржај.",
-    "confirmDeleteFolder": "Обриши фолдер „{{name}}“ и цео његов садржај?",
+    "confirmDeleteMultipleItemsWithFolders_one": "Обриши {{count}} ставку? Ово укључује фасциклу и њен садржај.",
+    "confirmDeleteMultipleItemsWithFolders_few": "Обриши {{count}} ставке? Ово укључује фасцикле и њихов садржај.",
+    "confirmDeleteMultipleItemsWithFolders_other": "Обриши {{count}} ставки? Ово укључује фасцикле и њихов садржај.",
+    "confirmDeleteFolder": "Обриши фасциклу „{{name}}“ и св њен садржај?",
     "moveToTrashWarning": "Иде у Termix Канти и може се вратити док не истекне период задржавања.",
     "itemsMovedToTrash_one": "{{count}} ставка је премештена у Кору",
     "itemsMovedToTrash_few": "{{count}} ставке су премештене у Кору",

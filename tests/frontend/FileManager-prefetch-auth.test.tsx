@@ -5,8 +5,11 @@ import { toast } from "sonner";
 import type { FileItem, SSHHost } from "../../src/frontend/host-types";
 
 const mocks = vi.hoisted(() => ({
-  t: (key: string) => key,
+  t: (key: string, options?: { type?: string }) =>
+    options?.type ? `${key}:${options.type}` : key,
   get: vi.fn(),
+  openWindow: vi.fn(),
+  settings: { confirmBeforeTrash: false, openEditorMaximized: false },
   connect: vi.fn(),
   status: vi.fn(),
   trash: vi.fn(),
@@ -22,6 +25,7 @@ const mocks = vi.hoisted(() => ({
   uploadFile: vi.fn<
     typeof import("../../src/frontend/api/ssh-file-operations-api").uploadSSHFile
   >(async () => ({})),
+  renameItem: vi.fn(async () => ({})),
   createFolder: vi.fn<
     typeof import("../../src/frontend/api/ssh-file-operations-api").createSSHFolder
   >(async () => ({})),
@@ -71,6 +75,7 @@ vi.mock(
     moveSSHItem: mocks.moveItem,
     uploadSSHFile: mocks.uploadFile,
     createSSHFolder: mocks.createFolder,
+    renameSSHItem: mocks.renameItem,
   }),
 );
 vi.mock("../../src/frontend/api/file-manager-data-api", () => ({
@@ -79,7 +84,7 @@ vi.mock("../../src/frontend/api/file-manager-data-api", () => ({
 vi.mock("@termix-ssh/plugin-sdk/frontend", async (importOriginal) => ({
   ...(await importOriginal<object>()),
   useTranslation: () => ({ t: mocks.t }),
-  useSettings: () => ({ values: { confirmBeforeTrash: false } }),
+  useSettings: () => ({ values: mocks.settings }),
   usePluginUiPreferences: () => ({ values: {}, set: vi.fn() }),
   useConnectionRetry: ({ connect }: { connect: () => void }) => ({
     retryNow: connect,
@@ -111,7 +116,7 @@ vi.mock("@termix-ssh/plugin-sdk/ui", async (importOriginal) => ({
 }));
 vi.mock("../../src/frontend/components/WindowManager", () => ({
   WindowManager: ({ children }: React.PropsWithChildren) => children,
-  useWindowManager: () => ({ openWindow: vi.fn() }),
+  useWindowManager: () => ({ openWindow: mocks.openWindow }),
 }));
 vi.mock("../../src/frontend/FileManagerGrid", () => ({
   FileManagerGrid: mocks.grid,
@@ -187,6 +192,7 @@ const tick = (ms = 0) =>
   });
 
 beforeEach(() => {
+  mocks.settings.openEditorMaximized = false;
   vi.useFakeTimers();
   vi.clearAllMocks();
   localStorage.clear();
@@ -208,6 +214,39 @@ afterEach(() => {
   vi.useRealTimers();
   vi.unstubAllGlobals();
 });
+
+it.each([
+  ["file", "fileManager.type_file"],
+  ["directory", "fileManager.type_directory"],
+  ["link", "fileManager.type_link"],
+] as const)("names the item type when renaming a %s", async (type, label) => {
+  render(<FileManager initialHost={host} compact />);
+  await tick();
+  await act(async () => {
+    grid().onRename?.({ ...child, type }, "renamed");
+  });
+
+  expect(mocks.renameItem).toHaveBeenCalled();
+  expect(toast.success).toHaveBeenCalledWith(
+    `fileManager.itemRenamedSuccessfully:${label}`,
+  );
+});
+
+it.each([true, false])(
+  "uses the editor maximize setting (%s) when opening a file",
+  async (maximized) => {
+    mocks.settings.openEditorMaximized = maximized;
+    render(<FileManager initialHost={host} />);
+    await tick();
+    await act(async () => {
+      await grid().onFileOpen({ ...child, type: "file" });
+    });
+
+    expect(mocks.openWindow).toHaveBeenCalledWith(
+      expect.objectContaining({ isMaximized: maximized }),
+    );
+  },
+);
 
 describe("FileManager post-auth directory prefetch", () => {
   it.each(["initial", "totp", "browser", "password", "key", "passphrase"])(
@@ -868,4 +907,50 @@ describe("FileManager folder upload conflicts", () => {
       }
     },
   );
+});
+
+describe("FileManager list errors (#57)", () => {
+  it("shows why the first folder could not be listed instead of empty", async () => {
+    mocks.get.mockImplementation(async () => {
+      throw {
+        response: {
+          status: 422,
+          data: {
+            error: "Could not read this folder: Welcome",
+            listFailed: true,
+          },
+        },
+      };
+    });
+    render(<FileManager initialHost={host} initialPath="/srv" compact />);
+    await tick();
+    await tick();
+    expect(grid().files).toEqual([]);
+    expect(grid().listError).toBe("Could not read this folder: Welcome");
+    // A folder error is not a dropped connection: no reconnect loop.
+    await tick(3000);
+    expect(mocks.connect).toHaveBeenCalledTimes(1);
+    expect(grid().listError).toBe("Could not read this folder: Welcome");
+  });
+});
+
+describe("FileManager start folder (#33)", () => {
+  it("opens the home folder for a host saved with / by older versions", async () => {
+    render(
+      <FileManager
+        initialHost={
+          {
+            ...host,
+            pluginSettings: { "file-manager": { defaultPath: "/" } },
+          } as SSHHost
+        }
+        compact
+      />,
+    );
+    await tick();
+    await tick();
+    expect(listCalls(".")).toHaveLength(1);
+    expect(listCalls("/")).toHaveLength(0);
+    expect(toolbar().currentPath).toBe("/home/alice");
+  });
 });

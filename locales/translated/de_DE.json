@@ -18,7 +18,8 @@
         "description": "Durchsuchen und Bearbeiten von Dateien auf diesem Host über SFTP."
       },
       "defaultPath": {
-        "label": "Standardpfad"
+        "label": "Standardpfad",
+        "description": "Der Ordner, in dem ein neuer Datei-Tab geöffnet wird. Lassen Sie das Feld leer oder setzen Sie /, um Ihr Home-Verzeichnis zu öffnen."
       },
       "scpLegacy": {
         "label": "SCP-Legacy-Modus"
@@ -75,6 +76,10 @@
       "confirmBeforeTrash": {
         "label": "Bestätigung vor dem Verschieben in den Papierkorb",
         "description": "Vor dem Verschieben von Remote-Dateien in den Papierkorb nachfragen. Eine endgültige Löschung erfordert weiterhin eine Bestätigung."
+      },
+      "openEditorMaximized": {
+        "label": "Dateieditor maximiert öffnen",
+        "description": "Neue Dateieditor-Fenster in voller Größe öffnen."
       },
       "companionAutoOpen": {
         "label": "Dateipanel mit neuen Terminals öffnen",
@@ -133,6 +138,8 @@
     "uploadFile": "Datei hochladen",
     "downloadFile": "Herunterladen",
     "downloadToLocalFolder": "In lokalen Ordner herunterladen",
+    "downloadFolderAsArchive": "Als Archiv herunterladen",
+    "folderDownloadNeedsArchiver": "Zum Herunterladen eines Ordners wird zip oder tar auf dem Host benötigt. Installieren Sie eines davon und versuchen Sie es erneut.",
     "extractArchive": "Archiv extrahieren",
     "extractingArchive": "{{name}} wird extrahiert...",
     "archiveExtractedSuccessfully": "{{name}} wurde erfolgreich extrahiert",
@@ -322,7 +329,7 @@
     "confirmDeleteSingleItem": "„{{name}}“ löschen?",
     "confirmDeleteMultipleItems_one": "{{count}} Element löschen?",
     "confirmDeleteMultipleItems_other": "{{count}} Elemente löschen?",
-    "confirmDeleteMultipleItemsWithFolders_one": "{{count}} Element löschen? Dies umfasst einen Ordner und seinen Inhalt.",
+    "confirmDeleteMultipleItemsWithFolders_one": "{{count}} Element löschen? Dies umfasst einen Ordner und dessen Inhalt.",
     "confirmDeleteMultipleItemsWithFolders_other": "{{count}} Elemente löschen? Dies umfasst Ordner und deren Inhalt.",
     "confirmDeleteFolder": "Den Ordner „{{name}}“ und all seinen Inhalt löschen?",
     "moveToTrashWarning": "Es wird in den Termix-Papierkorb verschoben und kann bis zum Ablauf der Aufbewahrungsfrist wiederhergestellt werden.",

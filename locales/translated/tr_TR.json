@@ -18,7 +18,8 @@
         "description": "Bu ana bilgisayardaki dosyalara SFTP üzerinden göz atın ve düzenleyin."
       },
       "defaultPath": {
-        "label": "Varsayılan Yol"
+        "label": "Varsayılan Yol",
+        "description": "Yeni bir dosya sekmesinin açıldığı klasör. Ana klasörünüzü açmak için boş bırakın veya / olarak ayarlayın."
       },
       "scpLegacy": {
         "label": "SCP Eski Mod"
@@ -75,6 +76,10 @@
       "confirmBeforeTrash": {
         "label": "Dosyaları çöp kutusuna taşımadan önce onayla",
         "description": "Uzak dosyaları çöp kutusuna taşımadan önce sor. Kalıcı silme işlemi yine de onay gerektirir."
+      },
+      "openEditorMaximized": {
+        "label": "Dosya düzenleyicisini tam ekran aç",
+        "description": "Yeni dosya düzenleyici pencerelerini tam boyutta başlatın."
       },
       "companionAutoOpen": {
         "label": "Yeni terminallerle dosyalar panelini aç",
@@ -133,6 +138,8 @@
     "uploadFile": "Dosya Yükle",
     "downloadFile": "İndir",
     "downloadToLocalFolder": "Yerel klasöre indir",
+    "downloadFolderAsArchive": "Arşiv olarak indir",
+    "folderDownloadNeedsArchiver": "Bir klasörü indirmek için sunucuda zip veya tar gerekir. Bunlardan birini yükleyin ve tekrar deneyin.",
     "extractArchive": "Arşivi Çıkar",
     "extractingArchive": "{{name}} çıkarılıyor...",
     "archiveExtractedSuccessfully": "{{name}} başarıyla çıkarıldı",
@@ -325,7 +332,7 @@
     "confirmDeleteMultipleItemsWithFolders_one": "{{count}} öğe silinsin mi? Bu, bir klasörü ve içeriğini içerir.",
     "confirmDeleteMultipleItemsWithFolders_other": "{{count}} öğe silinsin mi? Bu, klasörleri ve içeriklerini içerir.",
     "confirmDeleteFolder": "\"{{name}}\" klasörü ve tüm içeriği silinsin mi?",
-    "moveToTrashWarning": "Termix Çöp Kutusu'na taşınır ve saklama süresi sona erene kadar geri yüklenebilir.",
+    "moveToTrashWarning": "Termix Çöp Kutusu'na taşınır ve saklama süresi dolana kadar geri yüklenebilir.",
     "itemsMovedToTrash_one": "{{count}} öğe Çöp Kutusuna taşındı",
     "itemsMovedToTrash_other": "{{count}} öğe Çöp Kutusuna taşındı",
     "deletingItems": "Siliniyor: {{done}} / {{total}}. Yapıştırma veya yükleme işlemi yapmadan önce tamamlanmasını bekleyin.",

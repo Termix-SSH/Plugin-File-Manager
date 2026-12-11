@@ -18,7 +18,8 @@
         "description": "Browse and edit files on this host over SFTP."
       },
       "defaultPath": {
-        "label": "Default Path"
+        "label": "Default Path",
+        "description": "The folder a new files tab opens in. Leave it empty, or set /, to open your home folder."
       },
       "scpLegacy": {
         "label": "SCP Legacy Mode"
@@ -75,6 +76,10 @@
       "confirmBeforeTrash": {
         "label": "Confirm before moving files to trash",
         "description": "Ask before moving remote files to trash. Permanent deletion still requires confirmation."
+      },
+      "openEditorMaximized": {
+        "label": "Open the file editor maximized",
+        "description": "Start new file editor windows at full size."
       },
       "companionAutoOpen": {
         "label": "Open the files panel with new terminals",
@@ -133,6 +138,8 @@
     "uploadFile": "Upload File",
     "downloadFile": "Download",
     "downloadToLocalFolder": "Download to local folder",
+    "downloadFolderAsArchive": "Download as archive",
+    "folderDownloadNeedsArchiver": "Downloading a folder needs zip or tar on the host. Install one of them, then try again.",
     "extractArchive": "Extract Archive",
     "extractingArchive": "Extracting {{name}}...",
     "archiveExtractedSuccessfully": "{{name}} extracted successfully",

@@ -18,7 +18,8 @@
         "description": "Jelajahi dan edit file pada host ini melalui SFTP."
       },
       "defaultPath": {
-        "label": "Path Default"
+        "label": "Path Default",
+        "description": "Folder tempat tab file baru terbuka. Kosongkan atau atur ke / untuk membuka folder home Anda."
       },
       "scpLegacy": {
         "label": "Mode Legacy SCP"
@@ -75,6 +76,10 @@
       "confirmBeforeTrash": {
         "label": "Konfirmasi sebelum memindahkan file ke tempat sampah",
         "description": "Tanya sebelum memindahkan file remote ke tempat sampah. Penghapusan permanen tetap memerlukan konfirmasi."
+      },
+      "openEditorMaximized": {
+        "label": "Buka editor file dalam mode maksimalkan",
+        "description": "Mulai jendela editor file baru dalam ukuran penuh."
       },
       "companionAutoOpen": {
         "label": "Buka panel file bersama terminal baru",
@@ -133,6 +138,8 @@
     "uploadFile": "Unggah File",
     "downloadFile": "Unduh",
     "downloadToLocalFolder": "Unduh ke folder lokal",
+    "downloadFolderAsArchive": "Unduh sebagai arsip",
+    "folderDownloadNeedsArchiver": "Mengunduh folder memerlukan zip atau tar di host. Instal salah satunya, lalu coba lagi.",
     "extractArchive": "Ekstrak Arsip",
     "extractingArchive": "Mengekstrak {{name}}...",
     "archiveExtractedSuccessfully": "{{name}} berhasil diekstrak",

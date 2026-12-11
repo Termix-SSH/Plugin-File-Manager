@@ -1,7 +1,9 @@
 type SFTPWrapper = import("ssh2").SFTPWrapper;
 
 export const SFTP_OPEN_READ = 0x00000001;
-export const SFTP_OPEN_WRITE = 0x00000002 | 0x00000008 | 0x00000010;
+export const SFTP_OPEN_CREATE = 0x00000002 | 0x00000008;
+export const SFTP_OPEN_EXCLUSIVE = 0x00000020;
+export const SFTP_OPEN_WRITE = SFTP_OPEN_CREATE | 0x00000010;
 export const SFTP_OPEN_WRITE_RESUME = 0x00000001 | 0x00000002 | 0x00000008;
 
 export function promisifySftpStat(
@@ -12,6 +14,19 @@ export function promisifySftpStat(
     sftp.stat(path, (err, stats) => {
       if (err) reject(err);
       else resolve(stats);
+    });
+  });
+}
+
+export function promisifySftpRename(
+  sftp: SFTPWrapper,
+  source: string,
+  destination: string,
+): Promise<void> {
+  return new Promise((resolve, reject) => {
+    sftp.rename(source, destination, (err) => {
+      if (err) reject(err);
+      else resolve();
     });
   });
 }

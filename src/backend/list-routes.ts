@@ -211,6 +211,7 @@ export function registerFileListingRoutes(
                   owner: string;
                   group: string;
                   linkTarget: string | undefined;
+                  linkTargetType?: "file" | "directory";
                   path: string;
                   executable: boolean;
                 }> = [];
@@ -267,17 +268,36 @@ export function registerFileListingRoutes(
                 };
 
                 const readlinkTimeout = setTimeout(sendResponse, 5000);
+                // Each link needs its readlink and a stat of what it points
+                // at, so a link to a folder shows and opens as one.
+                const pending = symlinks.length * 2;
+                const settleOne = () => {
+                  resolved++;
+                  if (resolved === pending) {
+                    clearTimeout(readlinkTimeout);
+                    sendResponse();
+                  }
+                };
 
                 for (const link of symlinks) {
                   sftp.readlink(link.path, (linkErr, target) => {
-                    resolved++;
                     if (!linkErr && target) {
                       files[link.index].linkTarget = target;
                     }
-                    if (resolved === symlinks.length) {
-                      clearTimeout(readlinkTimeout);
-                      sendResponse();
+                    settleOne();
+                  });
+                  sftp.stat(link.path, (statErr, stats) => {
+                    if (!statErr && stats) {
+                      const file = files[link.index];
+                      if (stats.isDirectory()) {
+                        file.linkTargetType = "directory";
+                        file.size = undefined;
+                      } else {
+                        file.linkTargetType = "file";
+                        file.size = stats.size;
+                      }
                     }
+                    settleOne();
                   });
                 }
               },
@@ -375,7 +395,12 @@ export function registerFileListingRoutes(
                 ctx.log.error(
                   `SSH listFiles command failed with code ${code}: ${errorData.replace(/\n/g, " ").trim()}`,
                 );
-                return finish(500, { error: `Command failed: ${errorData}` });
+                // The host answered, so this is not a lost connection.
+                const detail = errorData.trim().slice(0, 300) || `exit ${code}`;
+                return finish(/no such file/i.test(errorData) ? 404 : 422, {
+                  error: `Could not read this folder: ${detail}`,
+                  listFailed: true,
+                });
               }
               release();
 
@@ -442,8 +467,9 @@ export function registerFileListingRoutes(
                 ctx.log.warn(
                   `listFiles got no listing for ${sshPath}: ${detail}`,
                 );
-                return finish(500, {
+                return finish(422, {
                   error: `Could not read this folder: ${detail}`,
+                  listFailed: true,
                 });
               }
 
@@ -510,8 +536,9 @@ export function registerFileListingRoutes(
               ctx.log.error(
                 `SSH sudo listFiles failed with code ${code}: ${errorData.replace(/\n/g, " ").trim()}`,
               );
-              return finish(500, {
-                error: `Sudo command failed: ${errorData || data}`,
+              return finish(422, {
+                error: `Sudo command failed: ${(errorData || data).trim().slice(0, 300)}`,
+                listFailed: true,
               });
             }
 
